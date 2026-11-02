@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista Acquisti e Materiali - Scrivania Sospesa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --primary: #0f172a;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --success: #16a34a;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+    .page-container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 32px 40px;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-links { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary { background: rgba(255,255,255,0.15); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.25); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #64748b;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+    .btn-outline:hover { background: #f1f5f9; color: #0f172a; }
+
+    header.sheet-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .subtitle { color: var(--text-muted); font-size: 0.88rem; margin-top: 4px; }
+
+    /* Barra di Avanzamento Acquisti */
+    .progress-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-bottom: 28px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #16a34a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Sezioni Articoli */
+    .category-section {
+      margin-bottom: 26px;
+    }
+    .category-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .items-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .item-card:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .item-card.checked {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .item-card.checked .item-name {
+      text-decoration: line-through;
+      color: #15803d;
+    }
+    .item-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+    .item-details { flex: 1; }
+    .item-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .item-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+    .item-qty {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+    .item-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .page-container { box-shadow: none; padding: 0; max-width: 100%; }
+      .nav-bar, .btn-outline { display: none !important; }
+      .item-card { border: 1px solid #94a3b8; page-break-inside: avoid; }
+      .progress-card { border: 1px solid #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- Barra Navigazione Non Stampata -->
+    <nav class="nav-bar">
+      <div class="nav-links">
+        <a href="index.html" class="btn btn-secondary">← Modello 3D</a>
+        <a href="scheda_taglio.html" class="btn btn-secondary">📄 Scheda Tagli</a>
+        <a href="guida_montaggio.html" class="btn btn-secondary">📘 Guida Montaggio</a>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button id="btn-reset-checklist" class="btn btn-secondary">Azzera Spunte</button>
+        <button onclick="window.print()" class="btn">🖨️ Stampa Lista</button>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="sheet-header">
+      <h1>LISTA ACQUISTI & CHECKLIST MATERIALI</h1>
+      <p class="subtitle">Spunta gli articoli man mano che li acquisti. I progressi rimangono salvati automaticamente nel browser.</p>
+    </header>
+
+    <!-- Barra Avanzamento -->
+    <div class="progress-card">
+      <div class="progress-header">
+        <span>Stato Avanzamento Acquisti</span>
+        <span id="progress-text">0 di 20 articoli (0%)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Categoria 1: Legno -->
+    <section class="category-section">
+      <h2 class="category-title">🪵 1. Tavole in Legno (Paulonia 18 mm + Fondo)</h2>
+      <ul class="items-list">
+        <li class="item-card" data-id="wood-1">
+          <input type="checkbox" id="wood-1">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="wood-1" class="item-name">Tavola Paulonia 2000 × 400 mm (spessore 18 mm)</label>
+              <span class="item-qty">1 pz</span>
+            </div>
+            <p class="item-desc">Destinata al Piano Superiore (Top: 1885 × 367 mm).</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="wood-2">
+          <input type="checkbox" id="wood-2">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="wood-2" class="item-name">Tavola Paulonia 2000 × 400 mm (spessore 18 mm)</label>
+              <span class="item-qty">1 pz</span>
+            </div>
+            <p class="item-desc">Destinata al Pannello Inferiore (Fondo: 1885 × 367 mm).</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="wood-3">
+          <input type="checkbox" id="wood-3">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="wood-3" class="item-name">Tavola Paulonia 1000 × 400 mm (spessore 18 mm)</label>
+              <span class="item-qty">1 pz</span>
+            </div>
+            <p class="item-desc">Per ricavare 2 Fianchi (367×84), 3 Divisori (367×84) e 4 Fasce retro (449×60).</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="wood-4">
+          <input type="checkbox" id="wood-4">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="wood-4" class="item-name">Tavola Paulonia 2000 × 200 mm (spessore 18 mm)</label>
+              <span class="item-qty">1 pz</span>
+            </div>
+            <p class="item-desc">Per i 4 Frontali cassetti (469 × 118 mm) in sequenza a vena continua.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="wood-5">
+          <input type="checkbox" id="wood-5">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="wood-5" class="item-name">Tavola Paulonia 2000 × 300 mm (spessore 18 mm)</label>
+              <span class="item-qty">1 pz</span>
+            </div>
+            <p class="item-desc">Per ricavare le 8 Sponde (300×60) e gli 8 Traversi (387×60) delle scatole cassetti.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="wood-6">
+          <input type="checkbox" id="wood-6">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="wood-6" class="item-name">Pannello Compensato / Multistrato 1000 × 600 mm (4 mm)</label>
+              <span class="item-qty">1 pz</span>
+            </div>
+            <p class="item-desc">Per ricavare i 4 fondi cassetti leggeri e resistenti da 423 × 300 mm.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Categoria 2: Ferramenta e Guide -->
+    <section class="category-section">
+      <h2 class="category-title">⚙️ 2. Ferramenta & Guide Push-to-Open</h2>
+      <ul class="items-list">
+        <li class="item-card" data-id="hw-1">
+          <input type="checkbox" id="hw-1">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="hw-1" class="item-name">Guide Telescopiche Push-to-Open 300 mm</label>
+              <span class="item-qty">4 coppie</span>
+            </div>
+            <p class="item-desc">Guide a sfera estrazione totale con scatto a pressione (es. Emuka o Amazon).</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="hw-2">
+          <input type="checkbox" id="hw-2">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="hw-2" class="item-name">Squadrette Angolari a L in Acciaio (20×20 mm o 25×25 mm)</label>
+              <span class="item-qty">12 pz</span>
+            </div>
+            <p class="item-desc">Per bloccare il Top dall'interno senza alcuna vite visibile sopra.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="hw-3">
+          <input type="checkbox" id="hw-3">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="hw-3" class="item-name">Colla Vinilica per Legno D2/D3 (250g)</label>
+              <span class="item-qty">1 flacone</span>
+            </div>
+            <p class="item-desc">Vinavil Legno o Pattex Legno rapida.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="hw-4">
+          <input type="checkbox" id="hw-4">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="hw-4" class="item-name">Tasselli Fischer DUOPOWER 8 × 65 mm con viti 5×80 mm</label>
+              <span class="item-qty">8-10 pz</span>
+            </div>
+            <p class="item-desc">Ancoraggio a massima tenuta nei foratini della parete posteriore.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="hw-5">
+          <input type="checkbox" id="hw-5">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="hw-5" class="item-name">Viti per Metallo/Cartongesso (4.8 × 55 mm)</label>
+              <span class="item-qty">6 pz</span>
+            </div>
+            <p class="item-desc">Per avvitare i due fianchi esterni direttamente ai montanti metallici.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Categoria 3: Viti per Legno -->
+    <section class="category-section">
+      <h2 class="category-title">🔩 3. Viti per Legno</h2>
+      <ul class="items-list">
+        <li class="item-card" data-id="screw-1">
+          <input type="checkbox" id="screw-1">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="screw-1" class="item-name">Viti Legno 4 × 45 mm (testa svasata piana)</label>
+              <span class="item-qty">1 conf. (~40 pz)</span>
+            </div>
+            <p class="item-desc">Avvitatura del fondo nei divisori e montaggio perimetrale scatole cassetti.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="screw-2">
+          <input type="checkbox" id="screw-2">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="screw-2" class="item-name">Viti Legno 3.5 × 16 mm o 4 × 16 mm (corte svasate)</label>
+              <span class="item-qty">1 conf. (~60 pz)</span>
+            </div>
+            <p class="item-desc">Per fissare guide e squadrette interne senza oltrepassare i 18 mm di spessore.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="screw-3">
+          <input type="checkbox" id="screw-3">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="screw-3" class="item-name">Viti Legno 4 × 30 mm (svasate)</label>
+              <span class="item-qty">1 conf. (~20 pz)</span>
+            </div>
+            <p class="item-desc">Per avvitare i frontali a toppa dall'interno della scatola cassetto.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="screw-4">
+          <input type="checkbox" id="screw-4">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="screw-4" class="item-name">Viti Legno 3 × 15 mm</label>
+              <span class="item-qty">1 conf. (~40 pz)</span>
+            </div>
+            <p class="item-desc">Per fissare i fondi in compensato sotto le scatole dei cassetti.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Categoria 4: Attrezzi Indispensabili -->
+    <section class="category-section">
+      <h2 class="category-title">🛠️ 4. Attrezzi Base</h2>
+      <ul class="items-list">
+        <li class="item-card" data-id="tool-1">
+          <input type="checkbox" id="tool-1">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="tool-1" class="item-name">Trapano / Avvitatore a batteria</label>
+              <span class="item-qty">1 pz</span>
+            </div>
+            <p class="item-desc">Con mandrino autoserrante e frizione regolabile.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="tool-2">
+          <input type="checkbox" id="tool-2">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="tool-2" class="item-name">Set Punte per Legno (3, 4, 5 mm) + Punta Muro 8 mm</label>
+              <span class="item-qty">1 set</span>
+            </div>
+            <p class="item-desc">Punte con centrino per preforare la Paulonia e punta Widia da 8 per il muro.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="tool-5">
+          <input type="checkbox" id="tool-5">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="tool-5" class="item-name">Livella a Bolla (60-100 cm) e Squadra a 90°</label>
+              <span class="item-qty">1 set</span>
+            </div>
+            <p class="item-desc">Per allineare perfettamente i divisori e posizionare la scrivania in bolla.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="tool-6">
+          <input type="checkbox" id="tool-6">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="tool-6" class="item-name">Carta Vetrata (Grana 120 e Grana 240)</label>
+              <span class="item-qty">2 fogli</span>
+            </div>
+            <p class="item-desc">Per smussare gli spigoli di taglio e lisciare prima della verniciatura.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Categoria 5: Strumenti Smart Salva-Tempo -->
+    <section class="category-section">
+      <h2 class="category-title">⭐ 5. Strumenti Smart "Salva-Tempo" (Consigliatissimi)</h2>
+      <ul class="items-list">
+        <li class="item-card" data-id="smart-1">
+          <input type="checkbox" id="smart-1">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="smart-1" class="item-name">4 Morsetti Angolari a 90° (Tenditori per cornici/cassetti)</label>
+              <span class="item-qty">4 pz (1 set)</span>
+            </div>
+            <p class="item-desc">Bloccano i 4 angoli del cassetto contemporaneamente a 90° perfetti con mani libere.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="smart-2">
+          <input type="checkbox" id="smart-2">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="smart-2" class="item-name">2 Morsetti Rapidi a Una Mano (Quick-Grip a cricchetto)</label>
+              <span class="item-qty">2 pz</span>
+            </div>
+            <p class="item-desc">Serri a pompa con una sola mano mentre reggi i pezzi da unire.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="smart-3">
+          <input type="checkbox" id="smart-3">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="smart-3" class="item-name">Punte Elicoidali con Svasatore Conico Integrato</label>
+              <span class="item-qty">1 set</span>
+            </div>
+            <p class="item-desc">Foro pilota da 3 mm + alloggiamento svasato della testa vite in un solo passaggio.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="smart-4">
+          <input type="checkbox" id="smart-4">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="smart-4" class="item-name">Nastro Biadesivo ad Alta Presa (Power Tape)</label>
+              <span class="item-qty">1 rotolo</span>
+            </div>
+            <p class="item-desc">Trucco magico: fissa provvisoriamente il frontale alla scatola cassetto per avvitarlo dritto.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="smart-5">
+          <input type="checkbox" id="smart-5">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="smart-5" class="item-name">Spessori / Distanziatori da 2 mm (o cunei in plastica)</label>
+              <span class="item-qty">1 conf.</span>
+            </div>
+            <p class="item-desc">Per calibrare le fughe uniformi da 2 mm tra i 4 frontali durante il montaggio.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="smart-6">
+          <input type="checkbox" id="smart-6">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="smart-6" class="item-name">Piccolo Magnete al Neodimio</label>
+              <span class="item-qty">1 pz</span>
+            </div>
+            <p class="item-desc">Scorre sulla parete in cartongesso per individuare al millimetro i montanti metallici.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="smart-7">
+          <input type="checkbox" id="smart-7">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="smart-7" class="item-name">Rotolo di Nastro Carta per mascheratura</label>
+              <span class="item-qty">1 rotolo</span>
+            </div>
+            <p class="item-desc">Per segnare la profondità di stop sulle punte del trapano ed evitare scheggiature.</p>
+          </div>
+        </li>
+        <li class="item-card" data-id="smart-8">
+          <input type="checkbox" id="smart-8">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="smart-8" class="item-name">Sega a Tazza da 60 mm (o punta a mecchia da 35 mm)</label>
+              <span class="item-qty">1 pz</span>
+            </div>
+            <p class="item-desc">Per eseguire i fori passacavi circolari sul top, sul fondo e sul retro dei cassetti centrali.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // Gestione persistente Checkbox con localStorage
+    const STORAGE_KEY = 'desk_shopping_list_state';
+
+    function loadChecklistState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        document.querySelectorAll('.item-card').forEach(card => {
+          const id = card.getAttribute('data-id');
+          const cb = card.querySelector('input[type="checkbox"]');
+          if (saved[id]) {
+            cb.checked = true;
+            card.classList.add('checked');
+          } else {
+            cb.checked = false;
+            card.classList.remove('checked');
+          }
+        });
+      } catch (e) {
+        console.warn('Errore lettura localStorage', e);
+      }
+      updateProgress();
+    }
+
+    function saveChecklistState() {
+      const state = {};
+      document.querySelectorAll('.item-card').forEach(card => {
+        const id = card.getAttribute('data-id');
+        const cb = card.querySelector('input[type="checkbox"]');
+        if (cb.checked) state[id] = true;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = document.querySelectorAll('.item-card').length;
+      const checked = document.querySelectorAll('.item-card input[type="checkbox"]:checked').length;
+      const percent = total > 0 ? Math.round((checked / total) * 100) : 0;
+
+      document.getElementById('progress-text').textContent = `${checked} di ${total} articoli (${percent}%)`;
+      document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+    }
+
+    document.querySelectorAll('.item-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'INPUT') {
+          const cb = card.querySelector('input[type="checkbox"]');
+          cb.checked = !cb.checked;
+        }
+        const cb = card.querySelector('input[type="checkbox"]');
+        card.classList.toggle('checked', cb.checked);
+        saveChecklistState();
+      });
+    });
+
+    document.getElementById('btn-reset-checklist').addEventListener('click', () => {
+      if (confirm('Vuoi azzerare tutte le spunte della lista acquisti?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        loadChecklistState();
+      }
+    });
+
+    // Inizializza al caricamento
+    loadChecklistState();
+  </script>
+</body>
+</html>

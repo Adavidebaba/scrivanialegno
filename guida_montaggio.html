@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guida Operativa di Montaggio - Scrivania Sospesa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --primary: #0f172a;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+    .page-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 36px 44px;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-secondary { background: rgba(255,255,255,0.15); }
+
+    header.sheet-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .subtitle { color: var(--text-muted); font-size: 0.88rem; margin-top: 4px; }
+
+    /* Box Avvertenze Assolute */
+    .warning-card {
+      background: var(--danger-light);
+      border: 1px solid #fecaca;
+      border-left: 5px solid var(--danger);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 30px;
+    }
+    .warning-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #991b1b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .warning-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #7f1d1d;
+    }
+    .warning-list strong { color: #450a0a; }
+
+    /* Fasi di Montaggio */
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      background: #ffffff;
+      transition: border-color 0.2s;
+      page-break-inside: avoid;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .step-badge {
+      background: #0f172a;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .step-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .step-body {
+      font-size: 0.9rem;
+      color: #334155;
+    }
+    .step-body p { margin-bottom: 10px; }
+    .step-body ol, .step-body ul {
+      margin-left: 20px;
+      margin-bottom: 12px;
+    }
+    .step-body li { margin-bottom: 6px; }
+
+    .pro-tip {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: #92400e;
+      margin-top: 12px;
+    }
+    .pro-tip strong { color: #78350f; }
+
+    /* Diagrammi Illustrati */
+    .step-diagram {
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .step-diagram img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .page-container { box-shadow: none; padding: 0; max-width: 100%; }
+      .nav-bar { display: none !important; }
+      .step-card { border: 1px solid #cbd5e1; margin-bottom: 16px; page-break-inside: avoid; }
+      .step-diagram { border: 1px solid #cbd5e1; page-break-inside: avoid; }
+      .warning-card { border: 1px solid #dc2626; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- Navbar Navigazione -->
+    <nav class="nav-bar">
+      <div class="nav-links">
+        <a href="index.html" class="btn btn-secondary">← Modello 3D</a>
+        <a href="scheda_taglio.html" class="btn btn-secondary">📄 Scheda Tagli</a>
+        <a href="lista_acquisti.html" class="btn btn-secondary">🛒 Lista Acquisti</a>
+      </div>
+      <button onclick="window.print()" class="btn">🖨️ Stampa Guida</button>
+    </nav>
+
+    <!-- Header -->
+    <header class="sheet-header">
+      <h1>GUIDA OPERATIVA DI MONTAGGIO PASSO-PASSO</h1>
+      <p class="subtitle">Scrivania Sospesa in Nicchia (1885 × 385 × 120 mm) • Paulonia 18 mm • 4 Cassetti Push-to-Open</p>
+    </header>
+
+    <!-- Capitolo 0: Avvertenze Assolute -->
+    <div class="warning-card">
+      <div class="warning-title">⚠️ CAPITOLO 0: Avvertenze e Verifiche Preliminari Assolute</div>
+      <ul class="warning-list">
+        <li>
+          <strong>1. La Diagonale (192,4 cm)</strong>: La scrivania misura 188,5 × 38,5 cm. La diagonale è di 192,4 cm. <strong>Non inserirla mai inclinata o ruotata nella nicchia da 189 cm</strong>, altrimenti si incastra e distrugge l'intonaco! Deve scorrere <strong>rigorosamente orizzontale e parallela</strong>.
+        </li>
+        <li>
+          <strong>2. Il Legno di Paulonia è Morbido</strong>: Imposta la frizione dell'avvitatore su un valore basso (pos. 3 o 4) per non spannare le fibre. Pre-fora sempre con punta da 3 mm e svasatore. Lavora sempre su cartone per non ammaccare il legno.
+        </li>
+        <li>
+          <strong>3. Corsa delle Guide Push-to-Open</strong>: Il meccanismo ha bisogno di <strong>2-3 mm di compressione all'indietro</strong> per scattare. Monta le guide arretrate di 2 mm rispetto al filo frontale della scocca!
+        </li>
+        <li>
+          <strong>4. Canalizzazione Prese Verificata</strong>: Presa inferiore a 54 cm dal pavimento (sotto la scrivania a 63 cm), prese superiori laterali a 83 cm (sopra il piano di lavoro a 75 cm). Spazio libero per le gambe: 63 cm.
+        </li>
+      </ul>
+    </div>
+
+    <!-- FASE 1 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">Fase 1</span>
+        <h2 class="step-title">Ispezione Pezzi (Dry-Fit) e Foratura Passacavi</h2>
+      </div>
+      <div class="step-body">
+        <ol>
+          <li>Disponi tutti i pezzi tagliati su cartone protettivo a terra.</li>
+          <li>Accosta i <strong>2 Fianchi</strong> e i <strong>3 Divisori</strong>: devono avere esattamente tutti la stessa altezza di <strong>84 mm</strong>. Se c'è una sbavatura di mezzo millimetro, pareggiala con carta vetrata grana 120.</li>
+          <li><strong>Foro Passacavi sul Fondo</strong>: con la sega a tazza da 60 mm, fai un foro al centro posteriore del fondo (in corrispondenza della presa a 54 cm).</li>
+          <li><strong>Foro Passacavi sul Top</strong>: fai il foro da 60 mm al centro posteriore del top per far salire i cavi di PC e lampada.</li>
+          <li><strong>Foro sul Divisorio Centrale (#2)</strong>: fai un foro da 35 mm sul retro a metà altezza per far comunicare il vano del cassetto #2 con quello del cassetto #3.</li>
+          <li><strong>Asole sui Cassetti Centrali</strong>: fai un'asola da 25-30 mm sulla sponda posteriore dei due cassetti centrali per far entrare i cavetti di ricarica per telefoni e tablet.</li>
+        </ol>
+        <div class="step-diagram">
+          <img src="img/diagrammi/fase1_mappa_passacavi.svg" alt="Diagramma Fase 1: Mappa canalizzazione cavi e quote dei fori di transito" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">Fase 2</span>
+        <h2 class="step-title">Pre-finitura e Carteggiatura Interna</h2>
+      </div>
+      <div class="step-body">
+        <p>I vani dei cassetti sono alti solo 8,4 cm: tinteggiarli a mobile montato sarebbe estremamente scomodo.</p>
+        <ol>
+          <li>Carteggia tutti i bordi di taglio con grana 120 e poi 240 per eliminare spigoli vivi.</li>
+          <li>Con il nastro carta per mascheratura, copri le strisce larghe 18 mm sul fondo dove verranno incollati i divisori (la colla vinilica fa presa solo sul legno grezzo).</li>
+          <li>Applica la prima mano di tinta/smalto sui divisori, fianchi interni e facce interne di fondo e top.</li>
+          <li>Lascia asciugare e rimuovi il nastro protettivo.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">Fase 3</span>
+        <h2 class="step-title">Assemblaggio Scocca a Terra (Fondo + Fianchi + Divisori)</h2>
+      </div>
+      <div class="step-body">
+        <ol>
+          <li>Poggia il <strong>Pannello Inferiore (Fondo: 1885 × 367 mm)</strong> a terra con la faccia inferiore rivolta verso l'alto.</li>
+          <li>Traccia con metro e squadra a 90° le linee dei 3 divisori verticali (interasse vani a <strong>449 mm</strong>).</li>
+          <li>Esegui 3 fori svasati da 3 mm lungo ogni linea con la punta con svasatore integrato.</li>
+          <li>Gira il fondo. Metti colla vinilica sul bordo inferiore del divisorio, posizionalo, bloccalo con il <strong>morsetto rapido a una mano (Quick-Grip)</strong> e controlla la perpendicolarità con la <strong>squadra a 90°</strong>.</li>
+          <li>Avvita dal basso con viti per legno <strong>4 × 45 mm</strong> (frizione avvitatore a 4). Ripeti per i 3 divisori e per i 2 fianchi esterni.</li>
+          <li>Incolla e avvita le <strong>4 Fasce posteriori di ancoraggio (449 × 60 mm)</strong> tra i divisori a filo posteriore.</li>
+        </ol>
+        <div class="pro-tip">
+          💡 <strong>Consiglio del Falegname:</strong> Rimuovi subito con una spugna umida qualsiasi goccia di colla vinilica sbavata prima che asciughi, altrimenti non assorbirà la tinta protettiva.
+        </div>
+        <div class="step-diagram">
+          <img src="img/diagrammi/fase3_6_scocca_ancoraggio.svg" alt="Diagramma Fasi 3 e 6: Tracciatura scocca a terra e spaccato ancoraggio a parete con Fischer DuoPower" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 4 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">Fase 4</span>
+        <h2 class="step-title">Costruzione delle 4 Scatole Cassetto a 90°</h2>
+      </div>
+      <div class="step-body">
+        <ol>
+          <li>Prendi le 2 sponde (300 × 60 mm) e i 2 traversi (387 × 60 mm) del primo cassetto.</li>
+          <li>Inserisci i 4 pezzi nei <strong>4 Tenditori Angolari a 90°</strong> e serra le manopole: otterrai una scatola perfettamente rettangolare e a squadra con entrambe le mani libere.</li>
+          <li>Pre-fora con lo svasatore ed esegui 2 fori per angolo attraverso le sponde nei traversi. Metti colla vinilica e avvita con viti <strong>4 × 45 mm</strong>.</li>
+          <li>Rimuovi i morsetti, metti colla vinilica sul perimetro inferiore e posiziona a filo il fondo in compensato da 4 mm (423 × 300 mm).</li>
+          <li>Fissa il compensato con viti corte <strong>3 × 15 mm</strong> (una vite ogni 10-12 cm). Ripeti per tutti e 4 i cassetti.</li>
+        </ol>
+        <div class="step-diagram">
+          <img src="img/diagrammi/fase4_scatola_cassetto.svg" alt="Diagramma Fase 4: Serraggio scatola cassetto nei 4 tenditori angolari a 90 gradi e fissaggio fondo in compensato" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 5 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">Fase 5</span>
+        <h2 class="step-title">Installazione Guide Telescopiche Push-to-Open</h2>
+      </div>
+      <div class="step-body">
+        <ol>
+          <li>Sgancia la parte mobile (cassetto) dalla parte fissa (scocca) premendo la levetta in plastica nera sul binario.</li>
+          <li><strong>Sui cassetti</strong>: avvita la parte mobile a filo inferiore della sponda con viti <strong>3.5 × 16 mm</strong>.</li>
+          <li><strong>Sulla scocca (Il Trucco dello Spessore)</strong>: taglia un pezzetto di legno di scarto spesso <strong>10 mm</strong>. Appoggialo sul fondo del vano e usalo come base per appoggiare la guida: tutte le 8 guide saranno montate all'altezza identica al decimo di millimetro!</li>
+          <li><strong>Arretramento obbligatorio</strong>: arretra la guida di <strong>2 mm</strong> dal filo frontale della scocca (serve per permettere lo scatto a pressione del push-to-open). Avvita con viti <strong>3.5 × 16 mm</strong>.</li>
+        </ol>
+        <div class="step-diagram">
+          <img src="img/diagrammi/fase5_trucco_spessore.svg" alt="Diagramma Fase 5: Il trucco dello spessore da 10 mm per montaggio identico delle guide e arretramento di 2 mm" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 6 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">Fase 6</span>
+        <h2 class="step-title">Inserimento nella Nicchia e Ancoraggio a Parete</h2>
+      </div>
+      <div class="step-body">
+        <ol>
+          <li>Sfila tutti i cassetti: la scocca vuota in Paulonia pesa solo circa <strong>12 kg</strong>.</li>
+          <li>In due persone, infila la scocca nella nicchia facendola scivolare <strong>perfettamente orizzontale</strong>.</li>
+          <li>Mettila a quota 63 cm da terra e controlla con la <strong>livella a bolla</strong> l'orizzontalità in larghezza e profondità.</li>
+          <li>Attraverso le 4 fasce posteriori forate, fora con punta widia da 8 mm nei foratini posteriori. Inserisci gli 8 tasselli <strong>Fischer DUOPOWER 8 × 65</strong> e serra le viti 5 × 80 mm.</li>
+          <li>Trova con il magnete al neodimio le traverse metalliche del cartongesso laterale e avvita 2 viti autofilettanti lunghe attraverso ciascun fianco.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- FASE 7 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">Fase 7</span>
+        <h2 class="step-title">Fissaggio a Scomparsa del Piano Superiore (Top)</h2>
+      </div>
+      <div class="step-body">
+        <ol>
+          <li>Poggia il Top (1885 × 367 mm) sopra la scocca allineandolo a filo perfetto.</li>
+          <li>Infila le braccia nei vani aperti da sotto.</li>
+          <li>Usa le <strong>10-12 squadrette metalliche a L (20 × 20 mm)</strong>: avvitane 2 per ciascun divisorio/fianco.</li>
+          <li>Avvita la squadretta prima sul divisorio verticale con viti <strong>3.5 × 16 mm</strong>, poi spingi il top verso il basso e avvita la squadretta verso il top sempre con viti corte da 16 mm.</li>
+          <li><em>(Il top è spesso 18 mm, le viti da 16 mm non sbucheranno mai sopra: il piano di lavoro resta 100% liscio e intonso!).</em></li>
+        </ol>
+        <div class="step-diagram">
+          <img src="img/diagrammi/fase7_squadrette_top.svg" alt="Diagramma Fase 7: Fissaggio a scomparsa del top con squadrette a L da sotto e viti da 16 mm" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 8 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">Fase 8</span>
+        <h2 class="step-title">Montaggio "Magico" dei Frontali con Biadesivo</h2>
+      </div>
+      <div class="step-body">
+        <ol>
+          <li>Infila i 4 cassetti sulle guide fino al "click".</li>
+          <li>Applica due strisce di <strong>Nastro Biadesivo Forte</strong> sulla testata anteriore di ciascun cassetto.</li>
+          <li>Metti i <strong>distanziatori da 2 mm</strong> sotto il cassetto e lateralmente.</li>
+          <li>Prendi il <strong>Frontale #1</strong> (quello a sinistra con venatura corrispondente), appoggialo sugli spessori e <strong>premi forte contro il biadesivo</strong> per 10 secondi: il frontale viene "catturato" nella posizione perfetta!</li>
+          <li>Ripeti per i Frontali #2, #3 e #4 mantenendo 2 mm di fuga tra loro per preservare la venatura continua.</li>
+          <li>Premi il cassetto per farlo scattare fuori. Dall'interno della scatola cassetto, fai 4 fori da 3 mm attraverso la testata e avvita 4 viti <strong>4 × 30 mm</strong> nel frontale: le teste delle viti restano invisibili dentro il cassetto!</li>
+        </ol>
+        <div class="step-diagram">
+          <img src="img/diagrammi/fase8_montaggio_frontali.svg" alt="Diagramma Fase 8: Allineamento con distanziatori da 2 mm, bloccaggio con biadesivo forte e avvitatura invisibile dall'interno" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 9 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">Fase 9</span>
+        <h2 class="step-title">Collaudo e Finitura Finale</h2>
+      </div>
+      <div class="step-body">
+        <ol>
+          <li>Premi al centro di ciascun cassetto per collaudare lo scatto push-to-open. <em>(Se serve regolare l'allineamento, usa la rotellina zigrinata sul retro della guida telescopica)</em>.</li>
+          <li>Infila il cavo di alimentazione dalla presa a 54 cm nel foro inferiore, portalo sul top con la ghiera e collega i caricatori USB nei due cassetti centrali.</li>
+          <li>Passa l'ultima mano protettiva di tinta o smalto trasparente su tutto l'esterno e goditi la tua nuova scrivania sospesa su misura!</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

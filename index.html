@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrivania Sospesa 3D - Modello Interattivo</title>
+  <meta name="description" content="Visualizzatore 3D interattivo per la progettazione di una scrivania sospesa in nicchia da 1885x385x120 mm con 4 cassetti push-to-open.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Three.js e OrbitControls (librerie locali offline) -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/OrbitControls.js"></script>
+</head>
+<body>
+  <div id="app-container">
+    <!-- Canvas 3D -->
+    <div id="canvas-wrapper"></div>
+
+    <!-- Barra Superiore (Header) -->
+    <header id="main-header">
+      <div class="brand-badge">
+        <span class="dot"></span>
+        <span>PROGETTO FALEGNAMERIA DIY</span>
+      </div>
+      <h1>Scrivania Sospesa in Nicchia</h1>
+      <p class="subtitle">1885 × 385 × 120 mm • 4 Cassetti Push-to-Open • Paulonia 18 mm</p>
+    </header>
+
+    <!-- Toolbar Controlli Interattivi -->
+    <nav id="floating-toolbar" aria-label="Controlli Modello 3D">
+      <div class="toolbar-group">
+        <button id="btn-toggle-drawers" class="tool-btn" title="Apri/Chiudi tutti i cassetti">
+          <span class="icon">📂</span>
+          <span class="btn-text">Estrai Cassetti</span>
+        </button>
+        <button id="btn-toggle-xray" class="tool-btn" title="Attiva modalità Raggi X per vedere la struttura interna">
+          <span class="icon">👁️</span>
+          <span class="btn-text">Trasparenza</span>
+        </button>
+        <button id="btn-reset-view" class="tool-btn" title="Ripristina telecamera">
+          <span class="icon">🔄</span>
+          <span class="btn-text">Reset Vista</span>
+        </button>
+        <a href="scheda_taglio.html" target="_blank" class="tool-btn print-btn" title="Apri e stampa la scheda di taglio per l'operatore del brico">
+          <span class="icon">📄</span>
+          <span class="btn-text">Scheda Tagli Brico</span>
+        </a>
+        <a href="lista_acquisti.html" target="_blank" class="tool-btn print-btn" title="Apri la lista acquisti con smarcamento interattivo">
+          <span class="icon">🛒</span>
+          <span class="btn-text">Lista Acquisti</span>
+        </a>
+        <a href="guida_montaggio.html" target="_blank" class="tool-btn print-btn" title="Apri la guida operativa di montaggio passo-passo">
+          <span class="icon">📘</span>
+          <span class="btn-text">Guida Montaggio</span>
+        </a>
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <div class="toolbar-slider-group">
+        <label for="slider-explode">
+          <span>Vista Esplosa</span>
+          <span id="label-explode-val">0%</span>
+        </label>
+        <input type="range" id="slider-explode" min="0" max="100" value="0" step="1">
+      </div>
+
+      <div class="toolbar-slider-group">
+        <label for="slider-drawers">
+          <span>Apertura Cassetti</span>
+          <span id="label-drawers-val">0%</span>
+        </label>
+        <input type="range" id="slider-drawers" min="0" max="100" value="0" step="1">
+      </div>
+    </nav>
+
+    <!-- Pannello Laterale Dettagli Pezzo Selezionato -->
+    <aside id="part-detail-panel" class="glass-panel hidden" aria-live="polite">
+      <div class="panel-header">
+        <div class="panel-tag" id="part-category">Scocca</div>
+        <button id="btn-close-panel" aria-label="Chiudi dettaglio">&times;</button>
+      </div>
+      <h2 id="part-name">Seleziona un elemento</h2>
+      <div class="specs-grid">
+        <div class="spec-card">
+          <span class="spec-label">Dimensioni (L × P × S)</span>
+          <span class="spec-value" id="part-dimensions">-</span>
+        </div>
+        <div class="spec-card">
+          <span class="spec-label">Quantità nel progetto</span>
+          <span class="spec-value" id="part-quantity">-</span>
+        </div>
+        <div class="spec-card full-width">
+          <span class="spec-label">Funzione Strutturale</span>
+          <p class="spec-desc" id="part-function">-</p>
+        </div>
+      </div>
+      <div class="assembly-hint" id="part-assembly-hint">
+        <strong>Consiglio di montaggio:</strong> <span>-</span>
+      </div>
+    </aside>
+
+    <!-- Guida Rapida Iniziale -->
+    <div id="help-overlay" class="glass-pill">
+      <span>💡 Clicca su qualsiasi pezzo in legno per vederne misure e istruzioni di taglio</span>
+    </div>
+  </div>
+
+  <!-- Script modulari OOP -->
+  <script src="js/TextureGenerator.js?v=2"></script>
+  <script src="js/DeskModel.js?v=2"></script>
+  <script src="js/SceneManager.js?v=2"></script>
+  <script src="js/UIController.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>

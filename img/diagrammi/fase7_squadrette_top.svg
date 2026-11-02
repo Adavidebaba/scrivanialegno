@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="auto" style="background:#f8fafc; border-radius:12px; font-family:'Inter',system-ui,sans-serif;">
+  <defs>
+    <linearGradient id="topWood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="50%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="lBracket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <marker id="arrowGreen7" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- Titolo Header -->
+  <rect x="0" y="0" width="800" height="48" fill="#0f172a" rx="12 12 0 0"/>
+  <text x="24" y="30" fill="#ffffff" font-size="16" font-weight="700">FASE 7 • FISSAGGIO A SCOMPARSA DEL PIANO SUPERIORE (TOP)</text>
+  <rect x="640" y="12" width="135" height="24" rx="12" fill="#16a34a"/>
+  <text x="707" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">ZERO VITI A VISTA</text>
+
+  <!-- SEZIONE 1: SPACCATO DI DETTAGLIO SQUADRETTA A L (SINISTRA) -->
+  <g transform="translate(40, 75)">
+    <text x="0" y="0" fill="#0f172a" font-size="14" font-weight="700">1. Spaccato Nodo Top / Divisorio (Sezione)</text>
+    <text x="0" y="16" fill="#64748b" font-size="11">Dettaglio dell'angolo interno visto da dentro il vano cassetto</text>
+
+    <!-- Top Orizzontale (spessore 18 mm) -->
+    <rect x="20" y="45" width="320" height="40" fill="url(#topWood)" stroke="#b45309" stroke-width="1.5" rx="2"/>
+    <text x="180" y="70" fill="#78350f" font-size="12" font-weight="800" text-anchor="middle">PIANO SUPERIORE TOP (Spessore 18 mm)</text>
+
+    <!-- Faccia Superiore a Vista (Verde: 100% liscia) -->
+    <line x1="20" y1="45" x2="340" y2="45" stroke="#16a34a" stroke-width="3"/>
+    <text x="180" y="38" fill="#16a34a" font-size="10.5" font-weight="800" text-anchor="middle">SUPERFICIE SUPERIORE INTEGRALE A VISTA</text>
+
+    <!-- Divisorio Verticale (spessore 18 mm) -->
+    <rect x="80" y="85" width="40" height="150" fill="url(#topWood)" stroke="#b45309" stroke-width="1.5" rx="2"/>
+    <text x="100" y="170" fill="#78350f" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 100 170)">Divisorio (18 mm)</text>
+
+    <!-- Squadretta a L metallica (20x20 mm, spessore 2 mm) all'angolo interno destro -->
+    <path d="M 120 85 L 120 135 L 124 135 L 124 89 L 170 89 L 170 85 Z" fill="url(#lBracket)" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="130" y="152" fill="#0f172a" font-size="9.5" font-weight="800">Squadretta a L 20×20 mm</text>
+
+    <!-- Vite 1: Orizzontale nel divisorio (3.5x16 mm) -->
+    <g transform="translate(122, 115)">
+      <line x1="0" y1="0" x2="-25" y2="0" stroke="#0f172a" stroke-width="3"/>
+      <circle cx="2" cy="0" r="3.5" fill="#0f172a"/>
+      <text x="8" y="4" fill="#0f172a" font-size="8.5" font-weight="700">Vite 3.5×16 mm</text>
+    </g>
+
+    <!-- Vite 2: Verticale verso l'alto nel Top (3.5x16 mm) -->
+    <g transform="translate(150, 87)">
+      <line x1="0" y1="0" x2="0" y2="-25" stroke="#16a34a" stroke-width="3" marker-end="url(#arrowGreen7)"/>
+      <circle cx="0" cy="2" r="3.5" fill="#0f172a"/>
+      <text x="8" y="-6" fill="#16a34a" font-size="8.5" font-weight="800">Vite nel Top</text>
+    </g>
+
+    <!-- Quota Margine di Sicurezza nel Top -->
+    <line x1="290" y1="85" x2="290" y2="62" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="295" y="76" fill="#16a34a" font-size="9.5" font-weight="800">Penetra 14 mm</text>
+
+    <line x1="290" y1="62" x2="290" y2="45" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="295" y="55" fill="#dc2626" font-size="9.5" font-weight="800">Margine 4 mm!</text>
+  </g>
+
+  <!-- SEZIONE 2: VISTA D'INSIEME MONTAGGIO DA SOTTO (A DESTRA) -->
+  <g transform="translate(420, 75)">
+    <text x="0" y="0" fill="#0f172a" font-size="14" font-weight="700">2. Metodo Operativo: Accesso da Sotto</text>
+    <text x="0" y="16" fill="#64748b" font-size="11">Lavorando a cassetti sfilati prima dell'inserimento</text>
+
+    <!-- Scatola con i vani aperti -->
+    <rect x="20" y="45" width="310" height="150" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" rx="4"/>
+    <text x="175" y="70" fill="#475569" font-size="12" font-weight="700" text-anchor="middle">Top in appoggio sopra la scocca fissata a muro</text>
+
+    <!-- 4 Vani Cassetto Aperti -->
+    <rect x="30" y="85" width="65" height="90" fill="#ffffff" stroke="#cbd5e1" rx="2"/>
+    <rect x="105" y="85" width="65" height="90" fill="#ffffff" stroke="#cbd5e1" rx="2"/>
+    <rect x="180" y="85" width="65" height="90" fill="#ffffff" stroke="#cbd5e1" rx="2"/>
+    <rect x="255" y="85" width="65" height="90" fill="#ffffff" stroke="#cbd5e1" rx="2"/>
+
+    <!-- Punti Squadrette (simboli angolari verdi) -->
+    <g fill="#16a34a">
+      <circle cx="35" cy="90" r="3.5"/><circle cx="90" cy="90" r="3.5"/>
+      <circle cx="110" cy="90" r="3.5"/><circle cx="165" cy="90" r="3.5"/>
+      <circle cx="185" cy="90" r="3.5"/><circle cx="240" cy="90" r="3.5"/>
+      <circle cx="260" cy="90" r="3.5"/><circle cx="315" cy="90" r="3.5"/>
+    </g>
+
+    <!-- Indicazione operativa braccia nei vani -->
+    <text x="175" y="200" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">Infila le braccia nei vani aperti da 449 mm</text>
+    <text x="175" y="216" fill="#64748b" font-size="10" text-anchor="middle">Totale: 10–12 squadrette (2 per divisorio/fianco)</text>
+    <text x="175" y="235" fill="#16a34a" font-size="11" font-weight="800" text-anchor="middle">✓ Fissaggio rapido, solido e invisibile</text>
+  </g>
+
+  <!-- Box Risultato in Basso -->
+  <g transform="translate(40, 365)">
+    <rect x="0" y="0" width="720" height="66" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="8"/>
+    <text x="20" y="26" fill="#16a34a" font-size="13" font-weight="800">PERCHÉ QUESTA SOLUZIONE È IMBATTIBILE:</text>
+    <text x="20" y="46" fill="#334155" font-size="11.5">Avvitare il top da sopra avrebbe rovinato il bellissimo legno di Paulonia con teste di vite e stuccature visibili. Con le squadrette a L da sotto, il top è ancorato con tenuta perfetta ed è 100% puro e liscio come nei mobili dei maestri falegnami.</text>
+  </g>
+</svg>
