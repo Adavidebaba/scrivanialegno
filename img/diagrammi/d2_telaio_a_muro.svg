@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" style="background:#f8fafc; border-radius:12px; font-family:'Inter',system-ui,sans-serif;">
+  <defs>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+    <pattern id="wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/></pattern>
+    <marker id="ak" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="48" fill="#0f172a"/>
+  <text x="24" y="30" fill="#ffffff" font-size="15" font-weight="700">FASE 3 • TELAIO A U FISSATO AL MURO</text>
+  <rect x="619" y="12" width="157" height="24" rx="12" fill="#d97706"/>
+  <text x="698" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">IN BOLLA SUI 3 LATI</text>
+
+  <text x="24.0" y="72.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start" >Vista dall'alto della nicchia: i 3 pezzi che si fissano al muro PRIMA di tutto (bordo superiore a 73 cm da terra)</text>
+  <rect x="29.0" y="80" width="742.1999999999999" height="30" fill="url(#wall)" stroke="#64748b"/>
+  <rect x="29.0" y="110" width="30" height="224.64" fill="#e0e7ff" stroke="#6366f1"/>
+  <rect x="741.1999999999999" y="110" width="30" height="224.64" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="400.0" y="99.0" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle" >PARETE DI FONDO in foratini</text>
+  <text x="44.0" y="254.0" font-size="9" font-weight="700" fill="#4338ca" text-anchor="middle" transform="rotate(-90 44.0 254.0)">CARTONGESSO</text>
+  <text x="756.2" y="254.0" font-size="9" font-weight="700" fill="#4338ca" text-anchor="middle" transform="rotate(90 756.1999999999999 254.0)">CARTONGESSO</text>
+  <rect x="66.2" y="121.52" width="667.8" height="20.16" fill="#e0f2fe" stroke="#0284c7" stroke-dasharray="4"/>
+  <text x="563.0" y="135.6" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle" >canale cavi 35 mm</text>
+  <rect x="67.1" y="110.0" width="666.0" height="11.52" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="241.5" y="119.0" font-size="9" font-weight="800" fill="#7f1d1d" text-anchor="middle" >T1 • 1850 × 64</text>
+  <rect x="59.0" y="110.0" width="8.2" height="213.12" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="733.0" y="110.0" width="8.2" height="213.12" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="80.6" y="242.5" font-size="9.5" font-weight="800" fill="#7f1d1d" text-anchor="start" >T2 • FIANCO 370 × 64 × 20</text>
+  <text x="719.6" y="242.5" font-size="9.5" font-weight="800" fill="#7f1d1d" text-anchor="end" >T2 • FIANCO 370 × 64 × 20</text>
+<circle cx="84.92" cy="115.76" r="4" fill="#0f172a"/><line x1="84.92" y1="115.76" x2="84.92" y2="88" stroke="#0f172a" stroke-width="2"/><circle cx="189.32" cy="115.76" r="4" fill="#0f172a"/><line x1="189.32" y1="115.76" x2="189.32" y2="88" stroke="#0f172a" stroke-width="2"/><circle cx="293.72" cy="115.76" r="4" fill="#0f172a"/><line x1="293.72" y1="115.76" x2="293.72" y2="88" stroke="#0f172a" stroke-width="2"/><circle cx="408.91999999999996" cy="115.76" r="4" fill="#0f172a"/><line x1="408.91999999999996" y1="115.76" x2="408.91999999999996" y2="88" stroke="#0f172a" stroke-width="2"/><circle cx="513.3199999999999" cy="115.76" r="4" fill="#0f172a"/><line x1="513.3199999999999" y1="115.76" x2="513.3199999999999" y2="88" stroke="#0f172a" stroke-width="2"/><circle cx="617.72" cy="115.76" r="4" fill="#0f172a"/><line x1="617.72" y1="115.76" x2="617.72" y2="88" stroke="#0f172a" stroke-width="2"/><circle cx="714.92" cy="115.76" r="4" fill="#0f172a"/><line x1="714.92" y1="115.76" x2="714.92" y2="88" stroke="#0f172a" stroke-width="2"/><circle cx="62.6" cy="161.84" r="3.5" fill="#4338ca"/><line x1="62.6" y1="161.84" x2="40.6" y2="161.84" stroke="#4338ca" stroke-width="2"/><circle cx="737.6" cy="161.84" r="3.5" fill="#4338ca"/><line x1="737.6" y1="161.84" x2="759.6" y2="161.84" stroke="#4338ca" stroke-width="2"/><circle cx="62.6" cy="207.92000000000002" r="3.5" fill="#4338ca"/><line x1="62.6" y1="207.92000000000002" x2="40.6" y2="207.92000000000002" stroke="#4338ca" stroke-width="2"/><circle cx="737.6" cy="207.92000000000002" r="3.5" fill="#4338ca"/><line x1="737.6" y1="207.92000000000002" x2="759.6" y2="207.92000000000002" stroke="#4338ca" stroke-width="2"/><circle cx="62.6" cy="254.0" r="3.5" fill="#4338ca"/><line x1="62.6" y1="254.0" x2="40.6" y2="254.0" stroke="#4338ca" stroke-width="2"/><circle cx="737.6" cy="254.0" r="3.5" fill="#4338ca"/><line x1="737.6" y1="254.0" x2="759.6" y2="254.0" stroke="#4338ca" stroke-width="2"/><circle cx="62.6" cy="300.08000000000004" r="3.5" fill="#4338ca"/><line x1="62.6" y1="300.08000000000004" x2="40.6" y2="300.08000000000004" stroke="#4338ca" stroke-width="2"/><circle cx="737.6" cy="300.08000000000004" r="3.5" fill="#4338ca"/><line x1="737.6" y1="300.08000000000004" x2="759.6" y2="300.08000000000004" stroke="#4338ca" stroke-width="2"/><rect x="32.6" y="124.39999999999999" width="30" height="14.4" fill="#16a34a" opacity="0.85"/><rect x="737.6" y="124.39999999999999" width="30" height="14.4" fill="#16a34a" opacity="0.85"/>
+  <text x="84.2" y="148.6" font-size="9.5" font-weight="800" fill="#15803d" text-anchor="start" >← foro Ø25 a 37,5 mm dal muro</text>
+  <text x="716.0" y="148.6" font-size="9.5" font-weight="800" fill="#15803d" text-anchor="end" >foro Ø25 a 37,5 mm dal muro →</text>
+  <circle cx="399.2" cy="131.6" r="5.8500000000000005" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="399.2" y="155.6" font-size="9" font-weight="600" fill="#0f172a" text-anchor="middle" >Ø25 su top e fondo, sopra il canale</text>
+  <line x1="59.0" y1="334.64" x2="741.1999999999999" y2="334.64" stroke="#64748b" stroke-dasharray="6"/>
+  <text x="400.0" y="328.6" font-size="10" font-weight="500" fill="#64748b" text-anchor="middle" >filo esterno della nicchia (390 mm) — qui arriveranno i frontali</text>
+  <line x1="59.0" y1="356.6" x2="741.2" y2="356.6" stroke="#334155" stroke-width="1" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="400.1" y="351.6" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle" >nicchia 1895 mm (punto più stretto)</text>
+  <line x1="167.0" y1="110.0" x2="167.0" y2="323.1" stroke="#334155" stroke-width="1" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="185.0" y="259.8" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle" >370</text>
+  <circle cx="60" cy="384.64" r="4" fill="#0f172a"/><text x="72.0" y="388.6" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >7 tasselli DuoPower 8×65 + viti 5×90, ogni ~30 cm (senza percussione; mai sulla verticale di una presa)</text>
+  <circle cx="60" cy="402.64" r="3.5" fill="#4338ca"/><text x="72.0" y="406.6" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >4 viti autoperforanti 4,2×50 per fianco nella traversa, a 90-170-250-330 mm dal muro</text>
+  <rect x="55" y="414.64" width="10" height="10" fill="#16a34a"/><text x="72.0" y="424.6" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >foro Ø25 nel fianco, poi nel cartongesso e nella traversa (tazza bimetallica) + passacavo in gomma</text>
+
+</svg>

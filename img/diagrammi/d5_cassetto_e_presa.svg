@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" style="background:#f8fafc; border-radius:12px; font-family:'Inter',system-ui,sans-serif;">
+  <defs>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+    <pattern id="wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/></pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="48" fill="#0f172a"/>
+  <text x="24" y="30" fill="#ffffff" font-size="15" font-weight="700">FASE 5 • SCATOLE CASSETTO SENZA GUIDE</text>
+  <rect x="655" y="12" width="121" height="24" rx="12" fill="#d97706"/>
+  <text x="716" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">LEGNO SU LEGNO</text>
+
+  <text x="40" y="75" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" >Scatola cassetto vista dall'alto</text>
+  <rect x="60" y="100" width="20" height="230" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/><rect x="360" y="100" width="20" height="230" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="80" y="100" width="280" height="20" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/><rect x="80" y="310" width="280" height="20" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="220" y="114" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="middle" >traverso posteriore: asola aperta Ø25 in alto</text>
+  <text x="220" y="324" font-size="9.5" font-weight="700" fill="#7c2d12" text-anchor="middle" >traverso anteriore: 4 fori Ø4 fatti PRIMA</text>
+  <text x="52" y="215" font-size="10" font-weight="700" fill="#78350f" text-anchor="middle" transform="rotate(-90 52 215)">sponda</text>
+  <text x="392" y="215" font-size="10" font-weight="700" fill="#78350f" text-anchor="middle" transform="rotate(90 392 215)">sponda</text>
+<circle cx="70" cy="106" r="2.6" fill="#0f172a"/><circle cx="70" cy="114" r="2.6" fill="#0f172a"/><circle cx="70" cy="316" r="2.6" fill="#0f172a"/><circle cx="70" cy="324" r="2.6" fill="#0f172a"/><circle cx="370" cy="106" r="2.6" fill="#0f172a"/><circle cx="370" cy="114" r="2.6" fill="#0f172a"/><circle cx="370" cy="316" r="2.6" fill="#0f172a"/><circle cx="370" cy="324" r="2.6" fill="#0f172a"/>
+  <text x="220" y="200" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle" >esterni: 441 × 315 (traversi 401)</text>
+  <text x="220" y="218" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle" >centrali: 448 × 315 (traversi 408); sponde tutte 315</text>
+  <text x="220" y="240" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle" >altezza sponde 57 + fondo 5 = 62 nel vano da 65</text>
+  <text x="60" y="352" font-size="10" font-weight="600" fill="#0f172a" text-anchor="start" >● 2 viti 4×45 per angolo (sponda → traverso) + colla</text>
+  <text x="60" y="368" font-size="10" font-weight="600" fill="#0f172a" text-anchor="start" >Fondo compensato 5 mm SOTTO: colla + viti 3×20 ogni 10 cm,</text>
+  <text x="60" y="382" font-size="10" font-weight="600" fill="#0f172a" text-anchor="start" >teste a filo. Misura le 2 diagonali: devono essere uguali.</text>
+  <line x1="420" y1="60" x2="420" y2="410" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="440" y="75" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" >Presa invisibile: come si apre</text>
+  <rect x="470" y="130" width="230" height="26" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/><text x="585" y="147" font-size="10" font-weight="700" fill="#78350f" text-anchor="middle" >top</text>
+  <rect x="470" y="262" width="198" height="26" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/><text x="560" y="279" font-size="10" font-weight="700" fill="#78350f" text-anchor="middle" >fondo</text>
+  <rect x="668" y="262" width="32" height="26" fill="#fff" stroke="#b45309" stroke-dasharray="4"/>
+  <rect x="490" y="254" width="210" height="8" fill="#bae6fd" stroke="#0284c7"/>
+  <rect x="674" y="160" width="26" height="94" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="700" y="132" width="26" height="154" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="713" y="212" font-size="10" font-weight="800" fill="#7c2d12" text-anchor="middle" transform="rotate(-90 713 212)">frontale</text>
+  <path d="M 684 330 C 684 300, 686 290, 690 272" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+  <line x1="700" y1="350" x2="760" y2="350" stroke="#dc2626" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="440" y="330" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="start" >Il dito entra da sotto nell'incavo del fondo</text>
+  <text x="440" y="346" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="start" >e tira il frontale da dietro.</text>
+  <text x="440" y="372" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Dal divano non si vede nulla: frontale intero,</text>
+  <text x="440" y="388" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >nessuna maniglia, nessun foro.</text>
+  <text x="440" y="110" font-size="10" font-weight="500" fill="#64748b" text-anchor="start" >vista di fianco, zona anteriore</text>
+
+<circle cx="92" cy="320" r="2.6" fill="#c2410c"/>
+<circle cx="104" cy="320" r="2.6" fill="#c2410c"/>
+<circle cx="336" cy="320" r="2.6" fill="#c2410c"/>
+<circle cx="348" cy="320" r="2.6" fill="#c2410c"/>
+  <path d="M 207.5 100 A 12.5 12.5 0 0 0 232.5 100" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+</svg>

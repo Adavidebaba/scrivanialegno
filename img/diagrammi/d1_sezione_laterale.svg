@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="100%" style="background:#f8fafc; border-radius:12px; font-family:'Inter',system-ui,sans-serif;">
+  <defs>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+    <pattern id="wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/></pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="48" fill="#0f172a"/>
+  <text x="24" y="30" fill="#ffffff" font-size="15" font-weight="700">COME È FATTA • TELAIO A MURO NASCOSTO + MANICOTTO</text>
+  <rect x="619" y="12" width="157" height="24" rx="12" fill="#d97706"/>
+  <text x="698" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">ZERO STAFFE A VISTA</text>
+
+  <text x="24" y="72" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" >Sezione laterale (vista di fianco): cosa regge cosa</text>
+  <rect x="40" y="90" width="50" height="300" fill="url(#wall)" stroke="#64748b"/>
+  <text x="65" y="385" font-size="10" font-weight="700" fill="#475569" text-anchor="middle" >MURO</text>
+  <text x="65" y="104" font-size="9" font-weight="500" fill="#475569" text-anchor="middle" >foratini</text>
+  <!-- top / fondo -->
+  <rect x="90" y="150" width="555" height="30" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
+  <text x="370" y="170" font-size="11" font-weight="700" fill="#78350f" text-anchor="middle" >TOP 1890 × 370 × 20  —  nessuna vite a vista, incollato ai divisori</text>
+  <rect x="90" y="277.5" width="517" height="30" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
+  <path d="M 607 277.5 L 645 277.5 L 645 307.5 L 607 307.5" fill="#ffffff" stroke="#b45309" stroke-dasharray="4"/>
+  <text x="330" y="297" font-size="11" font-weight="700" fill="#78350f" text-anchor="middle" >FONDO 1890 × 370 × 20  —  pista di scorrimento dei cassetti</text>
+  <!-- retro a muro -->
+  <rect x="90" y="180" width="30" height="96" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="105" y="200" font-size="10" font-weight="800" fill="#7f1d1d" text-anchor="middle" >T1</text>
+  <line x1="45" y1="228" x2="120" y2="228" stroke="#334155" stroke-width="4"/>
+  <rect x="48" y="223" width="40" height="10" fill="#94a3b8" stroke="#334155"/>
+  <!-- vite da sotto -->
+  <line x1="105" y1="307" x2="105" y2="245" stroke="#334155" stroke-width="3.5"/>
+  <path d="M 99 307.5 L 111 307.5 L 105 300 Z" fill="#334155"/>
+  <!-- cassetto -->
+  <rect x="172.5" y="270" width="472.5" height="7.5" fill="#bae6fd" stroke="#0284c7"/>
+  <rect x="172.5" y="184.5" width="30" height="85.5" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="615" y="184.5" width="30" height="85.5" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="202.5" y="184.5" width="412.5" height="85.5" fill="#fffbeb" stroke="#b45309" stroke-dasharray="5"/>
+  <text x="390" y="222" font-size="11" font-weight="700" fill="#78350f" text-anchor="middle" >4 CASSETTI profondi 315: utile interno 401 (o 408) × 275 × 57</text>
+  <text x="390" y="240" font-size="10" font-weight="500" fill="#92400e" text-anchor="middle" >dietro: canale cavi da 35 mm su tutta la larghezza</text>
+  <!-- frontale -->
+  <rect x="645" y="151.5" width="30" height="154.5" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="660" y="232" font-size="10" font-weight="800" fill="#7c2d12" text-anchor="middle" transform="rotate(-90 660 232)">FRONTALE 471 × 103</text>
+  <line x1="630" y1="228" x2="668" y2="228" stroke="#334155" stroke-width="3"/>
+  <!-- note -->
+  <line x1="60" y1="322" x2="64" y2="238" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="24" y="336" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="start" >① Tassello Ø8 + vite 5×90 nei foratini</text>
+  <line x1="150" y1="360" x2="108" y2="312" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="110" y="372" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="start" >② Vite 4×45 da sotto: fondo → fascia retro (senza colla = smontabile)</text>
+  <line x1="640" y1="345" x2="627" y2="312" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="500" y="360" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="start" >③ Incavo presa dita nel fondo (25 mm)</text>
+  <line x1="730" y1="200" x2="672" y2="226" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="790" y="190" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="end" >④ Viti 4×35</text>
+  <text x="790" y="203" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="end" >dall'interno</text>
+  <line x1="90" y1="410" x2="675" y2="410" stroke="#334155" stroke-width="1" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="382.5" y="405.0" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle" >390 mm = profondità nicchia (370 scocca + 20 frontale): frontali a filo muro</text>
+  <line x1="700" y1="150" x2="700" y2="307.5" stroke="#334155" stroke-width="1" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="718" y="232" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle" >105</text>
+  <line x1="90" y1="128" x2="120" y2="128" stroke="#334155" stroke-width="1" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="105" y="122" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle" >20</text>
+  <text x="128" y="132" font-size="10" font-weight="500" fill="#334155" text-anchor="start" >fascia retro alta 64 (1 mm di gioco nel vano da 65)</text>
+
+  <rect x="120" y="184.5" width="52.5" height="92" fill="#e0f2fe" stroke="#0284c7" stroke-dasharray="3"/>
+  <circle cx="140" cy="262" r="7.5" fill="#334155"/><circle cx="156" cy="266" r="5" fill="#0284c7"/>
+  <text x="146" y="198" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">CANALE</text>
+  <text x="146" y="209" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">35</text>
+  <circle cx="146" cy="160" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="2"/>
+  <text x="128" y="143" font-size="9" font-weight="700" fill="#0f172a">Ø25 top / fondo / fianchi</text>
+</svg>

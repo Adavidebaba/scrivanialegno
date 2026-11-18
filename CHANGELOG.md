@@ -4,7 +4,41 @@ Tutte le modifiche e la logica fondamentale del progetto sono riassunte in quest
 
 ---
 
-## [1.0.0] - 2026-11-02
+## [2.2.0] - 2026-11-18
+
+- **Piano tagli**: tutti i 30 pezzi in paulonia da **1 pannello 1220 × 2440** (8 strisce per lungo, lama 4 mm, rifilo 5 mm); il secondo fianco a muro dallo sfrido del top. Fondi cassetti da compensato 5 mm ≥ 1000 × 700.
+- `scheda_taglio.html`: schema in scala del pannello e del compensato con sequenza per la sezionatrice. `lista_acquisti.html`: quantità del legno.
+
+## [2.1.0] - 2026-11-18
+
+- **Canale cavi 35 mm** su tutta la larghezza dietro i cassetti (prima: 85 mm dietro i soli centrali). Tutti i cassetti profondi 315 (utile 275), divisori tutti 315.
+- **Passacavi Ø25 ovunque** (tripolare 16 A + UTP): top, fondo, **fianchi a muro** (verso cartongesso e traversa) e **asole aperte** nel retro di tutti e 4 i cassetti. Rimossi Ø60 e Ø35.
+- Fianchi a muro allungati a 370 (fino al muro), fascia retro tra i due. Squadrette solo provvisorie.
+- Legno in pannelli 1220 × 2440: piano tagli rimandato a progetto chiuso; schemi di taglio rimossi dalla scheda.
+- Linea 16 A dell'impianto: terminazione da definire con l'elettricista (nota nella guida).
+
+## [2.0.0] - 2026-11-17
+
+### Misure corrette
+- Nicchia `1895 × 390 mm` → mobile `1890 × 390 × 105 mm`, a filo nicchia. Paulonia `20 mm`, fondi cassetti `5 mm`. Luce interna `65 mm`.
+
+### Costruzione ripensata (sostituisce quella della 1.0.0 qui sotto)
+- **Telaio a U a muro nascosto** (fascia retro 1850×64 + 2 fianchi 350×64) e **manicotto** top+3 divisori+fondo che ci si infila sopra, bloccato con 12 viti da sotto senza colla.
+- **Cassetti senza guide** (legno su legno), niente push-to-open. Presa tramite **incavo a mezzaluna nel fondo**; frontali interi.
+- Divisorio centrale e cassetti centrali accorciati per il tunnel cavi sotto la ghiera centrale.
+- Top senza viti: incollato ai divisori, squadrette a L usate come morsetti provvisori.
+- Motivo: la procedura 1.0.0 chiedeva di forare il muro e avvitare il top lavorando dentro vani alti pochi centimetri, e i fori Ø60 centrali cadevano sul divisorio centrale.
+
+### File
+- `js/DeskModel.js`: nuova geometria (gruppo `frame`, due misure di cassetto, incavi). `index.html`: testi e cache-bust `v=3`.
+- `GUIDA_MONTAGGIO.md`, `guida_montaggio.html`: riscritte, 8 fasi + capitolo verifiche + tabella viti.
+- `scheda_taglio.html`, `lista_acquisti.html`: rigenerate (chiave localStorage `desk_shopping_list_state_v2`).
+- `img/diagrammi/`: 6 nuovi diagrammi `d1…d6`, rimossi i vecchi `fase*`.
+- `PROGETTO.md`: riscritto.
+
+---
+
+## [1.0.0] - 2026-11-02 (superata)
 
 ### Stato Iniziale e Logica del Progetto
 - **Tipologia**: Scrivania a sbalzo sospesa a scomparsa per nicchia muraria (senza gambe).
@@ -37,3 +71,4 @@ Tutte le modifiche e la logica fondamentale del progetto sono riassunte in quest
 - `scheda_taglio.html`: Distinta di taglio dettagliata e schemi interattivi di sezionamento tavole.
 - `lista_acquisti.html`: Elenco completo materiali lignei, ferramenta, guide push-to-open e finiture con costi stimati.
 - `guida_montaggio.html`: Manuale operativo passo-passo diviso in 4 fasi operative illustrate.
+

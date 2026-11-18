@@ -11,18 +11,25 @@ class DeskModel {
       top: new THREE.Group(),
       bottom: new THREE.Group(),
       sides: new THREE.Group(),
+      frame: new THREE.Group(),
       dividers: new THREE.Group(),
       drawers: new THREE.Group()
     };
 
-    // Dimensioni in metri
+    // Dimensioni in metri (nicchia 1895 × 390 mm, legno 20 mm)
     this.dims = {
-      width: 1.885,
-      depth: 0.385,
-      height: 0.120,
-      thick: 0.018,
-      carcassDepth: 0.367, // 385mm - 18mm frontale
-      internalHeight: 0.084 // 120mm - (2 * 18mm)
+      nicheWidth: 1.895,
+      width: 1.890,          // manicotto: 5 mm di gioco totale nella nicchia
+      depth: 0.390,          // a filo nicchia, frontali inclusi
+      height: 0.105,
+      thick: 0.020,
+      carcassDepth: 0.370,   // 390 - 20 mm di frontale
+      internalHeight: 0.065, // 105 - (2 × 20)
+      frameHeight: 0.064,    // telaio a muro: 1 mm di gioco per infilare il manicotto
+      plyThick: 0.005,
+      tunnel: 0.035,         // canale cavi dietro i cassetti
+      rearT: 0.020,          // spessore fascia retro a muro
+      hole: 0.025            // tutti i passacavi Ø25
     };
 
     this.woodTexture = TextureGenerator.createWoodTexture(1024, 1024);
@@ -125,202 +132,231 @@ class DeskModel {
     return group;
   }
 
-  buildCarcass() {
-    const { width, carcassDepth, height, thick, internalHeight } = this.dims;
+  /** z (in metri, origine al centro della scocca) del centro del canale cavi */
+  tunnelZ() {
+    const { carcassDepth, rearT, tunnel } = this.dims;
+    return -(carcassDepth / 2) + rearT + tunnel / 2; // 37,5 mm dal muro
+  }
 
-    // Top
-    const topMesh = this.createPartMesh(width, thick, carcassDepth, this.woodMaterial, {
+  buildCarcass() {
+    const { width, height, thick, hole } = this.dims;
+    const holeZ = this.tunnelZ();
+
+    const topMesh = this.createPartMesh(width, thick, this.dims.carcassDepth, this.woodMaterial, {
       name: 'Piano Superiore (Top)',
-      category: 'Scocca Esterna',
-      dimensions: '1885 × 367 × 18 mm',
+      category: 'Manicotto (montato al banco)',
+      dimensions: '1890 × 370 × 20 mm',
       quantity: 1,
-      function: 'Piano di lavoro principale. Superficie a vista continua con ghiera passacavi centrale.',
-      hint: 'Fissato dall\'interno dei vani con viti corte da 15mm e squadrette per lasciare il top integro.'
+      function: 'Piano di lavoro. Nessuna vite a vista: è incollato ai 3 divisori e appoggia sul telaio a muro.',
+      hint: 'Si lavora capovolto: divisori incollati sulla faccia inferiore, tenuti in squadra da squadrette a L provvisorie finché la colla tira.'
     });
     topMesh.position.set(0, (height / 2) - (thick / 2), 0);
     this.explodeGroups.top.add(topMesh);
 
-    // Passacavi Top (Centrale posteriore)
-    this.createCableGrommet(0, (height / 2) - (thick / 2) + 0.001, -(carcassDepth / 2) + 0.055, 0.060, 'none', {
-      name: 'Ghiera Passacavi Top (Ø 60 mm)',
+    this.createCableGrommet(0, (height / 2) - (thick / 2) + 0.001, holeZ, hole, 'none', {
+      name: 'Passacavi Top (Ø 25 mm)',
       category: 'Canalizzazione Cavi',
-      dimensions: 'Ø 60 mm (Circolare)',
+      dimensions: 'Ø 25 mm – centro a 945 mm dal lato e 37,5 mm dal bordo posteriore',
       quantity: 1,
-      function: 'Uscita superiore per alimentare PC, monitor e lampada dal tunnel posteriore.',
-      hint: 'Eseguire con sega a tazza da 60 mm a circa 5-6 cm dal bordo posteriore.'
+      function: 'Fa salire sul piano LAN e cavetti (USB, alimentatori senza spina). Le spine non passano.',
+      hint: 'Sega a tazza Ø25 dalla faccia buona finché spunta il pilota, poi finisci dal retro.'
     }, this.explodeGroups.top);
 
-    // Fondo
-    const bottomMesh = this.createPartMesh(width, thick, carcassDepth, this.woodMaterial, {
+    const bottomMesh = this.createPartMesh(width, thick, this.dims.carcassDepth, this.woodMaterial, {
       name: 'Pannello Inferiore (Fondo)',
-      category: 'Scocca Esterna',
-      dimensions: '1885 × 367 × 18 mm',
+      category: 'Manicotto (montato al banco)',
+      dimensions: '1890 × 370 × 20 mm',
       quantity: 1,
-      function: 'Base portante della scrivania con foro di ingresso cavi dalla presa a 54 cm.',
-      hint: 'Avvitato dal basso con viti 4×45mm svasate direttamente nei divisori verticali.'
+      function: 'Chiude il manicotto da sotto, fa da pista di scorrimento ai cassetti e si avvita al telaio a muro.',
+      hint: 'Viti 4×45 dal basso: 9 nei divisori (con colla) e 12 nel telaio a muro (senza colla, così resta smontabile).'
     });
     bottomMesh.position.set(0, -(height / 2) + (thick / 2), 0);
     this.explodeGroups.bottom.add(bottomMesh);
 
-    // Passacavi Fondo (Centrale posteriore in asse con la presa)
-    this.createCableGrommet(0, -(height / 2) + (thick / 2) - 0.001, -(carcassDepth / 2) + 0.055, 0.060, 'none', {
-      name: 'Foro Ingresso Cavi Fondo (Ø 60 mm)',
+    this.createCableGrommet(0, -(height / 2) + (thick / 2) - 0.001, holeZ, hole, 'none', {
+      name: 'Passacavi Fondo (Ø 25 mm)',
       category: 'Canalizzazione Cavi',
-      dimensions: 'Ø 60 mm (Circolare)',
+      dimensions: 'Ø 25 mm – stessa posizione del foro sul top',
       quantity: 1,
-      function: 'Ingresso cavi dalla presa a muro posta a quota 54 cm verso il tunnel tecnico posteriore.',
-      hint: 'Foro con sega a tazza da 60 mm posizionato sopra la presa a muro.'
+      function: 'Ingresso cavi dalla presa a muro a 54 cm. Un cavo con spina passa solo con spina smontabile.',
+      hint: 'Stessa tracciatura del top: 945 mm dal lato, 37,5 mm dal bordo posteriore.'
     }, this.explodeGroups.bottom);
 
-    // Fianchi
-    this.buildSides(width, internalHeight, carcassDepth, thick);
-    // Divisori interni
-    this.buildDividers(width, internalHeight, carcassDepth, thick);
+    this.frontCenters().forEach((x, i) => {
+      this.createCableGrommet(x, -(height / 2) + (thick / 2) - 0.001, (this.dims.carcassDepth / 2) - 0.012, 0.056, 'none', {
+        name: `Incavo Presa Dita Cassetto #${i + 1}`,
+        category: 'Canalizzazione Cavi',
+        dimensions: 'Mezzaluna ~59 × 25 mm sul bordo anteriore del fondo',
+        quantity: 4,
+        function: 'Si infilano le dita da sotto e si tira il frontale da dietro: presa invisibile, frontale intatto.',
+        hint: 'Sega a tazza Ø60 con un martire stretto contro il bordo: punta pilota 5 mm dentro il martire.'
+      }, this.explodeGroups.bottom);
+    });
+
+    this.buildWallFrame();
+    this.buildDividers();
   }
 
-  buildSides(width, internalHeight, carcassDepth, thick) {
-    const halfW = width / 2;
+  /** Centri (x) dei 4 frontali da 471 mm con fughe da 2 mm */
+  frontCenters() {
+    const w = 0.471, gap = 0.002, start = -(this.dims.width / 2);
+    return [0, 1, 2, 3].map(i => start + i * (w + gap) + w / 2);
+  }
+
+  buildWallFrame() {
+    const { nicheWidth, carcassDepth, thick, frameHeight, internalHeight, rearT, hole } = this.dims;
+    const y = (internalHeight - frameHeight) / 2;
+    const rear = -(carcassDepth / 2);
+
+    const back = this.createPartMesh(1.850, frameHeight, rearT, this.woodMaterial, {
+      name: 'Fascia Retro a Muro',
+      category: 'Telaio a U (fissato al muro)',
+      dimensions: '1850 × 64 × 20 mm',
+      quantity: 1,
+      function: 'Regge il bordo posteriore del mobile; sta tra i due fianchi a muro. Resta nascosta dentro il manicotto.',
+      hint: '7 tasselli Ø8 nei foratini (foratura SENZA percussione) con viti 5×90, bordo superiore sulla linea a 73 cm.'
+    });
+    back.position.set(0, y, rear + rearT / 2);
+    this.explodeGroups.frame.add(back);
+
     [-1, 1].forEach(side => {
-      const mesh = this.createPartMesh(thick, internalHeight, carcassDepth, this.woodMaterial, {
-        name: side === -1 ? 'Fianco Sinistro' : 'Fianco Destro',
-        category: 'Struttura Laterale',
-        dimensions: '367 × 84 × 18 mm',
+      const x = side * (nicheWidth / 2 - thick / 2);
+      const mesh = this.createPartMesh(thick, frameHeight, carcassDepth, this.woodMaterial, {
+        name: side === -1 ? 'Fianco a Muro Sinistro' : 'Fianco a Muro Destro',
+        category: 'Telaio a U (fissato al muro)',
+        dimensions: '370 × 64 × 20 mm – foro Ø25',
         quantity: 2,
-        function: 'Chiusura laterale e punto di ancoraggio alle traverse in cartongesso della nicchia.',
-        hint: 'Predisporre 2 fori svasati interni per avvitare direttamente ai montanti metallici della nicchia.'
+        function: 'Regge il mobile su tutta la profondità, fa da sponda al cassetto esterno e porta il foro Ø25 per i cavi che arrivano dal cartongesso.',
+        hint: '4 viti autoperforanti 4,2×50 nella traversa (a 90/170/250/330 mm dal muro). Foro Ø25 a 37,5 mm dal muro, a metà altezza.'
       });
-      mesh.position.set(side * (halfW - thick / 2), 0, 0);
+      mesh.position.set(x, y, 0);
       this.explodeGroups.sides.add(mesh);
+
+      this.createCableGrommet(x, y, this.tunnelZ(), hole, 'z', {
+        name: `Foro Cavi Laterale ${side === -1 ? 'SX' : 'DX'} (Ø 25 mm)`,
+        category: 'Canalizzazione Cavi',
+        dimensions: 'Ø 25 mm – centro a 37,5 mm dal muro di fondo, ~69,8 cm da terra',
+        quantity: 2,
+        function: 'Fa entrare nel canale cavi la linea 16 A e la LAN che arrivano dentro la parete in cartongesso.',
+        hint: 'Prima il fianco, poi si fora cartongesso e traversa usando il foro del fianco come dima (tazza bimetallica). Passacavo in gomma sul metallo.'
+      }, this.explodeGroups.sides);
     });
   }
 
-  buildDividers(width, internalHeight, carcassDepth, thick) {
-    const bayWidth = (width - (2 * thick) - (3 * thick)) / 4; // ~0.4487m
-    const leftStart = -(width / 2) + thick;
-
-    for (let i = 1; i <= 3; i++) {
-      const x = leftStart + i * (bayWidth + thick) - (thick / 2);
-      const mesh = this.createPartMesh(thick, internalHeight, carcassDepth, this.woodMaterial, {
-        name: `Divisorio Interno #${i}`,
-        category: 'Setto Strutturale',
-        dimensions: '367 × 84 × 18 mm',
+  buildDividers() {
+    const { carcassDepth, thick, internalHeight, rearT, tunnel } = this.dims;
+    const len = carcassDepth - rearT - tunnel; // 315
+    const front = carcassDepth / 2;
+    [-0.4725, 0, 0.4725].forEach((x, i) => {
+      const mesh = this.createPartMesh(thick, internalHeight, len, this.woodMaterial, {
+        name: `Divisorio #${i + 1}`,
+        category: 'Manicotto (montato al banco)',
+        dimensions: '315 × 65 × 20 mm',
         quantity: 3,
-        function: i === 2 
-          ? 'Setto centrale dotato di foro passacavi per collegare i due cassetti centrali e irrigidire la campata.'
-          : 'Crea i 4 vani per i cassetti e fornisce irrigidimento continuo anti-flessione alla campata.',
-        hint: 'Fissare con 2 viti da sotto e 1 squadretta invisibile a L sul top per ciascun lato.'
+        function: 'Unisce top e fondo in un unico scatolato rigido e guida i cassetti. Finisce dove inizia il canale cavi.',
+        hint: 'A filo del bordo anteriore. Colla sul top (squadrette provvisorie), poi colla + 3 viti 4×45 dal fondo.'
       });
-      mesh.position.set(x, 0, 0);
+      mesh.position.set(x, 0, front - len / 2);
       this.explodeGroups.dividers.add(mesh);
-
-      // Sul divisorio centrale (#2), aggiungi il foro di comunicazione cavi 35 mm
-      if (i === 2) {
-        this.createCableGrommet(x, 0, -(carcassDepth / 2) + 0.055, 0.035, 'z', {
-          name: 'Foro Passacavi Divisorio Centrale (Ø 35 mm)',
-          category: 'Canalizzazione Cavi',
-          dimensions: 'Ø 35 mm (Circolare)',
-          quantity: 1,
-          function: 'Collega i due vani centrali per far passare i cavetti USB di ricarica per telefoni/tablet.',
-          hint: 'Eseguire con punta a mecchia da 35 mm a metà altezza del divisorio verso il fondo.'
-        }, this.explodeGroups.dividers);
-      }
-    }
+    });
   }
 
   buildDrawers() {
-    const { width, thick, internalHeight, carcassDepth } = this.dims;
-    const bayWidth = (width - (2 * thick) - (3 * thick)) / 4;
-    const leftStart = -(width / 2) + thick + bayWidth / 2;
-
-    for (let i = 0; i < 4; i++) {
-      const xCenter = leftStart + i * (bayWidth + thick);
+    const { carcassDepth } = this.dims;
+    const centers = this.frontCenters();
+    const bayCenters = [-0.705, -0.23625, 0.23625, 0.705];
+    centers.forEach((xCenter, i) => {
+      const outer = (i === 0 || i === 3);
       const drawerGroup = new THREE.Group();
       drawerGroup.position.set(xCenter, 0, 0);
-
-      this.buildSingleDrawer(drawerGroup, i, bayWidth, internalHeight, carcassDepth);
+      this.buildSingleDrawer(drawerGroup, i, {
+        boxW: outer ? 0.441 : 0.448,
+        boxDepth: 0.315,
+        offsetX: bayCenters[i] - xCenter,
+        outer
+      }, carcassDepth);
       this.drawers.push(drawerGroup);
       this.explodeGroups.drawers.add(drawerGroup);
-    }
+    });
   }
 
-  buildSingleDrawer(group, index, bayWidth, internalHeight, carcassDepth) {
-    const frontW = 0.469; // 1885 / 4 con micro-giochi
-    const frontH = 0.118;
-    const boxW = bayWidth - 0.026; // 26mm per guide telescopiche
-    const boxDepth = 0.300; // guide da 300mm standard
-    const boxH = 0.060;
-
-    // Frontale a toppa
-    const frontMesh = this.createPartMesh(frontW, frontH, 0.018, this.woodMaterial, {
+  buildSingleDrawer(group, index, spec, carcassDepth) {
+    const { thick, height } = this.dims;
+    const frontMesh = this.createPartMesh(0.471, 0.103, thick, this.woodMaterial, {
       name: `Frontale Cassetto #${index + 1}`,
       category: 'Frontale Esterno',
-      dimensions: '469 × 118 × 18 mm',
+      dimensions: '471 × 103 × 20 mm',
       quantity: 4,
-      function: 'Frontale a toppa pulito con meccanismo push-to-open (senza maniglie esterne).',
-      hint: 'Fissato dall\'interno della scatola cassetto con viti 4×30mm per nascondere le teste.'
+      function: 'Frontale a toppa a filo nicchia, senza maniglie: si apre dall\'incavo sotto il fondo. Fa anche da battuta di chiusura.',
+      hint: 'Posizionato con biadesivo e spessori da 2 mm, poi 4 viti 4×35 dall\'interno del cassetto.'
     });
-    frontMesh.position.set(0, 0, (carcassDepth / 2) + 0.009);
+    frontMesh.position.set(0, 0, (carcassDepth / 2) + thick / 2);
     group.add(frontMesh);
-
-    // Scatola cassetto (sponde, retro, fondo)
-    this.buildDrawerBox(group, index, boxW, boxH, boxDepth);
+    this.buildDrawerBox(group, index, spec, carcassDepth, height);
   }
 
-  buildDrawerBox(group, index, boxW, boxH, boxDepth) {
-    const thick = 0.018;
-    // Sponde laterali (2)
+  buildDrawerBox(group, index, spec, carcassDepth, height) {
+    const { thick, plyThick, hole } = this.dims;
+    const { boxW, boxDepth, offsetX, outer } = spec;
+    const sideH = 0.057;
+    const floorY = -(height / 2) + thick;
+    const sideY = floorY + plyThick + sideH / 2;
+    const zCenter = carcassDepth / 2 - boxDepth / 2;
+    const mm = v => Math.round(v * 1000);
+    const kind = outer ? 'esterno' : 'centrale';
+
     [-1, 1].forEach(side => {
-      const sideMesh = this.createPartMesh(thick, boxH, boxDepth, this.woodMaterial, {
+      const sideMesh = this.createPartMesh(thick, sideH, boxDepth, this.woodMaterial, {
         name: `Sponda Cassetto #${index + 1} (${side === -1 ? 'SX' : 'DX'})`,
-        category: 'Cassetti',
-        dimensions: '300 × 60 × 18 mm',
+        category: `Cassetto ${kind}`,
+        dimensions: '315 × 57 × 20 mm',
         quantity: 8,
-        function: 'Sponda laterale su cui viene avvitata la guida telescopica push-to-open.',
-        hint: 'Avvitare a filo inferiore la porzione mobile della guida push-to-open da 300mm.'
+        function: 'Sponda laterale: scorre legno su legno contro divisorio/fianco (2 mm di gioco per lato).',
+        hint: 'Sponde esterne ai traversi: 2 viti 4×45 per angolo + colla. Passare paraffina sulle facce esterne.'
       });
-      sideMesh.position.set(side * (boxW / 2 - thick / 2), -0.01, 0);
+      sideMesh.position.set(offsetX + side * (boxW / 2 - thick / 2), sideY, zCenter);
       group.add(sideMesh);
     });
 
-    // Testata e Retro
     const innerW = boxW - 2 * thick;
     [-1, 1].forEach(pos => {
-      const crossMesh = this.createPartMesh(innerW, boxH, thick, this.woodMaterial, {
-        name: `Traverso ${pos === -1 ? 'Posteriore' : 'Anteriore'} Cassetto #${index + 1}`,
-        category: 'Cassetti',
-        dimensions: `${Math.round(innerW * 1000)} × 60 × 18 mm`,
-        quantity: 8,
-        function: (pos === -1 && (index === 1 || index === 2))
-          ? `Traverso posteriore con asola passacavi per ricaricare smartphone nel cassetto #${index + 1}.`
-          : 'Testata/retro di chiusura della scatola cassetto.',
-        hint: 'Unire alle sponde con viti 4×40mm o fori a tasca prima dell\'applicazione del fondo.'
+      const isBack = pos === -1;
+      const crossMesh = this.createPartMesh(innerW, sideH, thick, this.woodMaterial, {
+        name: `Traverso ${isBack ? 'Posteriore' : 'Anteriore'} Cassetto #${index + 1}`,
+        category: `Cassetto ${kind}`,
+        dimensions: `${mm(innerW)} × 57 × 20 mm`,
+        quantity: 4,
+        function: isBack
+          ? 'Retro del cassetto con asola aperta Ø25 sul bordo superiore: il cavo della ciabattina/caricatore ci si appoggia dentro.'
+          : 'Testata anteriore: da qui partono le 4 viti che reggono il frontale.',
+        hint: isBack
+          ? 'Asola: sega a tazza Ø25 con il centro sul bordo superiore, traverso stretto contro un martire.'
+          : 'Pre-forare 4 fori passanti Ø4 PRIMA di montare la scatola.'
       });
-      crossMesh.position.set(0, -0.01, pos * (boxDepth / 2 - thick / 2));
+      crossMesh.position.set(offsetX, sideY, zCenter + pos * (boxDepth / 2 - thick / 2));
       group.add(crossMesh);
 
-      // Sui 2 cassetti centrali (index === 1 || index === 2), aggiungi l'asola passacavi sul traverso posteriore
-      if (pos === -1 && (index === 1 || index === 2)) {
-        this.createCableGrommet(0, -0.01, -(boxDepth / 2 - thick / 2), 0.025, 'x', {
-          name: `Asola Ricarica Dispositivi Cassetto #${index + 1}`,
+      if (isBack) {
+        this.createCableGrommet(offsetX, sideY + sideH / 2, zCenter - (boxDepth / 2 - thick / 2), hole, 'x', {
+          name: `Asola Cavi Cassetto #${index + 1} (Ø 25 mm)`,
           category: 'Canalizzazione Cavi',
-          dimensions: 'Ø 25 mm',
-          quantity: 2,
-          function: `Consente l'ingresso dei cavetti USB nel cassetto #${index + 1} per caricare dispositivi a cassetto chiuso.`,
-          hint: 'Praticare con punta da 25 mm sul traverso posteriore.'
+          dimensions: 'Mezzaluna aperta 25 × 12,5 mm sul bordo superiore del retro',
+          quantity: 4,
+          function: `Fa entrare il cavo di una ciabattina o di un caricatore nel cassetto #${index + 1}; ~25 cm di ricchezza restano nel canale.`,
+          hint: 'Ci passano affiancati un cavo da 10 mm e una LAN da 6,5 mm.'
         }, group);
       }
     });
 
-    // Fondo in compensato
-    const bottomPlywood = this.createPartMesh(innerW, 0.005, boxDepth, this.plywoodMaterial, {
+    const bottomPlywood = this.createPartMesh(boxW, plyThick, boxDepth, this.plywoodMaterial, {
       name: `Fondo Compensato Cassetto #${index + 1}`,
-      category: 'Cassetti',
-      dimensions: `${Math.round(innerW * 1000)} × 300 × 5 mm`,
-      quantity: 4,
-      function: 'Fondo leggero e resistente in multistrato/compensato sottile.',
-      hint: 'Incollato e avvitato da sotto la scatola cassetto con viti piccole 3×15mm.'
+      category: `Cassetto ${kind}`,
+      dimensions: `${mm(boxW)} × 315 × 5 mm`,
+      quantity: 2,
+      function: 'Fondo in compensato da 5 mm applicato sotto la scatola: la tiene in squadra e scorre sul fondo del mobile.',
+      hint: 'Colla + viti 3×20 ogni 10 cm con teste a filo; paraffina sotto per farlo scorrere.'
     });
-    bottomPlywood.position.set(0, -0.01 - (boxH / 2) - 0.0025, 0);
+    bottomPlywood.position.set(offsetX, floorY + plyThick / 2, zCenter);
     group.add(bottomPlywood);
   }
 
@@ -328,14 +364,15 @@ class DeskModel {
     const f = factor; // 0..1
     this.explodeGroups.top.position.y = f * 0.15;
     this.explodeGroups.bottom.position.y = -f * 0.15;
-    this.explodeGroups.sides.children[0].position.x = -(this.dims.width / 2 - this.dims.thick / 2) - (f * 0.12);
-    this.explodeGroups.sides.children[1].position.x = (this.dims.width / 2 - this.dims.thick / 2) + (f * 0.12);
+    // il telaio a U resta "a muro": arretra rispetto al manicotto
+    this.explodeGroups.frame.position.z = -f * 0.30;
+    this.explodeGroups.sides.position.z = -f * 0.30;
     this.explodeGroups.drawers.position.z = f * 0.22;
   }
 
   setDrawerOpenFactor(factor) {
-    const travelDistance = 0.26; // estrazione 26cm
-    this.drawers.forEach((drawer, i) => {
+    const travelDistance = 0.22; // estrazione 22 cm (senza guide: non sfilare del tutto)
+    this.drawers.forEach(drawer => {
       drawer.position.z = factor * travelDistance;
     });
   }

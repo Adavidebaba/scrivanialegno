@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="100%" style="background:#f8fafc; border-radius:12px; font-family:'Inter',system-ui,sans-serif;">
+  <defs>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+    <pattern id="wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/></pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="48" fill="#0f172a"/>
+  <text x="24" y="30" fill="#ffffff" font-size="15" font-weight="700">FASE 7 • FRONTALI A FILO NICCHIA</text>
+  <rect x="634" y="12" width="142" height="24" rx="12" fill="#d97706"/>
+  <text x="705" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">VENATURA CONTINUA</text>
+
+  <text x="24" y="72" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start" >Vista frontale: 4 frontali da 471 mm, 3 fughe da 2 mm, estremi a filo del top (1890 mm)</text>
+  <rect x="40" y="110" width="20" height="150" fill="url(#wall)" stroke="#64748b"/><rect x="740" y="110" width="20" height="150" fill="url(#wall)" stroke="#64748b"/>
+  <rect x="62" y="140" width="676" height="8" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
+<rect x="62.0" y="150" width="167" height="62" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><text x="145.0" y="186" font-size="12" font-weight="800" fill="#7c2d12" text-anchor="middle" >FRONTALE 1</text><rect x="229.3" y="140" width="2" height="80" fill="#16a34a"/><text x="230.0" y="236" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle" >2 mm</text><rect x="231.6" y="150" width="167" height="62" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><text x="314.6" y="186" font-size="12" font-weight="800" fill="#7c2d12" text-anchor="middle" >FRONTALE 2</text><rect x="398.9" y="140" width="2" height="80" fill="#16a34a"/><text x="399.6" y="236" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle" >2 mm</text><rect x="401.2" y="150" width="167" height="62" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><text x="484.2" y="186" font-size="12" font-weight="800" fill="#7c2d12" text-anchor="middle" >FRONTALE 3</text><rect x="568.5" y="140" width="2" height="80" fill="#16a34a"/><text x="569.2" y="236" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle" >2 mm</text><rect x="570.8" y="150" width="167" height="62" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><text x="653.8" y="186" font-size="12" font-weight="800" fill="#7c2d12" text-anchor="middle" >FRONTALE 4</text>
+  <rect x="62" y="214" width="676" height="10" fill="#94a3b8" stroke="#334155"/>
+  <text x="400" y="254" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle" >riga d'appoggio (la livella) stretta con 2 morsetti sotto il mobile + cartoncino da 1 mm</text>
+  <text x="60" y="290" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start" >① Cassetti dentro, due strisce di biadesivo forte sulla testata di ogni scatola.</text>
+  <text x="60" y="310" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start" >② Appoggia il frontale sulla riga, a filo dell'estremità del top (o con lo spessore da 2 mm contro il frontale accanto) e premi 10 secondi.</text>
+  <text x="60" y="330" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start" >③ Estrai piano il cassetto tenendo il frontale, e avvita 4 viti 4×35 dall'interno nei fori già pronti. Ordine 1-2-3-4 = venatura continua.</text>
+  <text x="60" y="350" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start" >④ Il frontale resta 1 mm sotto il piano e 1 mm sopra il filo inferiore: così non striscia mai.</text>
+  <text x="50" y="128" font-size="9" font-weight="600" fill="#475569" text-anchor="middle" >muro</text><text x="750" y="128" font-size="9" font-weight="600" fill="#475569" text-anchor="middle" >muro</text>
+
+</svg>
