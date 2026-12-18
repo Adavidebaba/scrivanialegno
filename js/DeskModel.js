@@ -168,7 +168,7 @@ class DeskModel {
       dimensions: '1890 × 370 × 20 mm',
       quantity: 1,
       function: 'Chiude il manicotto da sotto, fa da pista di scorrimento ai cassetti e si avvita al telaio a muro.',
-      hint: 'Viti 4×45 dal basso: 9 nei divisori (con colla) e 12 nel telaio a muro (senza colla, così resta smontabile).'
+      hint: 'Viti 4×35 dal basso: 9 nei divisori (con colla) e 12 nel telaio a muro (senza colla, così resta smontabile).'
     });
     bottomMesh.position.set(0, -(height / 2) + (thick / 2), 0);
     this.explodeGroups.bottom.add(bottomMesh);
@@ -254,7 +254,7 @@ class DeskModel {
         dimensions: '315 × 65 × 20 mm',
         quantity: 3,
         function: 'Unisce top e fondo in un unico scatolato rigido e guida i cassetti. Finisce dove inizia il canale cavi.',
-        hint: 'A filo del bordo anteriore. Colla sul top (squadrette provvisorie), poi colla + 3 viti 4×45 dal fondo.'
+        hint: 'A filo del bordo anteriore. Colla sul top (squadrette provvisorie), poi colla + 3 viti 4×35 dal fondo.'
       });
       mesh.position.set(x, 0, front - len / 2);
       this.explodeGroups.dividers.add(mesh);
@@ -312,7 +312,7 @@ class DeskModel {
         dimensions: '315 × 57 × 20 mm',
         quantity: 8,
         function: 'Sponda laterale: scorre legno su legno contro divisorio/fianco (2 mm di gioco per lato).',
-        hint: 'Sponde esterne ai traversi: 2 viti 4×45 per angolo + colla. Passare paraffina sulle facce esterne.'
+        hint: 'Sponde esterne ai traversi: 2 viti 4×35 per angolo + colla. Nastro PTFE (Teflon) sui fianchi e sotto il fondo.'
       });
       sideMesh.position.set(offsetX + side * (boxW / 2 - thick / 2), sideY, zCenter);
       group.add(sideMesh);
@@ -354,7 +354,7 @@ class DeskModel {
       dimensions: `${mm(boxW)} × 315 × 5 mm`,
       quantity: 2,
       function: 'Fondo in compensato da 5 mm applicato sotto la scatola: la tiene in squadra e scorre sul fondo del mobile.',
-      hint: 'Colla + viti 3×20 ogni 10 cm con teste a filo; paraffina sotto per farlo scorrere.'
+      hint: 'Colla + viti 3,5×16 ogni 10 cm con teste a filo; 2 strisce di nastro PTFE (Teflon) sotto per farlo scorrere.'
     });
     bottomPlywood.position.set(offsetX, floorY + plyThick / 2, zCenter);
     group.add(bottomPlywood);

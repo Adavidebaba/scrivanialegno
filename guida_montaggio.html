@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guida Operativa di Montaggio - Scrivania Sospesa</title>
+  <title>Guida di Montaggio da Zero - Scrivania Sospesa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,6 +16,11 @@
       --accent-light: #fef3c7;
       --danger: #dc2626;
       --danger-light: #fef2f2;
+      --ok: #16a34a;
+      --ok-light: #f0fdf4;
+      --info: #0284c7;
+      --info-light: #eff6ff;
+      --prep-bg: #f1f5f9;
       --border: #e2e8f0;
       --text: #0f172a;
       --text-muted: #64748b;
@@ -25,11 +30,11 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 24px 16px;
     }
     .page-container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       background: var(--card-bg);
       padding: 36px 44px;
@@ -78,16 +83,15 @@
       color: #0f172a;
       letter-spacing: -0.02em;
     }
-    .subtitle { color: var(--text-muted); font-size: 0.88rem; margin-top: 4px; }
+    .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; }
 
-    /* Box Avvertenze Assolute */
     .warning-card {
       background: var(--danger-light);
       border: 1px solid #fecaca;
       border-left: 5px solid var(--danger);
       border-radius: 8px;
       padding: 18px 22px;
-      margin-bottom: 30px;
+      margin-bottom: 26px;
     }
     .warning-title {
       font-size: 1.05rem;
@@ -102,21 +106,18 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 0.88rem;
+      gap: 10px;
+      font-size: 0.9rem;
       color: #7f1d1d;
     }
     .warning-list strong { color: #450a0a; }
 
-    /* Fasi di Montaggio */
     .step-card {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 22px 24px;
-      margin-bottom: 22px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
       background: #ffffff;
-      transition: border-color 0.2s;
-      page-break-inside: avoid;
     }
     .step-header {
       display: flex;
@@ -125,45 +126,135 @@
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
     }
     .step-badge {
       background: #0f172a;
       color: white;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+    .step-badge.green { background: var(--ok); }
+    .step-badge.blue { background: var(--info); }
     .step-title {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: #0f172a;
     }
     .step-body {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #334155;
     }
     .step-body p { margin-bottom: 10px; }
     .step-body ol, .step-body ul {
-      margin-left: 20px;
-      margin-bottom: 12px;
+      margin-left: 22px;
+      margin-bottom: 14px;
     }
-    .step-body li { margin-bottom: 6px; }
+    .step-body > ol > li {
+      margin-bottom: 13px;
+      padding-left: 2px;
+    }
+    .step-body ul.sub-list {
+      margin-top: 7px;
+      margin-bottom: 7px;
+      list-style-type: disc;
+    }
+    .step-body ul.sub-list li {
+      margin-bottom: 6px;
+    }
+
+    .phase-prep {
+      background: var(--prep-bg);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 11px 15px;
+      font-size: 0.85rem;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+    .phase-prep strong { color: #0f172a; }
 
     .pro-tip {
       background: var(--accent-light);
       border-left: 4px solid var(--accent);
-      padding: 10px 14px;
-      border-radius: 4px;
-      font-size: 0.82rem;
+      padding: 11px 15px;
+      border-radius: 6px;
+      font-size: 0.86rem;
       color: #92400e;
       margin-top: 12px;
+      margin-bottom: 10px;
     }
     .pro-tip strong { color: #78350f; }
 
-    /* Diagrammi Illustrati */
+    .do-dont-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    @media (max-width: 680px) {
+      .do-dont-grid { grid-template-columns: 1fr; }
+      .page-container { padding: 20px 18px; }
+    }
+    .do-box {
+      background: var(--ok-light);
+      border: 1px solid #86efac;
+      border-left: 4px solid var(--ok);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #14532d;
+    }
+    .dont-box {
+      background: var(--danger-light);
+      border: 1px solid #fca5a5;
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #7f1d1d;
+    }
+    .do-box strong, .dont-box strong { display: block; margin-bottom: 3px; }
+
+    .parts-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin: 10px 0 14px 0;
+    }
+    .parts-table th, .parts-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .parts-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .parts-table code {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.86em;
+    }
+
     .step-diagram {
       margin: 16px 0;
       border: 1px solid var(--border);
@@ -182,9 +273,9 @@
       body { background: white; padding: 0; }
       .page-container { box-shadow: none; padding: 0; max-width: 100%; }
       .nav-bar { display: none !important; }
-      .step-card { border: 1px solid #cbd5e1; margin-bottom: 16px; page-break-inside: avoid; }
-      .step-diagram { border: 1px solid #cbd5e1; page-break-inside: avoid; }
-      .warning-card { border: 1px solid #dc2626; }
+      .step-card { border: 1px solid #cbd5e1; margin-bottom: 16px; }
+      .step-diagram, .do-dont-grid { page-break-inside: avoid; }
+      .warning-card { border: 1px solid #dc2626; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -200,189 +291,744 @@
       <button onclick="window.print()" class="btn">🖨️ Stampa Guida</button>
     </nav>
 
-
-
     <header class="sheet-header">
-      <h1>GUIDA OPERATIVA DI MONTAGGIO PASSO-PASSO</h1>
-      <p class="subtitle">Scrivania sospesa in nicchia 1890 × 390 × 105 mm • Paulonia 20 mm • 4 cassetti senza guide • solo viti, squadrette e colla</p>
+      <h1>GUIDA DI MONTAGGIO SPIEGATA DA ZERO</h1>
+      <p class="subtitle">Scrivania sospesa in nicchia 1890 × 390 × 105 mm • Legno di Paulonia 20 mm • 4 cassetti senza guide metalliche • Pensata per chi non ha mai lavorato il legno • Revisione 2.3</p>
     </header>
 
+    <!-- PANORAMICA VISIVA -->
     <div class="step-card">
-      <div class="step-header"><span class="step-badge">Idea</span><h2 class="step-title">Come funziona, in tre righe</h2></div>
+      <div class="step-header"><span class="step-badge blue">Panoramica</span><h2 class="step-title">Come funziona il trucco della scrivania sospesa (in 3 mosse)</h2></div>
       <div class="step-body">
+        <p>Non userai nessuna staffa visibile sotto il mobile e non dovrai mai avvitare in posizioni scomode dentro spazi stretti. Il segreto è dividere il lavoro in tre parti semplicissime:</p>
         <ol>
-          <li><strong>Al muro</strong> si fissano tre listelli alti 64 mm che formano una U: una fascia sul fondo (tasselli nei foratini) e due fianchi sulle pareti laterali (viti nella traversa metallica del cartongesso).</li>
-          <li><strong>Al banco</strong> si monta il «manicotto»: top + 3 divisori + fondo, aperto dietro e ai lati.</li>
-          <li>Il manicotto <strong>si infila sopra la U</strong> e si blocca con 12 viti da sotto. Il telaio sparisce dentro il mobile: dal divano si vedono solo top, frontali e fondo.</li>
+          <li><strong>1ª Mossa — Al muro (3 listelli a forma di «U»):</strong> avviti al muro tre strisce di legno alte 6,4 cm (una lunga sulla parete di fondo e due corte sulle pareti laterali). Quando lavori al muro non c'è nessun mobile in mezzo: hai tutto lo spazio libero per vedere e usare il trapano comodamente.</li>
+          <li><strong>2ª Mossa — Sul pavimento di casa (il corpo vuoto della scrivania):</strong> stendi una coperta a terra e costruisci una «scatola piatta» lunga 189 cm (chiamata <em>manicotto</em>), formata dal piano superiore, 3 pareti divisorie interne e il pannello inferiore. Dietro e ai lati questa scatola resta aperta.</li>
+          <li><strong>3ª Mossa — L'incastro a scomparsa:</strong> in due persone sollevate il corpo della scrivania e lo infilate dritto sopra la «U» fissata al muro, proprio come un fodero. I 3 listelli a muro spariscono completamente dentro la scrivania! Da sotto metti 12 viti per bloccare tutto, e poi infili i 4 cassetti.</li>
         </ol>
-        <div class="step-diagram"><img src="img/diagrammi/d1_sezione_laterale.svg" alt="Sezione laterale del mobile montato"></div>
+        <div class="step-diagram"><img src="img/diagrammi/d1_sezione_laterale.svg" alt="Vista di fianco della scrivania finita"></div>
       </div>
     </div>
 
+    <!-- SCUOLA RAPIDA 3 MINUTI -->
+    <div class="step-card">
+      <div class="step-header"><span class="step-badge green">Scuola Rapida</span><h2 class="step-title">4 cose da sapere prima di toccare il trapano (leggile una volta sola!)</h2></div>
+      <div class="step-body">
+        <p>Anche se è la prima volta che monti qualcosa partendo da tavole di legno, ti bastano <strong>questi 4 gesti base</strong> che userai in tutta la guida:</p>
+        <div class="step-diagram"><img src="img/diagrammi/d0_basi_principiante.svg" alt="I 4 gesti base per chi parte da zero"></div>
+        <ol>
+          <li><strong>Perché quando unisci due legni si fanno due buchi diversi (uno largo e uno stretto):</strong>
+            immagina di dover unire due tavole con una vite spessa <code>4 mm</code>.
+            <ul class="sub-list">
+              <li>Nella <strong>prima tavola</strong> (quella che la vite attraversa per prima, sotto la testa della vite) fai un foro da <strong>4 mm</strong> che passa da parte a parte: la vite ci entra scivolando senza avvitarsi.</li>
+              <li>Nella <strong>seconda tavola</strong> (quella in cui entra la punta della vite) fai un buchino più stretto da <strong>3 mm</strong> (chiamato <em>pre-foro</em> o <em>foro guida</em>): serve a fare strada alla vite così il legno tenero di paulonia non si crepa, ma il filetto della vite morde bene e <strong>tira con forza la prima tavola contro la seconda</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Cosa significa «svasare» e «testa a filo»:</strong>
+            le viti da legno hanno la testa piatta a forma di cono. Se avviti direttamente su un buco dritto, la testa resta sporgente fuori dal legno. Lo <strong>svasatore</strong> è una piccola punta a forma di cono che monti sul trapano: appoggiala sul buco e fai girare il trapano piano per <strong>1 solo secondo</strong>. Scaverà un piccolo imbuto largo quanto la testa della vite. Quando avviterai, la testa scenderà <strong>a filo</strong>, cioè perfettamente pareggiata con la superficie del legno (passandoci il dito sopra non sentirai nessuno scalino!). <em>Attenzione: l'imbuto si fa sempre sul lato esterno da cui infilerai la vite!</em></li>
+          <li><strong>A cosa servono gli avanzi di legno («legni di scarto»):</strong>
+            quando ritiri i pezzi tagliati al negozio, <strong>fatti dare anche tutti i pezzi avanzati</strong>. Sono preziosissimi per tre motivi:
+            <ul class="sub-list">
+              <li><strong>Sotto i buchi:</strong> quando una punta o una sega a tazza buca una tavola da parte a parte, nell'ultimo millimetro strappa via delle schegge. Se sotto tieni premuto un pezzo di scarto, il buco viene netto e pulito come fatto in fabbrica.</li>
+              <li><strong>Sotto i morsetti:</strong> la paulonia è un legno leggerissimo e morbido (se premi forte con un'unghia lascia il segno). Non stringere mai un morsetto di ferro direttamente sul legno buono: mettici sempre in mezzo un pezzetto di legno di scarto o un cartoncino spesso.</li>
+              <li><strong>Per fare i mezzi cerchi sui bordi:</strong> stringendo uno scarto contro il bordo di una tavola puoi forare metà nel legno buono e metà nello scarto (trovi il disegno dedicato nella Fase 1!).</li>
+            </ul>
+          </li>
+          <li><strong>Come regolare la ghiera coi numeri sul trapano avvitatore:</strong>
+            dietro la punta dell'avvitatore c'è un anello girevole con dei numeri (<code>1, 2, 3... 15</code>) e dei simboli:
+            <ul class="sub-list">
+              <li>Quando <strong>avviti le viti nel legno</strong>, gira l'anello su un numero basso (<strong>tra 3 e 5</strong>): è la <em>frizione</em>. Appena la testa della vite arriva a livello del legno, l'avvitatore fa <em>«clac-clac-clac»</em> e smette di spingere, evitando di affondare troppo la vite nella paulonia tenera. (Se con 3 si ferma troppo presto, sali a 5 o 6).</li>
+              <li>Quando <strong>fai i buchi con le punte o con la sega a tazza</strong>, gira l'anello sul <strong>simbolo della punta da trapano</strong>.</li>
+              <li>Se il tuo trapano ha anche il <strong>simbolo del martello</strong> (percussione), tienilo <strong>SEMPRE SPENTO</strong>: non va usato né sul legno né sui mattoni forati del muro!</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- CHI È CHI: RICONOSCERE I 32 PEZZI -->
+    <div class="step-card">
+      <div class="step-header"><span class="step-badge blue">Mappa Pezzi</span><h2 class="step-title">Chi è chi: riconosci subito i 32 pezzi ritirati dal negozio</h2></div>
+      <div class="step-body">
+        <p>Dal reparto taglio tornerai a casa con <strong>28 pezzi di legno massello chiaro (Paulonia spessa 20 mm = 2 cm)</strong> più <strong>4 pannelli sottili di compensato (spessi 5 mm = mezzo centimetro)</strong>, oltre agli scarti. Appoggiali su una coperta, misurali col metro e <strong>scrivi subito a matita leggera la sigla</strong> su ciascuno usando questa tabella:</p>
+        <table class="parts-table">
+          <thead>
+            <tr>
+              <th>Sigla</th>
+              <th>Nome semplice</th>
+              <th>Quanti</th>
+              <th>Misura (mm)</th>
+              <th>Come lo riconosci e dove va</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>S1</code></td>
+              <td><strong>Piano superiore (Top)</strong></td>
+              <td>1</td>
+              <td>1890 × 370</td>
+              <td>È una delle due tavole giganti (quasi 1,9 metri). Scegli la più bella: sarà il piano su cui scriverai.</td>
+            </tr>
+            <tr>
+              <td><code>S2</code></td>
+              <td><strong>Pannello inferiore (Fondo)</strong></td>
+              <td>1</td>
+              <td>1890 × 370</td>
+              <td>È gemella del Top. Chiude la scrivania sotto (è il lato che vedi stando seduto sul divano) e sopra ci scorrono i cassetti.</td>
+            </tr>
+            <tr>
+              <td><code>T1</code></td>
+              <td><strong>Listello lungo a muro</strong></td>
+              <td>1</td>
+              <td>1850 × <strong>64</strong></td>
+              <td>Striscia lunghissima (185 cm) alta 64 mm. Si fissa con 7 tasselli alla parete in fondo alla nicchia.</td>
+            </tr>
+            <tr>
+              <td><code>T2</code></td>
+              <td><strong>Listelli laterali a muro</strong></td>
+              <td>2</td>
+              <td>370 × <strong>64</strong></td>
+              <td>Lunghi 37 cm e alti <strong>64 mm</strong>. Si avvitano alle due pareti laterali in cartongesso (formano la «U» insieme a <code>T1</code>).</td>
+            </tr>
+            <tr>
+              <td><code>D</code></td>
+              <td><strong>Pareti divisorie interne</strong></td>
+              <td>3</td>
+              <td>315 × <strong>65</strong></td>
+              <td>Lunghi 31,5 cm e alti <strong>65 mm</strong> (1 millimetro più alti di <code>T1</code>/<code>T2</code>!). Separano i 4 cassetti tra Top e Fondo.</td>
+            </tr>
+            <tr>
+              <td><code>F1</code></td>
+              <td><strong>Frontali (facciate cassetti)</strong></td>
+              <td>4</td>
+              <td>471 × 103</td>
+              <td>Le 4 tavole larghe 47,1 cm e alte 10,3 cm che vedrai davanti. Fatti numerare <code>1-2-3-4</code> dal negozio per avere la venatura continua!</td>
+            </tr>
+            <tr>
+              <td><code>C1</code></td>
+              <td><strong>Fianchi lunghi dei cassetti</strong></td>
+              <td>8</td>
+              <td>315 × 57</td>
+              <td>8 listelli tutti uguali (lunghi 31,5 cm, alti 5,7 cm): ne vanno 2 (sinistro e destro) per ciascun cassetto.</td>
+            </tr>
+            <tr>
+              <td><code>CE2</code></td>
+              <td><strong>Pezzi davanti/dietro dei 2 cassetti ESTERNI</strong></td>
+              <td>4</td>
+              <td><strong>401</strong> × 57</td>
+              <td>Lunghi 40,1 cm (7 mm più corti di <code>CC2</code>!). Servono per il 1° cassetto a sinistra e il 4° cassetto a destra.</td>
+            </tr>
+            <tr>
+              <td><code>CC2</code></td>
+              <td><strong>Pezzi davanti/dietro dei 2 cassetti CENTRALI</strong></td>
+              <td>4</td>
+              <td><strong>408</strong> × 57</td>
+              <td>Lunghi 40,8 cm. Servono per i due cassetti centrali (2° e 3°). Non scambiarli con <code>CE2</code>!</td>
+            </tr>
+            <tr>
+              <td><code>CE3</code></td>
+              <td><strong>Fondi sottili cassetti ESTERNI</strong></td>
+              <td>2</td>
+              <td><strong>441</strong> × 315</td>
+              <td>Pannelli sottili (5 mm) per chiudere sotto il 1° e il 4° cassetto.</td>
+            </tr>
+            <tr>
+              <td><code>CC3</code></td>
+              <td><strong>Fondi sottili cassetti CENTRALI</strong></td>
+              <td>2</td>
+              <td><strong>448</strong> × 315</td>
+              <td>Pannelli sottili (5 mm) per chiudere sotto il 2° e il 3° cassetto (7 mm più larghi di <code>CE3</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CAPITOLO 0: CONTROLLI PRIMA DI COMPRARE -->
     <div class="warning-card">
-      <div class="warning-title">⚠️ CAPITOLO 0: verifiche prima di comprare e di forare</div>
+      <div class="warning-title">⚠️ CAPITOLO 0: 7 controlli obbligatori PRIMA di far tagliare il legno e bucare il muro</div>
       <ul class="warning-list">
-        <li><strong>1. La nicchia comanda</strong>: Il progetto vale per una nicchia larga <strong>almeno 189,5 cm</strong> nel punto più stretto e profonda <strong>39 cm</strong>. Rimisura davanti, a metà e in fondo, tra 64 e 75 cm da terra, <strong>prima di far tagliare il legno</strong>. Il mobile è 189,0 cm: 5 mm di gioco in tutto.</li>
-        <li><strong>2. Entra solo dritto</strong>: Il manicotto (189 × 37 cm) ha una diagonale di 192,6 cm: nella nicchia non può ruotare. Va infilato <strong>orizzontale e parallelo</strong> al muro di fondo, in due persone.</li>
-        <li><strong>3. Cavi nel muro</strong>: Nella nicchia ci sono 3 prese (una a 54 cm, due a 83 cm). I corrugati salgono e scendono in verticale dalle scatole: <strong>nessun tassello entro 10 cm dalla verticale di una presa</strong>. Se puoi, passa un rilevatore di cavi. Stacca la corrente mentre fori.</li>
-        <li><strong>4. La traversa del cartongesso</strong>: I fianchi si avvitano alla traversa metallica orizzontale delle pareti laterali. Con il magnete trova la fila di viti del cartongesso e verifica che la traversa cada <strong>tra 67 e 73 cm da terra</strong>. Se è più alta o più bassa, fermati: va ripensata la quota del piano (oggi 75 cm).</li>
-        <li><strong>5. La paulonia è tenera</strong>: Pre-fora <strong>sempre</strong> (punta 3 mm), frizione dell'avvitatore bassa, lavora su una coperta. La tenuta vera la fa la colla vinilica su legno grezzo: le viti servono a stringere finché tira.</li>
-        <li><strong>6. Linea elettrica e LAN dai fianchi</strong>: Dai fori Ø25 dei fianchi entrano una linea 16 A dell'impianto e un cavo LAN che corrono dentro le pareti in cartongesso. <strong>Il percorso nel muro e il punto in cui la linea termina (presa o morsettiera, che deve restare accessibile) li decide e li esegue un elettricista</strong>: questa guida prepara solo fori e canale. Nel muro il cavo va in un tubo corrugato; sul bordo del foro nella traversa metallica va sempre un passacavo in gomma.</li>
-        <li><strong>7. Portata</strong>: Il mobile è appoggiato su tre lati ed è pensato per uso scrivania: computer, monitor, gomiti, cassetti pieni. <strong>Non ci si siede e non ci si sale sopra.</strong> Un braccio monitor a morsetto va messo vicino a un fianco, non a metà campata.</li>
+        <li><strong>1. Misura la nicchia in 3 punti:</strong> il mobile finito è largo esattamente <strong>189,0 cm</strong>, pensato per una nicchia larga <strong>189,5 cm</strong> nel punto più stretto (lasciando 2,5 mm di respiro a sinistra e 2,5 mm a destra). I muri di casa non sono mai perfettamente dritti: all'altezza della scrivania (tra 64 e 75 cm da terra) misura la larghezza tra i due muri <strong>in fondo, a metà e davanti</strong>. Se in un punto è più stretta di 189,3 cm, fai accorciare Top, Fondo, fascia retro e frontali di qualche millimetro prima del taglio!</li>
+        <li><strong>2. La scrivania entra solo dritta (in due persone):</strong> lunga 189 cm e profonda 37 cm, se provi a infilarla storta in diagonale misura 192,6 cm e si incastra tra i muri. Va tenuta orizzontale e spinta dentro dritta, uno a sinistra e uno a destra.</li>
+        <li><strong>3. Dove passano i fili elettrici nel muro:</strong> nella tua nicchia ci sono 3 prese (una centrale bassa a 54 cm da terra e due laterali alte a 83 cm). Di solito i tubi coi fili elettrici corrono <strong>in verticale sopra e sotto le prese</strong>. Prima di forare stacca l'interruttore generale della corrente, usa il rilevatore di cavi e <strong>non fare mai un buco per tassello nella fascia di 10 cm esattamente sopra o sotto una presa</strong>.</li>
+        <li><strong>4. Controlla col magnete l'altezza della lamiera nel cartongesso:</strong> le due pareti laterali sono in cartongesso e dentro hanno una striscia di lamiera orizzontale (<em>traversa metallica</em>) a cui avviteremo i due listelli laterali <code>T2</code>. Passa il magnete al neodimio sul muro laterale: sentirai che si attacca alle viti nascoste sotto la pittura. Segna a matita a che altezza da terra si trovano: la fascia metallica deve cadere <strong>tra 67 e 73 cm da terra</strong> su entrambi i lati. Se fosse fuori da questa zona, fermati prima di forare perché andrebbe spostata l'altezza della scrivania.</li>
+        <li><strong>5. La colla tiene il peso, le viti tengono fermo mentre asciuga:</strong> usa sempre colla vinilica D3 su legno <strong>non verniciato</strong> (grezzo). Sul legno già verniciato la colla scivola via e non incolla nulla!</li>
+        <li><strong>6. Cavi elettrici dentro le pareti laterali:</strong> questa guida ti fa preparare i fori rotondi da 25 mm (<code>Ø25</code>) per far entrare nel retro della scrivania un cavo di rete LAN e una linea elettrica. <strong>Qualsiasi collegamento all'impianto elettrico fisso da 16 A dentro le pareti deve farlo un elettricista qualificato</strong> (con cavo protetto in tubo corrugato e punto di connessione ispezionabile).</li>
+        <li><strong>7. Peso sopportato:</strong> retta sui tre lati a muro, regge senza alcuno sforzo computer, monitor, libri, cassetti pieni e le braccia appoggiate. <strong>Non salirci in piedi e non sedertici sopra.</strong> Se usi un braccio porta-monitor a morsetto, stringilo vicino al lato sinistro o destro (dove sotto c'è il listello a muro), non al centro esatto.</li>
       </ul>
     </div>
 
+    <!-- ==================== FASE 1 ==================== -->
     <div class="step-card">
-      <div class="step-header"><span class="step-badge">Fase 1</span><h2 class="step-title">Controllo pezzi, tracciatura e fori</h2></div>
+      <div class="step-header"><span class="step-badge">Fase 1</span><h2 class="step-title">Tracciatura a matita e tutti i fori sul legno (comodamente a terra)</h2></div>
       <div class="step-body">
-        <p>Tutto al banco, prima di qualsiasi montaggio.</p>
-        <ol>
-          <li>Stendi i pezzi su una coperta e controllali con la scheda di taglio. Scrivi a matita la sigla su ognuno. Metti i 3 divisori in piedi uno accanto all'altro: devono essere <strong>alti uguali (65 mm)</strong>; i 3 pezzi del telaio a muro devono essere <strong>1 mm più bassi (64 mm)</strong>.</li>
-          <li>Scegli la faccia più bella di top e fondo: per il top va <strong>sopra</strong>, per il fondo va <strong>sotto</strong> (è quella che si vede dal divano). Segna con una croce a matita la faccia interna.</li>
-          <li><strong>Top, faccia interna</strong>: traccia con la squadra gli assi dei 3 divisori a <strong>472,5 – 945 – 1417,5 mm</strong> da un'estremità, e le due righe a ±10 mm da ogni asse (l'impronta del divisorio).</li>
-          <li><strong>Fondo, faccia interna</strong>: stesse tre impronte. Poi traccia i punti di foratura come da schema: 9 fori sugli assi dei divisori (a 60, 180 e 290 mm dal bordo anteriore), 6 fori a 10 mm dal bordo posteriore, 3 + 3 fori a 9 mm dalle estremità.</li>
-          <li>Fora i 21 punti del fondo con punta <strong>4 mm</strong> passante e <strong>svasa dalla faccia inferiore</strong> finché la testa della vite scende appena sotto il filo.</li>
-          <li><strong>Fori Ø25 passacavi</strong> su top e fondo: centro a <strong>945 mm</strong> dall'estremità e <strong>37,5 mm</strong> dal bordo posteriore (in mezzo al canale cavi). Fora dalla faccia buona finché spunta la punta pilota, poi gira il pezzo e finisci dall'altro lato: così non scheggia.</li>
-          <li><strong>4 incavi presa dita</strong> sul bordo anteriore del fondo, centri a <strong>235,5 – 708,5 – 1181,5 – 1654,5 mm</strong>: stringi con due morsetti un pezzo di scarto (martire) contro il bordo, punta la sega a tazza Ø60 con il pilota <strong>5 mm dentro il martire</strong> e fora. Resta una mezzaluna larga ~59 mm e profonda 25. Arrotonda lo spigolo con la carta vetrata.</li>
-          <li><strong>Traversi anteriori dei 4 cassetti</strong>: 4 fori passanti Ø4 ciascuno (a 40 mm dalle estremità e a 15 mm dai bordi lunghi), svasati dal lato interno. Servono per le viti dei frontali: farli dopo, a scatola montata, è scomodissimo.</li>
-          <li><strong>Traversi posteriori di tutti e 4 i cassetti</strong>: un'<strong>asola aperta Ø25</strong> al centro del bordo superiore. Stringi il traverso contro un martire, metti il pilota della sega a tazza Ø25 esattamente sul bordo e fora: resta una mezzaluna larga 25 e profonda 12,5, dove si appoggiano un cavo da 10 mm e una LAN.</li>
-          <li><strong>Fianchi a muro T2</strong>: foro <strong>Ø25</strong> a <strong>37,5 mm</strong> dall'estremità posteriore, a metà altezza (32 mm dal bordo). Segna su ciascun fianco quale estremità va contro il muro.</li>
-          <li><strong>Fascia retro T1</strong>: 7 fori passanti Ø5,5 a metà altezza, ogni ~30 cm partendo a 5 cm dalle estremità (spostali se cadono sulla verticale di una presa), svasati. <strong>Fianchi T2</strong>: 4 fori Ø4,5 svasati a <strong>90, 170, 250 e 330 mm</strong> dall'estremità posteriore, sulla quota dove hai trovato la traversa metallica (lontani dal foro Ø25).</li>
-        </ol>
-        <div class="pro-tip">💡 Il vecchio progetto prevedeva la presa nel frontale: con i frontali a toppa non funzionerebbe (dietro c'è il bordo del fondo). L'incavo va nel fondo: più comodo e del tutto invisibile.</div>
-        <div class="step-diagram"><img src="img/diagrammi/d3_mappa_fori.svg" alt="Mappa di tracciatura e foratura del fondo" loading="lazy"></div>
-      </div>
-    </div>
+        <p><strong>Perché si fa tutto adesso:</strong> fare i buchi e le mezzelune mentre le tavole sono ancora sciolte e appoggiate in piano è dieci volte più facile e preciso che farlo a mobile montato, e ti permette di carteggiare e verniciare tutto pulito nella Fase 2.</p>
+        <div class="phase-prep"><strong>🛠️ Cosa preparare vicino a te:</strong> coperta vecchia, metro, matita ben temperata, gomma, squadra a 90° (quella a forma di L), trapano avvitatore (ghiera sul <strong>simbolo punta</strong>), punte da legno <strong>Ø 3 mm, Ø 4 mm, Ø 4,5 mm, Ø 5,5 mm</strong>, punta conica <strong>svasatore</strong>, seghe a tazza da legno <strong>Ø 25 mm</strong> e <strong>Ø 60 mm</strong>, almeno 2 morsetti e gli avanzi di legno di scarto.</div>
 
-    <div class="step-card">
-      <div class="step-header"><span class="step-badge">Fase 2</span><h2 class="step-title">Carteggiatura e finitura dei pezzi sciolti</h2></div>
-      <div class="step-body">
-        <p>Con tinta + protettivo conviene finire quasi tutto prima di montare.</p>
         <ol>
-          <li>Carteggia facce e bordi con grana 120 e poi 240, spezzando appena tutti gli spigoli.</li>
-          <li><strong>Maschera con nastro carta le zone da incollare</strong>, che devono restare grezze: le 3 impronte dei divisori su top e fondo, i bordi lunghi dei divisori, le testate dei traversi dei cassetti e il perimetro inferiore delle sponde.</li>
-          <li>Dai la tinta/impregnante su tutto il resto, facce interne comprese (i vani sono alti 6,5 cm: dopo non ci entri più). Due mani, con una passata leggera di 240 in mezzo.</li>
-          <li>Dai il protettivo trasparente: <strong>almeno due mani sulla faccia superiore del top</strong> e sui frontali; una mano basta sugli interni. Sulla faccia interna del fondo, dove scorrono i cassetti, lascia asciugare bene.</li>
-          <li>I pezzi del telaio a muro (T1, T2) possono restare grezzi dietro; tinteggia solo la faccia interna dei fianchi, che si intravede aprendo i cassetti esterni.</li>
-          <li>Togli il nastro carta quando la finitura è asciutta al tatto.</li>
-        </ol>
-        <div class="pro-tip">💡 La colla vinilica non attacca sul legno verniciato: se salti la mascheratura, il mobile sta insieme solo con le viti.</div>
-      </div>
-    </div>
+          <li><strong>Controlla quel millimetro fondamentale tra <code>D</code> e <code>T1/T2</code>:</strong>
+            appoggia in piedi su un tavolo liscio le 3 pareti divisorie <code>D</code> una attaccata all'altra e passaci un dito sopra: devono essere <strong>alte identiche (65 mm)</strong>. Poi accostaci i 3 listelli del muro (<code>T1</code> e i due <code>T2</code>): devono essere <strong>1 millimetro più bassi (64 mm)</strong>. Quel millimetro in meno è ciò che ti permetterà di infilare la scrivania sul telaio a muro senza che si incastri!</li>
 
-    <div class="step-card">
-      <div class="step-header"><span class="step-badge">Fase 3</span><h2 class="step-title">Telaio a U fissato al muro</h2></div>
-      <div class="step-body">
-        <p>L'unico momento in cui si fora il muro, con tutto lo spazio che serve.</p>
-        <ol>
-          <li>Con la livella traccia su tutte e tre le pareti una linea orizzontale a <strong>73,0 cm da terra</strong>: è il bordo superiore del telaio (il top da 2 cm ci si appoggia sopra e arriva a 75).</li>
-          <li><strong>Fascia retro T1</strong>: appoggiala al muro di fondo con il bordo superiore sulla linea, centrata: devono restare <strong>22,5 mm liberi per lato</strong>, dove entreranno i fianchi. Falla reggere all'aiutante o a due pile di libri, e segna il muro con una punta attraverso i 7 fori.</li>
-          <li>Togli la fascia. Fora il muro con punta <strong>Ø8, sola rotazione (senza percussione)</strong>: la percussione sbriciola le pareti interne dei foratini e il tassello non tiene. Profondità 7 cm. Inserisci i tasselli DuoPower a filo intonaco.</li>
-          <li>Rimetti la fascia e avvita le 7 viti <strong>5 × 90</strong> senza stringere a morte; controlla la bolla e stringi. Tira la fascia verso il basso con le mani: non deve muoversi.</li>
-          <li><strong>Fianchi T2</strong>: uno per parete laterale, con l'estremità forata <strong>contro il muro di fondo</strong> (la fascia retro resta in mezzo tra i due), bordo superiore sulla linea. Avvita le 4 viti <strong>autoperforanti 4,2 × 50</strong>: devono mordere il metallo (senti la resistenza cambiare). Se una gira a vuoto nel solo cartongesso, toglila e sostituiscila lì accanto con un tassello a farfalla.</li>
-          <li><strong>Fori nella parete laterale</strong>: stacca la corrente. Usa il foro Ø25 del fianco come dima: fora il cartongesso e poi la traversa con una <strong>sega a tazza bimetallica Ø25</strong> (quella da legno non taglia il metallo), a velocità bassa. Sbava il bordo del metallo con una lima e inserisci il <strong>passacavo in gomma</strong>. Da qui in poi il passaggio dei cavi nella parete è lavoro dell'elettricista.</li>
-          <li><strong>Controllo di complanarità</strong>: appoggia la livella di taglio da un fianco alla fascia retro, e da fianco a fianco: i tre bordi superiori devono stare sullo stesso piano e in bolla. Uno spessore di cartoncino o un colpo di carta vetrata adesso costano un minuto; dopo, niente.</li>
-          <li>Misura la distanza tra le facce interne dei due fianchi: deve essere circa <strong>1855 mm</strong>. Misura dal muro di fondo alla punta dei fianchi: <strong>370 mm</strong>. Tra la faccia della fascia retro e il muro restano 20 mm: il canale cavi parte da lì e va avanti per 35 mm.</li>
-        </ol>
-        <div class="pro-tip">💡 Se un fianco «balla» perché il cartongesso è storto, non tirarlo a forza con le viti: metti uno spessore dietro.</div>
-        <div class="step-diagram"><img src="img/diagrammi/d2_telaio_a_muro.svg" alt="Pianta del telaio a U nella nicchia" loading="lazy"></div>
-      </div>
-    </div>
+          <li><strong>Scegli il «lato bello» di Top (<code>S1</code>) e Fondo (<code>S2</code>):</strong>
+            guarda entrambe le facce delle due tavole grandi da <code>1890 × 370 mm</code>:
+            <ul class="sub-list">
+              <li>Sul <strong>Top <code>S1</code></strong> la faccia più bella e senza nodi sarà quella <strong>esterna superiore</strong> (dove appoggi il computer). Gira il Top e scrivi a matita al centro dell'altra faccia: <code>INTERNO TOP — LATO COLLA</code>.</li>
+              <li>Sul <strong>Fondo <code>S2</code></strong> la faccia più bella sarà quella <strong>esterna inferiore</strong> (quella che guarda il pavimento e si vede dal divano). Gira il Fondo e scrivi sull'altra faccia: <code>INTERNO FONDO — DOVE SCORRONO I CASSETTI</code>.</li>
+              <li>Su entrambi i pannelli scegli anche quale bordo lungo da 1890 mm vuoi tenere <strong>DAVANTI</strong> (verso la sedia) e scrivi a matita leggera <code>DAVANTI</code> e <code>DIETRO (MURO)</code>.</li>
+            </ul>
+          </li>
 
-    <div class="step-card">
-      <div class="step-header"><span class="step-badge">Fase 4</span><h2 class="step-title">Manicotto: top + divisori + fondo</h2></div>
-      <div class="step-body">
-        <p>Al banco, capovolto: si lavora sempre con accesso libero.</p>
-        <ol>
-          <li>Stendi il top a terra su una coperta, <strong>faccia buona in giù</strong>.</li>
-          <li>Prova a secco: appoggia i 3 divisori (tutti da 315) sulle impronte, <strong>a filo del bordo anteriore</strong> del top. Dietro devono restare liberi <strong>55 mm</strong>: 20 per la fascia retro e 35 per il canale cavi.</li>
-          <li>Un divisorio alla volta: un filo di colla vinilica continuo sull'impronta, posa il divisorio, controlla il 90° con la squadra, e bloccalo con <strong>2 squadrette a L</strong> (una per lato, sfalsate) con viti <strong>3,5 × 16</strong>. Nel top da 20 mm queste viti non sbucano. Pulisci subito la colla che esce con uno straccio umido.</li>
-          <li>Lascia tirare la colla <strong>almeno 2 ore, meglio una notte</strong>.</li>
-          <li>Togli <strong>tutte</strong> le squadrette: i cassetti, alti 62 mm in un vano da 65, ci sbatterebbero contro. Puoi riusarle per le scatole cassetto.</li>
-          <li>Colla sui bordi superiori dei 3 divisori, appoggia il <strong>fondo</strong> (faccia interna in giù, incavi dal lato anteriore), allinea i 4 bordi a filo con quelli del top e controlla che i fori cadano in mezzo ai divisori.</li>
-          <li>Dentro ogni foro dei divisori fai il pilota da 3 mm (profondo 25 mm) e avvita le 9 viti <strong>4 × 45</strong>. Lascia tirare la colla.</li>
-          <li>Controlla la luce interna alle due estremità aperte e sul retro: <strong>65 mm</strong>. Un pezzo di scarto alto 64 deve entrare senza sforzo.</li>
-        </ol>
-        <div class="pro-tip">💡 Il manicotto finito pesa circa 9 kg, ma ha le due estremità a sbalzo di 46 cm: sollevalo sempre in due, prendendolo vicino ai divisori.</div>
-        <div class="step-diagram"><img src="img/diagrammi/d4_manicotto_capovolto.svg" alt="Manicotto montato capovolto con le squadrette" loading="lazy"></div>
-      </div>
-    </div>
+          <li><strong>Disegna le 3 strisce dei divisori sulla faccia INTERNA del Top <code>S1</code>:</strong>
+            metti il Top <code>S1</code> con la faccia <code>INTERNO TOP</code> rivolta verso di te. Partendo sempre <strong>dallo stesso bordo corto sinistro</strong>, misura col metro e fai tre segni a:
+            <strong><code>472,5 mm</code></strong> — <strong><code>945 mm</code></strong> — <strong><code>1417,5 mm</code></strong> (sono il centro esatto delle 3 pareti divisorie).
+            <ul class="sub-list">
+              <li>Siccome ogni parete divisoria è spessa <code>20 mm</code>, fai un segnetto <strong>10 mm a sinistra</strong> e <strong>10 mm a destra</strong> di ciascuno dei tre punti (cioè `462,5–482,5`, `935–955` e `1407,5–1427,5`).</li>
+              <li>Appoggia il lato corto della squadra a 90° contro il bordo lungo davanti e tira le righe a matita fino in fondo: avrai disegnato **3 corsie larghe 20 mm** dove andrà la colla!</li>
+            </ul>
+          </li>
 
-    <div class="step-card">
-      <div class="step-header"><span class="step-badge">Fase 5</span><h2 class="step-title">Le 4 scatole cassetto</h2></div>
-      <div class="step-body">
-        <p>Tutte profonde 315: due esterne larghe 441, due centrali larghe 448.</p>
-        <ol>
-          <li>Per ogni cassetto: le due sponde stanno <strong>fuori</strong>, i due traversi <strong>in mezzo</strong>. Il traverso con i 4 fori va davanti (svasature verso l'interno della scatola); quello con l'asola Ø25 va dietro, asola in alto.</li>
-          <li>Colla sulle testate dei traversi, accosta su un piano dritto, stringi con due morsetti e controlla la squadra. Pilota da 3 mm e <strong>2 viti 4 × 45 per angolo</strong> attraverso la sponda.</li>
-          <li>Gira la scatola. Colla su tutto il bordo, appoggia il fondo in compensato da 5 mm a filo dei quattro lati: è lui che mette la scatola in squadra. <strong>Misura le due diagonali: devono essere uguali</strong> (entro 1 mm).</li>
-          <li>Fissa il compensato con viti <strong>3 × 20</strong> ogni 10 cm circa, con pilota da 2 mm e una leggera svasatura: le teste devono stare <strong>a filo o sotto</strong>, altrimenti rigano il fondo del mobile.</li>
-          <li>A colla asciutta spezza gli spigoli e strofina paraffina (o una candela) sotto il compensato e sulle due facce esterne delle sponde.</li>
+          <li><strong>Disegna le stesse 3 strisce + i 21 puntini dei buchi sulla faccia INTERNA del Fondo <code>S2</code>:</strong>
+            metti il Fondo <code>S2</code> con la faccia <code>INTERNO FONDO</code> verso l'alto, tenendo il bordo <code>DAVANTI</code> verso le tue ginocchia e il bordo <code>DIETRO (MURO)</code> lontano da te (come nel disegno qui sotto). Disegna le stesse 3 corsie larghe 20 mm appena fatte sul Top, poi segna con una <strong>✕ a matita</strong> questi <strong>21 punti</strong>:
+            <ul class="sub-list">
+              <li><strong>9 punti neri (3 dentro ciascuna corsia dei divisori):</strong> partendo dal bordo <code>DAVANTI</code>, misura lungo il centro di ciascuna delle 3 corsie a <strong><code>60 mm</code></strong>, <strong><code>180 mm</code></strong> e <strong><code>290 mm</code></strong>.</li>
+              <li><strong>6 punti rossi lungo il bordo <code>DIETRO (MURO)</code>:</strong> traccia una riga sottile parallela al bordo posteriore distante <strong><code>10 mm</code></strong> (1 cm) dal bordo. Su questa riga, partendo da sinistra, segna 6 punti a: <strong><code>100</code> – <code>440</code> – <code>780</code> – <code>1110</code> – <code>1450</code> – <code>1790 mm</code></strong>.</li>
+              <li><strong>6 punti rossi lungo i due bordi corti (3 a sinistra e 3 a destra):</strong> traccia una riga sottile a <strong><code>9 mm</code></strong> dal bordo corto sinistro e una a <strong><code>9 mm</code></strong> dal bordo corto destro. Su entrambe, partendo dal bordo <code>DAVANTI</code>, segna 3 punti a: <strong><code>80 mm</code></strong>, <strong><code>185 mm</code></strong> e <strong><code>290 mm</code></strong>.</li>
+            </ul>
+          </li>
         </ol>
-        <div class="pro-tip">💡 Spazio utile: esterni 401 × 275 × 57 mm, centrali 408 × 275 × 57 mm. Con guide a sfera si perdevano 2,5 cm in larghezza per cassetto.</div>
-        <div class="step-diagram"><img src="img/diagrammi/d5_cassetto_e_presa.svg" alt="Scatola cassetto e presa invisibile" loading="lazy"></div>
-      </div>
-    </div>
 
-    <div class="step-card">
-      <div class="step-header"><span class="step-badge">Fase 6</span><h2 class="step-title">Il manicotto si infila sul telaio</h2></div>
-      <div class="step-body">
-        <p>In due persone, dieci minuti.</p>
-        <ol>
-          <li>Strofina un po' di paraffina sui bordi superiori del telaio a muro. Prepara due appoggi alti circa 64 cm (cavalletti, scatoloni) poco fuori dalla nicchia.</li>
-          <li>In due, portate il manicotto davanti alla nicchia, <strong>orizzontale e parallelo</strong>, con il top appena sopra la linea del telaio, e spingetelo dentro dritto: fianchi e fascia retro entrano tra top e fondo.</li>
-          <li>Spingi finché il bordo posteriore del top tocca il muro. Centra il mobile: <strong>circa 2,5 mm per lato</strong> (due spessori da 2 mm infilati ai lati vanno benissimo). Il bordo anteriore deve trovarsi <strong>2 cm dentro</strong> il filo della nicchia, pari a destra e a sinistra.</li>
-          <li>Da sotto, attraverso i 12 fori già svasati del fondo: pilota da 3 mm nel telaio e viti <strong>4 × 45, senza colla</strong>. Prima le 6 della fascia retro, poi le 3 + 3 dei fianchi. Tieni il trapano dritto: i fianchi sono larghi solo 20 mm.</li>
-          <li>Appoggia la livella sul piano: in bolla in larghezza e in profondità. Premi con le due mani sul bordo anteriore a metà: non deve cedere né scricchiolare.</li>
+        <div class="step-diagram"><img src="img/diagrammi/d3_mappa_fori.svg" alt="Mappa completa di tracciatura e fori del Fondo S2"></div>
+
+        <ol start="5">
+          <li><strong>Buca e svasa i 21 fori del Fondo <code>S2</code> (attenzione al lato dell'imbuto!):</strong>
+            <ul class="sub-list">
+              <li>Metti un pezzo di legno di scarto sotto il punto che stai per bucare (così sotto non strappa schegge) e fora tutti i 21 punti con la <strong>punta da legno Ø 4 mm</strong> tenendo il trapano ben dritto in verticale, passando da parte a parte.</li>
+              <li><strong>ORA GIRA IL PANNELLO <code>S2</code> SOTTOSOPRA</strong>, in modo da avere davanti a te la <strong>faccia bella esterna</strong> (quella che guarderà il pavimento).</li>
+              <li>Monta lo <strong>svasatore</strong> sul trapano e appoggialo per 1 secondo su ciascuno dei 21 buchi <strong>su questa faccia bella esterna</strong>: fai una prova appoggiando una vite <code>4 × 35</code> nel cono appena scavato — la testa piatta deve entrare tutta senza sporgere.</li>
+            </ul>
+            <div class="do-dont-grid">
+              <div class="do-box"><strong>✅ GIUSTO</strong>L'imbuto svasato dei 21 fori è sulla <strong>faccia bella esterna</strong> di <code>S2</code> (quella che guarda il pavimento, perché le viti si infileranno da sotto!).</div>
+              <div class="dont-box"><strong>❌ ERRORE DA EVITARE</strong>Non svasare sulla faccia interna dove hai disegnato le righe a matita, altrimenti le teste delle viti sotto resterebbero sporgenti a vista.</div>
+            </div>
+          </li>
+
+          <li><strong>Fai il foro rotondo passacavi (<code>Ø 25 mm</code>) su Top <code>S1</code> e su Fondo <code>S2</code>:</strong>
+            su entrambi i pannelli grandi serve 1 foro rotondo da 2,5 cm esattamente a metà larghezza (<strong><code>945 mm</code></strong> dal lato sinistro) e a <strong><code>37,5 mm</code></strong> dal bordo <code>DIETRO (MURO)</code>.
+            <ul class="sub-list">
+              <li>Monta sul trapano la <strong>sega a tazza da legno Ø 25 mm</strong>.</li>
+              <li>Inizia a forare partendo dal <strong>lato bello esterno</strong> del pannello. Scendi piano finché la sola punta centrale spunta fuori dall'altra parte (i denti circolari avranno scavato metà spessore).</li>
+              <li>Fermati, <strong>gira la tavola</strong>, infila la punta centrale nel buchino appena uscito e completa il taglio dall'altro lato: con questo trucco il foro viene perfetto su entrambe le facce con zero schegge!</li>
+            </ul>
+          </li>
+
+          <li><strong>Fai le 4 mezzelune per le dita sul bordo davanti del Fondo <code>S2</code> (sega a tazza grande <code>Ø 60 mm</code>):</strong>
+            guarda lo <strong>schema A</strong> nel disegno qui sotto. Sul bordo lungo <code>DAVANTI</code> del Fondo <code>S2</code>, partendo sempre dal lato corto sinistro, fai 4 segni a matita a:
+            <strong><code>235,5 mm</code></strong> — <strong><code>708,5 mm</code></strong> — <strong><code>1181,5 mm</code></strong> — <strong><code>1654,5 mm</code></strong> (sono il centro esatto di ciascun cassetto).
+            <ul class="sub-list">
+              <li>Prendi un pezzo dritto di <strong>legno di scarto</strong> (spesso 20 mm) e appoggialo piatto contro il bordo <code>DAVANTI</code> di <code>S2</code> in corrispondenza del primo segno (<code>235,5 mm</code>). Stringi bene i due legni insieme sul piano di lavoro usando <strong>2 morsetti</strong> ai lati (con un cartoncino sotto i morsetti per non segnare <code>S2</code>) in modo che non possano muoversi di un millimetro.</li>
+              <li>Sul legno di scarto, in corrispondenza del segno `235,5`, fai un puntino a matita distante <strong><code>5 mm</code> dentro lo scarto</strong> rispetto alla fessura dove i due legni si toccano.</li>
+              <li>Monta la <strong>sega a tazza Ø 60 mm</strong>, punta la punta centrale esattamente su quel puntino nello scarto e fora dritto fino in fondo (mettendo un altro cartone o scarto vecchio sotto per non bucare il pavimento!).</li>
+              <li>Togli i morsetti e lo scarto: sul bordo di <code>S2</code> è rimasta una bellissima mezzaluna liscia profonda <strong>25 mm</strong>! Ripeti sugli altri 3 segni.</li>
+            </ul>
+          </li>
         </ol>
-        <div class="pro-tip">💡 Niente colla tra manicotto e telaio: togliendo 12 viti il mobile si sfila intero, per esempio per ritinteggiare la nicchia.</div>
-      </div>
-    </div>
 
-    <div class="step-card">
-      <div class="step-header"><span class="step-badge">Fase 7</span><h2 class="step-title">Cassetti e frontali</h2></div>
-      <div class="step-body">
-        <p>Il trucco del biadesivo, senza guide da regolare.</p>
-        <ol>
-          <li>Infila i 4 cassetti nei vani (i due più larghi al centro) e spingili finché la testata è <strong>a filo del bordo anteriore</strong> del mobile. Devono scorrere liberi: se uno forza, un colpo di carta vetrata sulla sponda e altra paraffina.</li>
-          <li>Stringi la livella sotto il mobile con due morsetti (proteggi il top con due pezzetti di scarto), sporgente 3 cm in avanti, con un cartoncino da 1 mm tra livella e fondo: è la <strong>riga d'appoggio</strong> dei frontali.</li>
-          <li>Due strisce di biadesivo forte sulla testata del cassetto 1. Appoggia il <strong>frontale n°1</strong> sulla riga, estremità sinistra a filo dell'estremità del top, e premi 10 secondi.</li>
-          <li>Frontali 2, 3 e 4 allo stesso modo, ognuno con lo <strong>spessore da 2 mm</strong> contro il precedente. Rispetta la numerazione: è la venatura continua. L'ultimo deve finire a filo dell'estremità destra del top; se avanza o manca un millimetro, distribuiscilo sulle fughe.</li>
-          <li>Togli la riga. Un cassetto alla volta: estrailo piano tenendo il frontale con l'altra mano, appoggialo sul banco e avvita le 4 viti <strong>4 × 35</strong> dall'interno, nei fori già pronti (pilota da 3 mm nel frontale, profondo non più di 12 mm: metti un giro di nastro carta sulla punta come fermo).</li>
-          <li>Attacca i feltrini paracolpi sul retro di ogni frontale, in alto e in basso, dove batte sul bordo di top e fondo.</li>
-        </ol>
-        <div class="step-diagram"><img src="img/diagrammi/d6_frontali.svg" alt="Allineamento dei frontali" loading="lazy"></div>
-      </div>
-    </div>
+        <div class="step-diagram"><img src="img/diagrammi/d1b_mezzelune_tazza.svg" alt="Come fare le mezzelune sul bordo usando il legno di scarto"></div>
 
-    <div class="step-card">
-      <div class="step-header"><span class="step-badge">Fase 8</span><h2 class="step-title">Cavi, collaudo e ritocchi</h2></div>
-      <div class="step-body">
-        <ol>
-          <li><strong>Il canale cavi</strong> corre dietro tutti i cassetti per l'intera larghezza: profondo 35 mm, alto 65. Ci si arriva sfilando i cassetti. Collega i 5 fori Ø25: due fianchi, top, fondo, più le asole dei 4 cassetti.</li>
-          <li><strong>Nessuna spina passa da un foro Ø25.</strong> Dal top escono solo LAN e cavetti (USB, alimentatori con il connettore piccolo). Per il cavo dalla presa a 54 cm attraverso il fondo serve una <strong>spina smontabile</strong>: infili il cavo nudo e la rimonti dopo.</li>
-          <li><strong>Nei cassetti</strong> entra solo il cavo flessibile di una ciabattina o di un caricatore (al massimo ~10 mm), appoggiato nell'asola. Lascia nel canale <strong>25 cm di ricchezza</strong> distesa per lungo: è quanto si apre il cassetto. Non far mai entrare nei cassetti la linea fissa da 16 A.</li>
-          <li>Ferma i cavi nel canale con qualche fascetta adesiva sul fondo, lontano dal percorso dei cassetti.</li>
-          <li>Apri e chiudi ogni cassetto dieci volte. Senza guide non c'è fine corsa: <strong>non sfilarli oltre i due terzi</strong> quando sono carichi.</li>
-          <li>Ritocca con la tinta eventuali segni e le teste delle viti sotto il mobile. Se vuoi chiudere la fessura tra top e muro, un filo sottile di sigillante acrilico verniciabile.</li>
-          <li>Dopo una settimana ricontrolla le 12 viti sotto il mobile e la bolla.</li>
+        <ol start="8">
+          <li><strong>Prepara i 4 pezzi DAVANTI dei cassetti (2 pezzi <code>CE2</code> da 401 mm + 2 pezzi <code>CC2</code> da 408 mm):</strong>
+            prendi metà dei pezzi <code>CE2</code> (2 su 4) e metà dei pezzi <code>CC2</code> (2 su 4) e scrivi a matita su una faccia: <code>INTERNO DAVANTI</code>. Serviranno come parete anteriore interna di ciascun cassetto, a cui poi avviterai la facciata bella (<code>F1</code>).
+            <ul class="sub-list">
+              <li>Su ciascuno di questi 4 pezzi segna <strong>4 punti</strong> (2 vicino all'estremità sinistra e 2 vicino all'estremità destra): misura <strong><code>40 mm</code></strong> (4 cm) dal bordo corto laterale, e fai un punto a <strong><code>15 mm</code></strong> dal bordo lungo superiore e uno a <strong><code>15 mm</code></strong> dal bordo lungo inferiore.</li>
+              <li>Fora tutti e 4 i punti con la <strong>punta da Ø 4 mm</strong> passando da parte a parte (con uno scarto sotto).</li>
+              <li>Passa per 1 secondo lo <strong>svasatore</strong> sui 4 buchi <strong>solo sulla faccia dove hai scritto <code>INTERNO DAVANTI</code></strong> (perché le viti le avviterai da dentro il cassetto verso fuori!).</li>
+            </ul>
+          </li>
+
+          <li><strong>Prepara i 4 pezzi DIETRO dei cassetti (gli altri 2 pezzi <code>CE2</code> + gli altri 2 pezzi <code>CC2</code>):</strong>
+            guarda lo <strong>schema B</strong> del disegno qui sopra. Su ciascuno dei 4 pezzi rimasti serve una piccola mezzaluna da 25 mm al centro del bordo lungo superiore, da cui potrà entrare il filo di un caricatore dentro il cassetto:
+            <ul class="sub-list">
+              <li>Segna a matita la metà esatta della lunghezza del pezzo (a <code>200,5 mm</code> sui pezzi da 401 mm; a <code>204 mm</code> sui pezzi da 408 mm) proprio sul bordo lungo.</li>
+              <li>Stringi coi 2 morsetti un pezzo di <strong>legno di scarto spesso 20 mm</strong> contro quel bordo lungo.</li>
+              <li>Fai prima un piccolo buchino guida con la <strong>punta da Ø 3 mm</strong> profondo 2 cm <strong>esattamente sulla riga dove i due legni si toccano</strong> (serve a non far pattinare la punta della sega a tazza sulla fessura!).</li>
+              <li>Infila la punta centrale della <strong>sega a tazza Ø 25 mm</strong> in quel buchino e fora da parte a parte. Togli lo scarto: hai una mezzaluna perfetta larga 25 mm e profonda 12,5 mm!</li>
+            </ul>
+          </li>
+
+          <li><strong>Fora i 2 listelli laterali a muro <code>T2</code> (<code>370 × 64 mm</code>):</strong>
+            <ul class="sub-list">
+              <li>Scegli quale estremità corta andrà appoggiata contro il muro di fondo della nicchia e scrivici <code>LATO MURO FONDO ←</code>.</li>
+              <li>Misurando da quell'estremità <code>LATO MURO FONDO</code>, segna un punto a <strong><code>37,5 mm</code></strong> e a metà altezza del listello (<strong><code>32 mm</code></strong> dal bordo lungo): qui fai un foro rotondo passante con la <strong>sega a tazza da legno Ø 25 mm</strong> (è il passaggio dei cavi dai muri laterali).</li>
+              <li>Sempre misurando dall'estremità <code>LATO MURO FONDO</code>, fai 4 segni a: <strong><code>90 mm</code></strong> — <strong><code>170 mm</code></strong> — <strong><code>250 mm</code></strong> — <strong><code>330 mm</code></strong>. A che altezza? <strong>All'altezza precisa in cui col magnete hai trovato la lamiera del cartongesso</strong> rispetto al bordo superiore del listello (che starà a 73 cm da terra! Esempio: se la fila di viti col magnete è a 70 cm da terra, cioè 3 cm sotto i 73 cm, fai i 4 fori a 30 mm dal bordo superiore del listello).</li>
+              <li>Fora questi 4 punti con la <strong>punta da Ø 4,5 mm</strong> passante e fai l'imbuto con lo <strong>svasatore</strong> sulla faccia che guarderà verso l'interno della stanza (attenzione a fare un destro e un sinistro speculari!).</li>
+            </ul>
+          </li>
+
+          <li><strong>Fora il listello lungo posteriore a muro <code>T1</code> (<code>1850 × 64 mm</code>):</strong>
+            <ul class="sub-list">
+              <li>Traccia una riga orizzontale a metà altezza (<strong><code>32 mm</code></strong> dal bordo lungo).</li>
+              <li>Partendo da un'estremità corta, segna <strong>7 punti</strong> a: <strong><code>50</code> – <code>340</code> – <code>630</code> – <code>925</code> – <code>1220</code> – <code>1510</code> – <code>1800 mm</code></strong>.</li>
+              <li><em>Controllo sicurezza cavi:</em> appoggia un attimo <code>T1</code> contro il muro della nicchia (centrato) e guarda dove cadono i 7 punti rispetto alla presa elettrica centrale bassa (e alle due laterali): se un punto cade a meno di 10 cm dalla linea verticale sopra/sotto una presa, spostalo a matita di 5–6 cm a destra o a sinistra!</li>
+              <li>Fora i 7 punti con la <strong>punta da legno Ø 5,5 mm</strong> passante e fai l'imbuto con lo <strong>svasatore</strong> sulla faccia che resterà verso di te quando lo avviterai al muro.</li>
+            </ul>
+          </li>
         </ol>
       </div>
     </div>
 
+    <!-- ==================== FASE 2 ==================== -->
     <div class="step-card">
-      <div class="step-header"><span class="step-badge">Riepilogo</span><h2 class="step-title">Viti: cosa va dove</h2></div>
+      <div class="step-header"><span class="step-badge">Fase 2</span><h2 class="step-title">Carta vetrata, nastro sulle zone colla e verniciatura</h2></div>
       <div class="step-body">
-        <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
-          <tr style="text-align:left; border-bottom:2px solid #e2e8f0;"><th style="padding:6px;">Giunzione</th><th>Vite</th><th>Q.tà</th><th>Colla</th></tr>
-          <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px;">Fascia retro → muro in foratini</td><td style="padding:6px;">5 × 90 in tassello DuoPower 8 × 65</td><td style="padding:6px;">7</td><td style="padding:6px;">no</td></tr>
-          <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px;">Fianchi → traversa cartongesso</td><td style="padding:6px;">autoperforante 4,2 × 50</td><td style="padding:6px;">8</td><td style="padding:6px;">no</td></tr>
-          <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px;">Squadrette divisori → top (provvisorie)</td><td style="padding:6px;">3,5 × 16</td><td style="padding:6px;">24</td><td style="padding:6px;">sì (divisorio-top)</td></tr>
-          <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px;">Fondo → divisori</td><td style="padding:6px;">4 × 45</td><td style="padding:6px;">9</td><td style="padding:6px;">sì</td></tr>
-          <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px;">Fondo → telaio a muro</td><td style="padding:6px;">4 × 45</td><td style="padding:6px;">12</td><td style="padding:6px;">no (smontabile)</td></tr>
-          <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px;">Angoli scatole cassetto</td><td style="padding:6px;">4 × 45</td><td style="padding:6px;">32</td><td style="padding:6px;">sì</td></tr>
-          <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px;">Fondi cassetti</td><td style="padding:6px;">3 × 20</td><td style="padding:6px;">~50</td><td style="padding:6px;">sì</td></tr>
-          <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px;">Frontali</td><td style="padding:6px;">4 × 35</td><td style="padding:6px;">16</td><td style="padding:6px;">no</td></tr>
+        <p><strong>Perché verniciare adesso:</strong> una volta chiuso il mobile, lo spazio interno dei cassetti è alto solo 6,5 cm — entrarci dopo con un pennello sarebbe impossibile. Verniciando le tavole sciolte fai in metà tempo e viene un lavoro pulitissimo.</p>
+        <div class="phase-prep"><strong>🎨 Cosa preparare:</strong> carta abrasiva (carta vetrata) grana <strong>120</strong> (media) e grana <strong>240</strong> (fine), rotolo di <strong>nastro carta da pittore</strong> (largo 19 o 25 mm), straccio leggermente umido, impregnante/tinta all'acqua del colore scelto, vernice protettiva trasparente opaca all'acqua, pennello piatto morbido o rullino in spugna.</div>
+
+        <ol>
+          <li><strong>Liscia il legno con la carta vetrata:</strong>
+            avvolgi un foglio di carta grana <strong>120</strong> attorno a un pezzetto piatto di legno di scarto (usandolo come tampone) e passalo su tutte le facce e i bordi seguendo sempre il verso delle righe del legno (mai di traverso, altrimenti lasci graffi!). Poi ripassa velocemente con la grana <strong>240</strong> finché al tatto sembra seta. Passa leggermente la 240 anche su tutti gli angoli vivi dei bordi per renderli morbidi al tocco (bastano 2 passate leggere). Pulisci tutta la polvere con uno straccio appena umido.</li>
+
+          <li><strong>⚠️ PASSAGGIO FONDAMENTALE — Copri col nastro carta le strisce dove andrà la colla:</strong>
+            la colla da legno funziona penetrando nei pori del legno grezzo. Se vernici dove poi devi incollare, la colla non attacca! Copri con strisce di nastro carta:
+            <ul class="sub-list">
+              <li>Sulla faccia interna del <strong>Top <code>S1</code></strong> e sulla faccia interna del <strong>Fondo <code>S2</code></strong>: copri esattamente le <strong>3 corsie larghe 20 mm</strong> dove appoggeranno le pareti divisorie (se il tuo nastro è largo 25 mm, rifila via i millimetri che sbordano o mettilo preciso dentro i 20 mm così fuori non resta legno chiaro!).</li>
+              <li>Sulle <strong>3 pareti divisorie <code>D</code></strong>: copri entrambi i bordi stretti lunghi 315 × 20 mm (quello sopra e quello sotto che toccheranno Top e Fondo).</li>
+              <li>Sui pezzi dei <strong>4 cassetti</strong>: sui pezzi davanti/dietro (<code>CE2</code> e <code>CC2</code>) copri i due bordini corti alle estremità (57 × 20 mm); su tutti i pezzi del cassetto (<code>C1</code>, <code>CE2</code>, <code>CC2</code>) copri il bordo stretto inferiore dove poi incollerai il pannello di compensato.</li>
+            </ul>
+          </li>
+
+          <li><strong>Stendi il colore (tinta/impregnante all'acqua):</strong>
+            mescola bene il barattolo. Stendi un velo sottile e uniforme tirandolo lungo la venatura (senza fare pozzanghere). Lascia asciugare il tempo scritto sul barattolo (di solito 2–4 ore). Quando è asciutto sentirai il legno leggermente ruvido («pelo alzato»): accarezzalo leggerissimo per 10 secondi con la carta fina <strong>240</strong> senza premere, spolvera e dai la <strong>seconda mano</strong>.
+            <ul class="sub-list">
+              <li><em>Nota furba per risparmiare tempo:</em> il listello posteriore <code>T1</code> non si vedrà mai, puoi lasciarlo grezzo. Dei due listelli laterali <code>T2</code> vernicia solo la faccia interna coi 4 buchi svasati (si intravede appena se apri tutto il cassetto esterno).</li>
+            </ul>
+          </li>
+
+          <li><strong>Stendi il trasparente protettivo opaco (indispensabile!):</strong>
+            la sola tinta colora ma non protegge dalle macchie di caffè, acqua o sfregamento. Dai <strong>almeno 2 mani</strong> (meglio 3 sulla faccia superiore del Top <code>S1</code> e sui 4 Frontali <code>F1</code>) di vernice protettiva trasparente opaca. Sugli interni e sulla pista del Fondo <code>S2</code> dove scorrono i cassetti basta <strong>1 mano ben tirata</strong>, lasciandola asciugare benissimo (almeno 12–24 ore prima di appoggiarci sopra qualcosa).</li>
+
+          <li><strong>Stacca il nastro carta:</strong> togli tutte le strisce di nastro carta: sotto troverai le piste di legno chiaro grezzo pronte per un incollaggio indistruttibile!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ==================== FASE 3 ==================== -->
+    <div class="step-card">
+      <div class="step-header"><span class="step-badge">Fase 3</span><h2 class="step-title">Fissaggio al muro dei 3 listelli a forma di «U»</h2></div>
+      <div class="step-body">
+        <p>Ora fissiamo alle tre pareti della nicchia il binario nascosto su cui si infilerà la scrivania. Lavora con calma: se questi 3 listelli sono dritti in bolla, la scrivania sarà automaticamente perfetta.</p>
+        <div class="phase-prep"><strong>🧱 Cosa preparare:</strong> un aiutante, livella a bolla lunga (60–100 cm), matita, trapano con punta da muro <strong>Ø 8 mm</strong> (<strong>SENZA PERCUSSIONE!</strong>), aspirapolvere, 7 tasselli <strong>Fischer DuoPower 8 × 65</strong> + 7 viti <strong>5 × 90 mm</strong>, 8 viti autoperforanti per metallo <strong>4,2 × 50 mm</strong>, sega a tazza <strong>bimetallica Ø 25 mm</strong> (quella per ferro/cartongesso), lima da ferro, torcia elettrica, 2 anelli passacavo in gomma Ø 25 mm, pezzetti di cartoncino sottile.</div>
+
+        <ol>
+          <li><strong>Traccia la «linea del traguardo» a 73,0 cm da terra su tutti e 3 i muri:</strong>
+            il piano finito della scrivania sarà a <code>75,0 cm</code> da terra. Siccome il Top è spesso <code>2,0 cm</code>, i tre listelli a muro devono avere il loro bordo superiore esattamente a <strong><code>73,0 cm</code> da terra</strong>.
+            <ul class="sub-list">
+              <li>Misura <code>73,0 cm</code> dal pavimento in un punto del muro di fondo e fai un segnetto.</li>
+              <li>Appoggia la <strong>livella a bolla</strong> sul segnetto: muovila finché la bolla d'aria sta esattamente al centro tra le due righe nere del vetrino, e tira una linea a matita leggera su tutto il muro di fondo.</li>
+              <li>Partendo dagli angoli dove finisce quella linea (non rimisurare dal pavimento, che potrebbe essere leggermente in pendenza!), usa la livella per prolungare la stessa identica linea orizzontale sulla parete sinistra e sulla parete destra per circa 38 cm.</li>
+            </ul>
+          </li>
+
+          <li><strong>Segna sul muro di fondo i 7 buchi del listello lungo <code>T1</code> (<code>1850 × 64 mm</code>):</strong>
+            appoggia <code>T1</code> contro la parete di fondo facendo combaciare il suo <strong>bordo superiore con la linea a 73,0 cm</strong>. Centrarlo a destra e sinistra: tra la fine di <code>T1</code> e ciascuna parete laterale devono restare liberi circa <strong><code>22,5 mm</code></strong> (2,2 cm) per parte. Mentre l'aiutante lo tiene fermo, infila una matita (o la punta da 5,5 mm) dentro ognuno dei 7 buchi di <code>T1</code> e fai un segno netto sull'intonaco. Togli <code>T1</code>.</li>
+
+          <li><strong>Buca i mattoni forati SENZA percussione e metti i 7 tasselli:</strong>
+            <div class="do-dont-grid">
+              <div class="do-box"><strong>✅ SOLO ROTAZIONE (Simbolo Punta)</strong>I muri divisori interni sono fatti di <em>foratini</em> (mattoni rossi vuoti dentro con pareti sottili). Forando in sola rotazione fai un foro tondo perfetto e il tassello DuoPower si annoda dentro con una tenuta enorme.</div>
+              <div class="dont-box"><strong>❌ MAI PERCUSSIONE (Simbolo Martello)</strong>Il martello del trapano sfonda e sbriciola la parete interna del mattone forato creando una voragine in cui il tassello balla e gira a vuoto!</div>
+            </div>
+            <ul class="sub-list">
+              <li>Misura <strong><code>7 cm</code></strong> dalla punta della punta da muro <code>Ø 8 mm</code> e mettici un giro di nastro carta come segnale di stop.</li>
+              <li>Fora i 7 punti tenendo il trapano ben dritto fino al nastro (7 cm), aspira la polvere dai buchi e spingi dentro i <strong>7 tasselli DuoPower 8 × 65</strong> finché il loro bordino è a pari del muro (se gli ultimi millimetri sono duri, dai due colpetti delicati con un martello).</li>
+            </ul>
+          </li>
+
+          <li><strong>Avvita il listello lungo <code>T1</code>:</strong>
+            riappoggia <code>T1</code> al muro e imbocca tutte le <strong>7 viti <code>5 × 90 mm</code></strong> avvitandole prima a tre quarti. Appoggia la livella sopra il bordo superiore di <code>T1</code> per controllare che la bolla sia centrata perfetta, poi stringi tutte le 7 viti fino a far rientrare le teste negli imbuti svasati. Prova a tirare giù <code>T1</code> con entrambe le mani: non deve muoversi di un capello.</li>
+
+          <li><strong>Fai i 2 fori passacavi (<code>Ø 25 mm</code>) nelle pareti laterali PRIMA di avvitare i fianchi <code>T2</code>:</strong>
+            <ul class="sub-list">
+              <li><strong>Stacca la corrente elettrica al quadro generale.</strong></li>
+              <li>Appoggia il fianco sinistro <code>T2</code> alla parete sinistra, spinto in fondo finché tocca <code>T1</code> (o il muro di fondo, ricorda che <code>T1</code> lascia 22,5 mm liberi per lato, quindi il retro di <code>T2</code> va appoggiato direttamente contro il muro di fondo!) e col bordo superiore sulla linea a 73,0 cm.</li>
+              <li>Attraverso il foro rotondo da 25 mm già presente nel legno di <code>T2</code>, disegna col lapis il cerchio sul cartongesso. <strong>Ora togli <code>T2</code> e appoggialo da parte!</strong></li>
+              <li>Monta la <strong>sega a tazza bimetallica Ø 25 mm</strong> (quella adatta al metallo) e fora a bassa velocità <strong>solo il primo strato bianco di cartongesso</strong> (spesso 1,2 cm). Fermati appena senti toccare la lamiera dietro.</li>
+              <li>Togli il dischetto di gesso e <strong>illumina dentro il foro con la torcia</strong>: controlla con gli occhi che appoggiato dietro la lamiera non passi nessun filo o tubo.</li>
+              <li>Ora appoggia di nuovo la tazza bimetallica e taglia con calma e pressione leggera la lamiera sottile della traversa metallica.</li>
+              <li>Passa la <strong>lima da ferro</strong> sul bordo tondo del metallo appena tagliato per togliere ogni bava tagliente e incastraci dentro l'<strong>anello passacavo in gomma Ø 25 mm</strong> (così nessun cavo elettrico potrà mai tagliarsi sulla lamiera!). Ripeti identico sulla parete destra.</li>
+            </ul>
+          </li>
+
+          <li><strong>Avvita i 2 listelli laterali <code>T2</code> nella lamiera del cartongesso:</strong>
+            rimetti il fianco sinistro <code>T2</code> al suo posto (retro appoggiato al muro di fondo, bordo superiore esattamente sulla linea a 73,0 cm e a livello col bordo superiore di <code>T1</code>).
+            <ul class="sub-list">
+              <li>Nei 4 fori già svasati infila le <strong>4 viti autoperforanti per metallo <code>4,2 × 50 mm</code></strong> (hanno la punta fatta come una piccola punta da trapano).</li>
+              <li>Spingi dritto con l'avvitatore: per 1–2 secondi la vite girerà sul posto bucando la lamiera, poi sentirai che «prende» il filetto e tira <code>T2</code> fortissimo contro il muro! Ripeti per il fianco destro.</li>
+              <li><em>Piano di emergenza:</em> se per caso una delle 4 viti mancasse il metallo e girasse a vuoto nel solo gesso, svitala, allarga quel buchino nel cartongesso per metterci uno dei <strong>tasselli a farfalla di riserva</strong> della lista acquisti e riavvita.</li>
+            </ul>
+          </li>
+
+          <li><strong>Controllo finale della «U» con la livella:</strong>
+            appoggia la livella lunga di traverso dal fianco sinistro <code>T2</code> al listello di fondo <code>T1</code>, e poi dal fianco destro a <code>T1</code>: i bordi superiori dei 3 pezzi devono formare un unico binario piatto senza gradini.
+            <ul class="sub-list">
+              <li><em>Se un muro in cartongesso è un po' incurvato</em> e stringendo le viti vedi che <code>T2</code> si piega, allenta mezzo giro quella vite, infila dietro al legno un pezzettino di cartoncino piegato come spessore e ristringi.</li>
+              <li>Misura col metro lo spazio interno libero tra il fianco sinistro e il fianco destro: deve essere circa <strong><code>1855 mm</code></strong> (185,5 cm). Dal muro di fondo alla punta davanti dei fianchi deve misurare <strong><code>370 mm</code></strong> (37 cm).</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="step-diagram"><img src="img/diagrammi/d2_telaio_a_muro.svg" alt="I 3 listelli a U fissati al muro visti dall'alto"></div>
+      </div>
+    </div>
+
+    <!-- ==================== FASE 4 ==================== -->
+    <div class="step-card">
+      <div class="step-header"><span class="step-badge">Fase 4</span><h2 class="step-title">Costruzione a terra del corpo scrivania («manicotto» sottosopra)</h2></div>
+      <div class="step-body">
+        <p>Ora costruiamo la struttura principale della scrivania sul pavimento sopra una coperta, lavorando <strong>sottosopra</strong>: in questo modo sul piano superiore non ci sarà nemmeno una vite a vista!</p>
+        <div class="phase-prep"><strong>🧰 Cosa preparare:</strong> coperta pulita stesa su un pavimento dritto, colla vinilica D3, straccio umido, squadra a 90°, <strong>6 squadrette metalliche a L (25 × 25 mm)</strong>, 24 viti corte <strong>3,5 × 16 mm</strong> (+ 4 per i fermacassetti), 9 viti lunghe <strong>4 × 35 mm</strong>, <strong>4 fermacassetti anti-caduta in plastica elastica (<code>50 × 16 × 2 mm</code>)</strong>, trapano con punta da legno <strong>Ø 3 mm</strong> e nastro carta.</div>
+
+        <ol>
+          <li><strong>Stendi il Top <code>S1</code> sottosopra sulla coperta:</strong>
+            metti la faccia bella verniciata <strong>rivolta verso il basso contro la coperta</strong>, e la faccia interna (dove ci sono le 3 strisce di legno grezzo non verniciato) rivolta verso il soffitto. Tieni il lato lungo <code>DAVANTI</code> verso di te.</li>
+
+          <li><strong>Fai una prova senza colla per capire il verso dei 3 divisori <code>D</code> (<code>315 × 65 mm</code>):</strong>
+            appoggia in piedi i 3 divisori <code>D</code> sulle 3 strisce grezze:
+            <ul class="sub-list">
+              <li>Il bordo corto anteriore di ogni divisorio deve essere <strong>perfettamente pareggiato («a filo») col bordo lungo <code>DAVANTI</code> del Top</strong> (passaci un dito: devono formare una parete unica senza gradino).</li>
+              <li>Siccome il Top è profondo <code>370 mm</code> e i divisori sono lunghi <code>315 mm</code>, verso il lato <code>DIETRO (MURO)</code> vedrai avanzare <strong><code>55 mm</code> (5,5 cm) di spazio vuoto</strong>: è giusto così! Lì dietro entreranno i 2 cm del listello a muro <code>T1</code> più i 3,5 cm del corridoio per i cavi elettrici.</li>
+            </ul>
+          </li>
+
+          <li><strong>Incolla i 3 divisori e fermali con le 6 squadrette a L provvisorie (SFALSATE!):</strong>
+            guarda il riquadro a destra nel disegno qui sotto prima di avvitare!
+            <ul class="sub-list">
+              <li>Prendi il 1° divisorio, stendi un serpentello continuo di colla vinilica sulla prima striscia grezza del Top (spalmala leggermente col dito o un cartoncino per coprire tutta la striscia senza esagerare) e appoggia sopra il divisorio, ben pareggiato davanti.</li>
+              <li>Appoggia la <strong>squadra a 90°</strong> contro il Top e il fianco del divisorio per verificare che stia perfettamente dritto in verticale.</li>
+              <li>Appoggia <strong>1 squadretta metallica a L a sinistra</strong> del divisorio (ad esempio a ~6 cm dal bordo davanti) e <strong>1 squadretta a L a destra</strong> del divisorio spostata più indietro (ad esempio a ~24 cm dal bordo davanti): <strong>NON metterle mai una esattamente di fronte all'altra</strong>, perché il legno è spesso 20 mm e due viti da 16 mm messe una contro l'altra si scontrerebbero a metà legno!</li>
+              <li>Avvita le squadrette con le <strong>viti corte <code>3,5 × 16 mm</code></strong> (frizione bassa a 3, non serve nemmeno il pre-foro oppure fai solo un invito di 2 mm con la punta fine; essendo lunghe 16 mm non c'è alcun pericolo che buchino il Top spesso 20 mm!).</li>
+              <li>Passa subito lo <strong>straccio umido</strong> alla base del divisorio per pulire ogni goccia di colla uscita fuori. Ripeti per il 2° e il 3° divisorio.</li>
+            </ul>
+          </li>
+
+          <li><strong>Pausa obbligatoria — Lascia asciugare la colla:</strong>
+            non toccare nulla per <strong>almeno 2–3 ore (ancora meglio se lo lasci fermo tutta la notte)</strong>. Quando è asciutta, l'unione con la colla è più forte del legno stesso.</li>
+
+          <li><strong>🛑 SVITA E TOGLI TUTTE E 6 LE SQUADRETTE METALLICHE:</strong>
+            svita le 24 viti corte e <strong>rimuovi completamente tutte e 6 le squadrette a L</strong>! Quelle squadrette servivano solo come «morsetti temporanei» per tenere i divisori dritti mentre la colla asciugava. Se ne dimenticassi anche una sola dentro, i cassetti ci sbatterebbero contro e non entrerebbero! (I buchini minuscoli lasciati dalle viti restano nascosti dentro i vani e non danno alcun fastidio).</li>
+
+          <li><strong>Monta i 4 fermacassetti anti-caduta (comodissimi da mettere ora che il Top è aperto!):</strong>
+            visto che i cassetti non hanno guide metalliche, questi fermi elastici da <code>50 × 16 × 2 mm</code> impediscono che un cassetto tirato forte cada sui piedi (si blocca da solo ai 2/3 dell'apertura!):
+            <ul class="sub-list">
+              <li>Sulla faccia interna del Top <code>S1</code> (ora rivolta verso il soffitto), al centro di ognuno dei 4 vani ma <strong>spostato di 5 cm a lato rispetto al centro</strong> (così non finisce nella mezzaluna passacavo del cassetto!), misura <strong><code>100 mm</code> (10 cm) dal bordo <code>DAVANTI</code></strong>.</li>
+              <li>Fissa ciascun fermacassetto con <strong>1 vite corta <code>3,5 × 16 mm</code></strong> (o la vite inclusa nel kit, se ≤ 16 mm!) sul lato forato rivolto verso il bordo <code>DAVANTI</code>, lasciando la linguetta arcuata libera verso il muro di fondo.</li>
+              <li><em>Come funzionerà:</em> spessi solo <code>2 mm</code>, quando infili il cassetto si schiacciano piatti contro il Top (passando comodi nei <code>3 mm</code> di gioco) e lo fanno entrare; quando lo tiri fuori, il retro del cassetto sbatte contro la linguetta e si ferma a 21 cm! Per sfilare del tutto il cassetto, ti basterà premere la linguetta verso l'alto con un dito.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="step-diagram"><img src="img/diagrammi/d4_manicotto_capovolto.svg" alt="Montaggio sottosopra del corpo scrivania e squadrette sfalsate"></div>
+
+        <ol start="7">
+          <li><strong>Appoggia sopra il Fondo <code>S2</code> per chiudere il «sandwich»:</strong>
+            <ul class="sub-list">
+              <li>Stendi un filo continuo di colla vinilica sul bordo superiore grezzo di tutti e 3 i divisori <code>D</code>.</li>
+              <li>Con l'aiutante prendi il <strong>Fondo <code>S2</code></strong> e controlla due cose prima di appoggiarlo: (1) le <strong>4 mezzelune per le dita</strong> devono stare sul lato <code>DAVANTI</code> (lo stesso lato dove i divisori arrivano a filo!); (2) la <strong>faccia bella con i 21 imbuti svasati</strong> deve guardare <strong>verso l'alto</strong> (verso il soffitto, perché tutto il mobile in questo momento è ancora sottosopra!).</li>
+              <li>Appoggialo sui 3 divisori e pareggia con le dita tutti e 4 gli angoli esterni con quelli del Top sotto. Guarda dentro i 9 buchi centrali: attraverso ogni buco devi vedere il legno del divisorio esattamente sotto!</li>
+            </ul>
+          </li>
+
+          <li><strong>Fai i 9 buchini guida e avvita le 9 viti lunghe <code>4 × 35 mm</code>:</strong>
+            <ul class="sub-list">
+              <li>Metti un giro di nastro carta sulla <strong>punta da Ø 3 mm</strong> a <strong><code>32 mm</code> dalla punta</strong>.</li>
+              <li>Infila la punta da 3 mm dentro ciascuno dei <strong>9 buchi centrali</strong> (quelli sopra i 3 divisori; <strong>NON toccare i 12 buchi lungo i bordi esterni</strong>, quelli serviranno al muro!) e fora dritto in verticale nel divisorio fino al nastro.</li>
+              <li>Metti la ghiera dell'avvitatore su <strong>4–5</strong> e, <strong>premendo con una mano il Fondo <code>S2</code> verso il basso contro il divisorio</strong> (così la colla aderisce senza lasciare fessure), avvita le <strong>9 viti <code>4 × 35 mm</code></strong> finché le teste stanno a livello negli imbuti svasati. Pulisci la colla sbordata dentro coi bordi di uno straccio umido e lascia asciugare almeno 2 ore.</li>
+            </ul>
+          </li>
+
+          <li><strong>Prova rapida dello spazio interno:</strong>
+            misura col metro lo spazio vuoto tra Top e Fondo lungo il lato posteriore e i due lati corti: deve essere <strong><code>65 mm</code></strong> ovunque (se ti è avanzato un pezzetto di scarto alto 64 mm dalla striscia del telaio, prova a farlo scorrere nella fessura laterale e posteriore: deve scivolare dentro libero con 1 mm di gioco!).</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ==================== FASE 5 ==================== -->
+    <div class="step-card">
+      <div class="step-header"><span class="step-badge">Fase 5</span><h2 class="step-title">Costruzione delle 4 scatole dei cassetti (spiegata gesto per gesto)</h2></div>
+      <div class="step-body">
+        <p>Costruirai <strong>2 cassetti esterni</strong> (leggermente più stretti: <code>441 mm</code> finiti, usando i pezzi da <code>401</code> e il fondo da <code>441</code>) e <strong>2 cassetti centrali</strong> (leggermente più larghi: <code>448 mm</code> finiti, usando i pezzi da <code>408</code> e il fondo da <code>448</code>). <strong>Fai prima pile separate sul pavimento per non mescolare i pezzi da 401 con quelli da 408!</strong> La procedura qui sotto è identica per tutti e 4.</p>
+        <div class="phase-prep"><strong>📦 Cosa preparare:</strong> tavolo piano, colla vinilica D3, straccio umido, almeno 2 morsetti lunghi (o l'aiutante), squadra a 90°, metro, punte da legno <strong>Ø 3 mm</strong> e <strong>Ø 2 mm</strong>, svasatore, 32 viti lunghe <strong>4 × 35 mm</strong> (8 per cassetto), ~52 viti corte <strong>3,5 × 16 mm</strong> (12–14 per cassetto), <strong>nastro adesivo in Teflon (PTFE)</strong>, carta vetrata 240.</div>
+
+        <div class="step-diagram"><img src="img/diagrammi/d5_cassetto_e_presa.svg" alt="Come si costruisce un cassetto: viti orizzontali, diagonali e apertura da sotto"></div>
+
+        <ol>
+          <li><strong>Disponi i 4 legni della cornice sul tavolo nel modo giusto (guarda il PASSO A del disegno):</strong>
+            prendi <strong>2 fianchi lunghi <code>C1</code></strong> (<code>315 × 57 mm</code>), <strong>1 pezzo davanti</strong> (quello coi 4 buchi già fatti in Fase 1) e <strong>1 pezzo dietro</strong> (quello con la mezzaluna da 25 mm). Appoggiali tutti e 4 «in piedi» sul loro bordo stretto (quello rimasto grezzo per il fondo!), formando un rettangolo sul tavolo:
+            <ul class="sub-list">
+              <li><strong>Regola d'oro dell'incastro:</strong> i 2 fianchi lunghi <code>C1</code> devono stare <strong>ALL'ESTERNO</strong> a sinistra e a destra, mentre il pezzo davanti e il pezzo dietro devono stare <strong>CHIUSI IN MEZZO</strong> tra i due fianchi! <em>(Verifica col metro: `20 mm` fianco sx + `401 mm` pezzo centrale + `20 mm` fianco dx = `441 mm` esatti come il fondo di compensato! Se li mettessi al contrario la misura sballerebbe di 4 cm!).</em></li>
+              <li>Controlla il verso del <strong>pezzo davanti</strong>: gli imbuti svasati dei 4 buchi devono guardare <strong>verso l'interno del cassetto</strong>.</li>
+              <li>Controlla il verso del <strong>pezzo dietro</strong>: la mezzaluna per il cavo deve stare <strong>in alto</strong> (lontana dal tavolo; adesso che il cassetto è dritto guarda il soffitto!).</li>
+            </ul>
+          </li>
+
+          <li><strong>Incolla e avvita i 4 angoli IN ORIZZONTALE DA FUORI (2 viti <code>4 × 35 mm</code> per angolo):</strong>
+            <ul class="sub-list">
+              <li>Spalma un velo di colla sui 4 bordi corti tagliati (grezzi) del pezzo davanti e del pezzo dietro, e riaccosta i due fianchi lunghi <code>C1</code> dall'esterno.</li>
+              <li>Pareggia benissimo i legni appoggiandoli piatti sul tavolo e, se hai 2 morsetti lunghi, stringili da sinistra a destra (con due scarti per non ammaccare il legno) per tenerli fermi; altrimenti falli tenere ben premuti all'aiutante contro un angolo a 90°.</li>
+              <li><strong>Da dove entrano le viti (guarda le frecce rosse nel disegno!):</strong> <strong>NON si buca dall'alto!</strong> Tieni il trapano <strong>orizzontale</strong> (parallelo al tavolo) puntandolo contro la <strong>faccia esterna del fianco lungo <code>C1</code></strong> a <code>10 mm</code> (1 cm) dal bordo corto dell'angolo: un punto a circa <code>15 mm</code> dall'alto e un punto a circa <code>15 mm</code> dal basso.</li>
+              <li>Con la <strong>punta da Ø 3 mm</strong> fora in orizzontale per circa 3,2 cm (fino al nastro a 32 mm: attraversi i 2 cm del fianco lungo ed entri per 1,2 cm nel pezzo davanti/dietro), fai un piccolissimo invito di 1 secondo con lo <strong>svasatore</strong> sulla faccia esterna del fianco e avvita le <strong>2 viti <code>4 × 35 mm</code></strong> (frizione a 4) finché le teste sono perfettamente lisce a livello del legno!</li>
+              <li>Ripeti sugli altri 3 angoli (in tutto 8 viti <code>4 × 35</code> per cassetto) e pulisci subito con lo straccio umido la colla negli angoli interni.</li>
+            </ul>
+          </li>
+
+          <li><strong>Capovolgi la cornice e usa il trucco delle «2 diagonali uguali» col fondo di compensato (PASSO B del disegno):</strong>
+            anche se hai avvitato i 4 angoli, una cornice senza fondo può ancora piegarsi leggermente «a rombo» (e un cassetto a rombo striscia e si blocca!). Ecco come raddrizzarlo alla perfezione in 30 secondi:
+            <ul class="sub-list">
+              <li><strong>Gira la cornice sottosopra</strong> (così ora il bordo inferiore rimasto grezzo guarda verso l'alto, e la mezzaluna posteriore tocca il tavolo).</li>
+              <li>Stendi un filo sottile di colla lungo tutto il bordo rettangolare di legno grezzo e appoggiaci sopra il <strong>pannello sottile di compensato da 5 mm</strong> (<code>CE3</code> da 441×315 per gli esterni, <code>CC3</code> da 448×315 per i centrali), pareggiandolo con le dita lungo tutti e 4 i lati.</li>
+              <li>Prendi il <strong>metro</strong> e misura in obliquo <strong>la Diagonale 1</strong> (dalla punta dell'angolo in alto a sinistra alla punta dell'angolo in basso a destra della cornice) e subito dopo <strong>la Diagonale 2</strong> (dall'angolo in alto a destra all'angolo in basso a sinistra).</li>
+              <li><strong>Confronta i due numeri:</strong> se segnano la stessa identica misura (ad es. <code>54,2 cm</code> e <code>54,2 cm</code>, tolleranza massima 1 millimetro), il cassetto è un rettangolo geometricamente perfetto! Se invece una è più lunga (es. <code>54,6 cm</code> contro <code>53,8 cm</code>), appoggia le mani sui due angoli opposti della diagonale più lunga e spingili dolcemente uno verso l'altro finché rimisurando entrambe le diagonali leggono <code>54,2 cm</code>, riallineando il compensato sopra.</li>
+            </ul>
+          </li>
+
+          <li><strong>Avvita il fondo di compensato con ~12–14 viti corte <code>3,5 × 16 mm</code> (teste LISCE!):</strong>
+            <ul class="sub-list">
+              <li>Senza spostare la cornice appena raddrizzata, blocca per primi i <strong>4 angoli</strong> del compensato (a ~3 cm dalla punta dell'angolo, a <strong>10 mm dal bordo</strong> così entri esattamente a metà dello spessore da 20 mm del legno sotto!).</li>
+              <li><strong>Come mettere ogni vite corta:</strong> (1) fai un buchino con la <strong>punta sottile da Ø 2 mm</strong> profondo ~1,5 cm; (2) tocca il forellino nel compensato per <strong>mezzo secondo leggerissimo con lo svasatore</strong> (il compensato è spesso solo 5 mm, basta appena sfiorarlo per fare posto alla testolina della vite da 3,5 mm!); (3) avvita la vite <strong><code>3,5 × 16 mm</code></strong> con frizione bassissima (<code>2–3</code>).</li>
+              <li>Aggiungi le altre viti lungo tutti e 4 i lati, circa <strong>una ogni 10 cm</strong> (in totale 12–14 viti a cassetto: 4 sul lato davanti, 4 sul lato dietro, e 2 o 3 intermedie su ciascun fianco lungo).</li>
+            </ul>
+            <div class="do-dont-grid">
+              <div class="do-box"><strong>✅ TEST OBBLIGATORIO DEL POLPASTRELLO</strong>Chiudi gli occhi e scorri il dito sopra tutte le 12–14 viti del compensato: non devi sentire <strong>nessuna puntina metallica sporgere</strong>! Devono essere tutte a pari o mezzo millimetro sotto il compensato.</div>
+              <div class="dont-box"><strong>❌ SE UNA VITE SPORGE ANCHE DI 0,5 MM</strong>Il cassetto scorre appoggiato direttamente sul Fondo della scrivania: una vite sporgente agisce come un chiodo e incide una riga profonda nel legno ad ogni apertura! Stringila subito un quarto di giro a mano col cacciavite.</div>
+            </div>
+          </li>
+
+          <li><strong>Nastro adesivo in Teflon (PTFE) = scorrimento vellutato per anni (zero manutenzione!):</strong>
+            quando la colla dei 4 cassetti è asciutta (dopo 2 ore), passa leggermente la carta vetrata fina <strong>240</strong> sui bordi del compensato per togliere qualsiasi pelucchio, pulisci bene la polvere con uno straccio asciutto e poi <strong>attacca 2 strisce di nastro adesivo in Teflon (PTFE)</strong> lunghe ~30 cm sotto il fondo di compensato lungo i due bordi laterali (sinistro e destro), più (se vuoi) una striscia sottile sulla faccia esterna dei due fianchi lunghi. Spesso solo <code>0,13 mm</code>, non ruba spazio, non sporca e fa scivolare il cassetto leggero e silenzioso come se avesse le guide!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ==================== FASE 6 ==================== -->
+    <div class="step-card">
+      <div class="step-header"><span class="step-badge">Fase 6</span><h2 class="step-title">Infiliamo la scrivania sopra la «U» al muro (in 2 persone, 10 minuti)</h2></div>
+      <div class="step-body">
+        <p>È il momento più bello: il corpo scrivania costruito in Fase 4 pesa solo ~9 kg (la paulonia è leggerissima!) e andrà a incastrarsi sopra i 3 listelli fissati in Fase 3.</p>
+        <div class="phase-prep"><strong>🤝 Cosa preparare:</strong> l'aiutante, 2 cavalletti (oppure 2 sedie con sopra scatoloni/libri fino ad arrivare a ~64 cm da terra), candela bianca, 2 cartoncini/spessori spessi 2 mm, trapano con punta da legno <strong>Ø 3 mm</strong>, 12 viti lunghe <strong>4 × 35 mm</strong>, livella.</div>
+
+        <ol>
+          <li><strong>Prepara l'inserimento morbido:</strong>
+            strofina un po' di <strong>candela bianca</strong> sul bordo superiore dei 3 listelli a muro (<code>T1</code> e i due <code>T2</code>) così il legno scivolerà dentro senza fare attrito. Posiziona i due cavalletti o appoggi alti ~64 cm davanti alla nicchia, pronti se vi servisse appoggiare un attimo il mobile.</li>
+
+          <li><strong>Girate la scrivania nel verso giusto e infilatela dritta:</strong>
+            <ul class="sub-list">
+              <li>Raddrizzate il corpo scrivania: ora il <strong>Top <code>S1</code> liscio (senza viti) deve stare SOPRA</strong>, il <strong>Fondo <code>S2</code> con le 4 mezzelune per le dita deve stare SOTTO</strong>, e le 4 mezzelune devono guardare verso di voi (verso la stanza, NON verso il muro!).</li>
+              <li>Uno a sinistra e uno a destra, tenendo il mobile vicino ai divisori interni (non dalle punte estreme), portatelo all'altezza della «U» a muro (tra 65 e 75 cm da terra), tenendolo <strong>perfettamente orizzontale e parallelo alla parete di fondo</strong>.</li>
+              <li>Avvicinatelo: vedrete i due fianchi a muro <code>T2</code> imboccare la fessura da 65 mm tra Top e Fondo. Spingete insieme in modo uniforme a destra e a sinistra finché il mobile entra tutto e il bordo posteriore del Top tocca la parete di fondo!</li>
+            </ul>
+          </li>
+
+          <li><strong>Centra i 2,5 mm per lato:</strong>
+            infila un cartoncino spesso <strong><code>2 mm</code></strong> a sinistra (tra il bordo del Top e il muro sinistro) e uno da <strong><code>2 mm</code></strong> a destra: così la scrivania è centrata al millimetro nella nicchia. Guarda davanti: il bordo anteriore di Top e Fondo si trova <strong><code>20 mm</code> (2 cm) più indietro</strong> rispetto allo spigolo esterno della nicchia — è lo spazio esatto che verrà riempito dai 4 frontali spessi 2 cm, portando il mobile a filo muro!</li>
+
+          <li><strong>Blocca tutto da sotto con 12 viti <code>4 × 35 mm</code> (SENZA COLLA!):</strong>
+            sdraiati o inginocchiati comodamente sotto la scrivania guardando in su: vedrai i <strong>12 fori già svasati</strong> rimasti liberi lungo il bordo posteriore (6 fori) e lungo i due bordi laterali (3 a sinistra + 3 a destra).
+            <ul class="sub-list">
+              <li>Metti un nastro carta sulla <strong>punta da Ø 3 mm</strong> a <code>32 mm</code> dalla punta.</li>
+              <li><strong>Tieni il trapano ben dritto in verticale!</strong> (Ricorda che sopra il Fondo i listelli del muro sono spessi solo 20 mm: se inclini il trapano storto, la punta esce di lato invece di salire dritta nel listello).</li>
+              <li>Fai i 6 buchini guida da 3 mm lungo il retro e avvita subito le prime <strong>6 viti <code>4 × 35 mm</code></strong> (entrano nel listello posteriore <code>T1</code>).</li>
+              <li>Poi fai i 3 buchini a sinistra e i 3 a destra e avvita le ultime <strong>6 viti <code>4 × 35 mm</code></strong> (entrano nei fianchi a muro <code>T2</code>). <strong>Non mettere colla qui:</strong> così un domani, svitando queste sole 12 viti, potrai sfilare l'intera scrivania intatta in 5 minuti se devi imbiancare o modificare i cavi!</li>
+            </ul>
+          </li>
+
+          <li><strong>Controllo solidità:</strong>
+            togli i due cartoncini laterali, metti la livella sul Top (in lungo e in profondità) e appoggia il peso delle mani sul piano: la scrivania è ormai un blocco unico col muro!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ==================== FASE 7 ==================== -->
+    <div class="step-card">
+      <div class="step-header"><span class="step-badge">Fase 7</span><h2 class="step-title">Allineamento perfetto dei 4 frontali (metodo della livella + biadesivo)</h2></div>
+      <div class="step-body">
+        <p>Montare 4 facciate di cassetti tutte dritte sulla stessa riga spaventa anche gli esperti se fatto «a occhio». Con il <strong>trucco della livella usata come mensolina d'appoggio</strong> e il nastro biadesivo in due turni, ti vengono allineati al millimetro al primo tentativo senza alcuna fatica!</p>
+        <div class="phase-prep"><strong>📏 Cosa preparare:</strong> l'aiutante (per 1 solo minuto nel 2° turno!), la livella lunga, 2 morsetti + 2 legni di scarto (o cartoni spessi) per non segnare il Top, <strong>1 striscia lunga di cartoncino spessa 1 mm</strong> (es. retro di un blocco notes o scatola di pasta/cereali), <strong>spessori da 2 mm</strong> (vanno benissimo monete da 10/20 centesimi accoppiate, crocette da piastrellista da 2 mm o cartoncino piegato a 2 mm verificato col righello), rotolo di <strong>nastro biadesivo forte</strong> (tipo millechiodi a nastro o biadesivo per specchi, non quello leggerissimo da carta regalo), nastro carta, punta da legno <strong>Ø 3 mm</strong>, 16 viti <strong>4 × 35 mm</strong>, 16 feltrini adesivi sottili da 1 mm.</div>
+
+        <div class="step-diagram"><img src="img/diagrammi/d6_frontali.svg" alt="Allineamento dei 4 frontali con livella, cartoncino da 1 mm e fermo punta a 32 mm"></div>
+
+        <ol>
+          <li><strong>Infila le 4 scatole cassetto al loro posto e controlla i numeri dei frontali:</strong>
+            <ul class="sub-list">
+              <li>Metti i <strong>2 cassetti più stretti (<code>441 mm</code>)</strong> nel 1° vano tutto a sinistra e nel 4° vano tutto a destra.</li>
+              <li>Metti i <strong>2 cassetti più larghi (<code>448 mm</code>)</strong> nei due vani centrali (2° e 3°).</li>
+              <li>Spingili dentro tutti e 4 finché la loro parete anteriore è <strong>a pari col bordo davanti di Top e Fondo</strong> (sentirai un leggerissimo «clic» quando il retro scavalca la linguetta elastica anti-caduta). Devono entrare e uscire morbidi: se uno sfrega di lato, tiralo fuori premendo la linguetta verso l'alto con un dito, passa 10 secondi di carta vetrata 240 sul punto che tocca e metti una striscia di nastro PTFE sul fianco.</li>
+              <li>Metti in fila sul pavimento i 4 Frontali <code>F1</code> nell'ordine <strong><code>1 – 2 – 3 – 4</code></strong> da sinistra a destra guardando come prosegue il disegno delle venature del legno, così non li scambierai!</li>
+            </ul>
+          </li>
+
+          <li><strong>🛑 SALVA-FRONTALE OBBLIGATORIO — Metti la bandierina a <code>32 mm</code> sulla punta del trapano:</strong>
+            guarda il riquadro rosso in basso a destra nel disegno qui sopra!
+            <ul class="sub-list">
+              <li>Il legno davanti del cassetto è spesso <code>20 mm</code> e il frontale è spesso <code>20 mm</code> (totale <code>40 mm</code>).</li>
+              <li>Prendi il righello, misura esattamente <strong><code>32 mm</code> (3,2 cm)</strong> partendo dalla punta tagliente della <strong>punta da Ø 3 mm</strong> e avvolgici attorno 3–4 giri di nastro carta lasciando una «bandierina» sporgente.</li>
+              <li>Quando farai i buchini per le viti del frontale, ti fermerai appena la bandierina sfiora il legno: così entrerai per 12 mm nel frontale e <strong>sarà fisicamente impossibile bucare la faccia bella esterna!</strong></li>
+              <li>Ora non hai più viti da 45 mm sul tavolo, quindi sei già al sicuro da errori: tieni comunque la bandierina a <code>32 mm</code> sulla punta da 3 mm e le <strong>16 viti da <code>4 × 35 mm</code></strong> a portata di mano!</li>
+            </ul>
+          </li>
+
+          <li><strong>1° TURNO — Incolla col biadesivo i Frontali <code>1</code> e <code>2</code> (a sinistra):</strong>
+            <ul class="sub-list">
+              <li>Prendi la livella lunga e appoggiala <strong>piatta sotto la pancia del Fondo <code>S2</code></strong> sul lato sinistro/centrale, facendola <strong>sporgere in avanti verso di te di circa 3 cm</strong> (così quei 3 cm sporgenti formano un gradino su cui appoggiare i frontali!).</li>
+              <li>Fissa la livella sotto la scrivania stringendo i <strong>2 morsetti davanti ai vani 3 e 4 (a destra)</strong>, mettendo assolutamente un pezzo di legno di scarto sopra il Top sotto ciascun morsetto per non ammaccare il piano! In questo modo davanti ai cassetti <code>1</code> e <code>2</code> non c'è nessun morsetto tra i piedi.</li>
+              <li>Appoggia la striscia di <strong>cartoncino spessa 1 mm SOPRA i 3 cm sporgenti della livella</strong>: perché? Perché il mobile è alto <code>105 mm</code> e il frontale è alto <code>103 mm</code>. Grazie a quel millimetro di cartoncino sotto, il frontale starà sollevato di <strong>1 mm dal bordo inferiore</strong> e resterà <strong>1 mm libero anche sotto il Top</strong> (`1 + 103 + 1 = 105 mm`), così non striscerà mai sul legno!</li>
+              <li>Controlla che i cassetti 1 e 2 siano spinti a pari del bordo davanti del mobile. Attacca <strong>due strisce verticali di biadesivo forte</strong> (lunghe ~4 cm, lontane dai 4 buchi delle viti!) sulla faccia anteriore della scatola del cassetto 1 e togli la pellicola protettiva.</li>
+              <li>Prendi il <strong>Frontale n° 1</strong>: appoggia il suo bordo inferiore <strong>sopra il cartoncino da 1 mm sulla livella</strong>, allinea con il dito il suo <strong>bordo sinistro esattamente a pari col bordo sinistro del Top <code>S1</code></strong> (così restano i 2,5 mm d'aria dal muro sinistro) e <strong>premi forte contro il cassetto per 10 secondi</strong>!</li>
+              <li>Metti due strisce di biadesivo sulla scatola del cassetto 2. Tieni uno <strong>spessore da <code>2 mm</code></strong> appoggiato contro il lato destro del Frontale 1, appoggia il <strong>Frontale n° 2</strong> sul cartoncino sopra la livella spinto contro lo spessore da 2 mm, e <strong>premi forte per 10 secondi</strong>.</li>
+            </ul>
+          </li>
+
+          <li><strong>Avvita dall'interno i Frontali <code>1</code> e <code>2</code>:</strong>
+            <ul class="sub-list">
+              <li>Togli i 2 morsetti, il cartoncino e la livella.</li>
+              <li>Afferrando delicatamente con due mani i lati del cassetto 1 (senza tirare con uno strappo solo dal frontale, perché ora è tenuto solo dal biadesivo!), <strong>sfila piano tutto il cassetto 1</strong> e appoggialo su un tavolo.</li>
+              <li>Dall'interno del cassetto, infila la punta da <strong>Ø 3 mm</strong> nei 4 fori già fatti sul pezzo davanti e fora nel frontale <strong>fermandoti appena la bandierina di nastro a 32 mm tocca il legno</strong>!</li>
+              <li>Avvita dall'interno <strong>4 viti <code>4 × 35 mm</code></strong> (lunghe 3,5 cm, frizione a 4): ora il Frontale 1 è bloccato per sempre in quella posizione perfetta! Ripeti identico per il cassetto 2, poi reinfila entrambi i cassetti 1 e 2 chiusi nella scrivania.</li>
+            </ul>
+          </li>
+
+          <li><strong>2° TURNO — Incolla e avvita i Frontali <code>3</code> e <code>4</code> (a destra, in 1 minuto con l'aiutante):</strong>
+            <ul class="sub-list">
+              <li>Siccome ora a sinistra ci sono già i frontali montati, non servono nemmeno i morsetti: chiedi all'<strong>aiutante di tenere premuta con entrambe le mani la livella piatta sotto la pancia del Fondo <code>S2</code></strong> davanti ai vani 3 e 4 (sempre sporgente di 3 cm in avanti e con il <strong>cartoncino da 1 mm appoggiato sopra</strong>). Deve tenerla ferma solo per 30 secondi!</li>
+              <li>Spingi i cassetti 3 e 4 a pari del bordo davanti, metti il biadesivo su entrambi, appoggia lo <strong>spessore da <code>2 mm</code></strong> contro il lato destro del Frontale 2, appoggia il <strong>Frontale n° 3</strong> sul cartoncino sopra la livella e premi 10 secondi.</li>
+              <li>Metti lo <strong>spessore da <code>2 mm</code></strong> a destra del Frontale 3, appoggia il <strong>Frontale n° 4</strong> sul cartoncino sopra la livella (verifica col dito che il suo bordo destro arrivi esattamente a pari col bordo destro del Top <code>S1</code>!) e premi 10 secondi. L'aiutante può togliere la livella!</li>
+              <li>Sfila con delicatezza il cassetto 3 e il cassetto 4, fai i 4 buchini fermandoti alla bandierina da <strong>32 mm</strong> e avvita le <strong>4 viti <code>4 × 35 mm</code></strong> dall'interno su ciascuno.</li>
+            </ul>
+          </li>
+
+          <li><strong>Applica i 16 feltrini silenziosi da 1 mm:</strong>
+            sul retro di ciascuno dei 4 frontali (vicino agli angoli, 2 in alto dove il frontale tocca il bordo del Top e 2 in basso dove tocca il bordo del Fondo, senza coprire la mezzaluna per le dita!) incolla <strong>4 feltrini adesivi sottili da 1 mm</strong>. Chiudi tutti e 4 i cassetti: sentirai un <em>«toc»</em> morbido e vedrai una striscia continua di legno a filo nicchia!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ==================== FASE 8 ==================== -->
+    <div class="step-card">
+      <div class="step-header"><span class="step-badge">Fase 8</span><h2 class="step-title">Passaggio dei cavi, collaudo e cura nel tempo</h2></div>
+      <div class="step-body">
+        <ol>
+          <li><strong>Come accedere al corridoio nascosto dei cavi:</strong>
+            sfilando fuori uno o tutti i cassetti, in fondo al mobile vedi il <strong>canale cavi</strong> (largo tutta la scrivania, profondo 3,5 cm e alto 6,5 cm) che mette in comunicazione i fori rotondi <code>Ø 25 mm</code> dei muri laterali, del Top e del Fondo con le 4 mezzelune dietro i cassetti.</li>
+
+          <li><strong>Come far passare un cavo con spina elettrica dal foro da 25 mm:</strong>
+            una spina di corrente già montata è larga ~4 cm e non può passare in un foro da 2,5 cm.
+            <ul class="sub-list">
+              <li><strong>Dal foro sopra il Top</strong> fai salire solo il cavo di rete LAN e i cavetti sottili (USB-C, spinotti rotondi del monitor o del portatile), inserendo poi la <strong>ghiera passacavi di finitura Ø 25 mm</strong> per nascondere il bordo del foro.</li>
+              <li><strong>Se porti corrente dalla presa bassa a 54 cm sotto la scrivania</strong> su per il foro del Fondo <code>S2</code>: compra un cavo con <strong>spina smontabile</strong> (quelle col cacciavite della lista acquisti), infila il cavo senza spina attraverso il foro da 25 mm, e rimonta la spina una volta passato (oppure fallo fare all'elettricista).</li>
+            </ul>
+          </li>
+
+          <li><strong>Come allestire il «cassetto ricarica» (Soluzione B — caricatore GaN da tavolo):</strong>
+            <ul class="sub-list">
+              <li><strong>Niente ciabatte classiche dentro i cassetti:</strong> l'altezza utile interna è <code>57 mm</code>; una ciabatta con una spina o un alimentatore inserito sopra raggiunge 80–90 mm e il cassetto non si chiude.</li>
+              <li>Dedica <strong>1 solo cassetto</strong> (ideale uno dei due centrali, vicinissimo al foro <code>Ø 25</code>) usando un <strong>caricatore multi-porta GaN da tavolo basso (~28–32 mm)</strong> con porte USB laterali e <strong>cavo di alimentazione «a 8» (C7) sottile e flessibile (Ø ~5 mm)</strong>, che si piega senza sforzo nei <code>35 mm</code> del canale cavi.</li>
+              <li>Appoggia il cavo morbido dentro la <strong>mezzaluna posteriore</strong> del cassetto lasciando nel canale un'ansa libera di <strong>~25–30 cm</strong> (fissa il resto del cavo sul fondo del canale con le fascette adesive).</li>
+              <li><strong>⚠️ Calore e sicurezza elettrica:</strong> non coprire mai il caricatore con fogli o oggetti e, durante ricariche potenti (es. portatile a 65–100 W), <strong>tieni il cassetto socchiuso di 3–4 cm</strong> così escono sia il cavetto USB-C sia il calore. Il cavo rigido dell'impianto fisso da 16 A del muro non deve <strong>mai</strong> entrare in un cassetto mobile.</li>
+            </ul>
+          </li>
+
+          <li><strong>Come aprire e usare i cassetti ogni giorno:</strong>
+            infila le dita da sotto nella mezzaluna invisibile scavata nel Fondo <code>S2</code> e tira il bordo inferiore del frontale.
+            <ul class="sub-list">
+              <li><em>Come funziona il fermo anti-caduta:</em> tirando il cassetto, la linguetta elastica che hai montato sotto il Top lo blocca automaticamente a circa <strong>2/3 dell'apertura (~21 cm)</strong>, evitando che cada. Quando vuoi sfilare via del tutto il cassetto (ad esempio per sistemare i cavi dietro), ti basta aprirlo fino al fermo, infilare un dito sopra il bordo posteriore (a 10 cm dal davanti), <strong>spingere la linguetta verso l'alto contro il Top</strong> e sfilarlo.</li>
+              <li>Grazie al nastro in Teflon (PTFE) sotto il fondo, lo scorrimento resta morbido per anni senza bisogno di cerare.</li>
+            </ul>
+          </li>
+
+          <li><strong>Ultimo controllo dopo 7 giorni:</strong>
+            il legno naturale si assesta leggermente all'umidità della stanza nei primi giorni: dopo una settimana passa sotto la scrivania con un cacciavite a mano e verifica che le <strong>12 viti sotto il Fondo <code>S2</code></strong> siano ancora tutte ben strette.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- RIEPILOGO VITI -->
+    <div class="step-card">
+      <div class="step-header"><span class="step-badge">Tabella Rapida</span><h2 class="step-title">Riepilogo di tutte le viti: quale scatola prendere in ogni fase</h2></div>
+      <div class="step-body">
+        <table class="parts-table">
+          <thead>
+            <tr>
+              <th>Fase</th>
+              <th>Cosa stai unendo</th>
+              <th>Misura vite da usare</th>
+              <th>Quante</th>
+              <th>Buchino guida prima?</th>
+              <th>Va messa la colla?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fase 3</strong></td>
+              <td>Listello lungo <code>T1</code> → muro di fondo (foratini)</td>
+              <td><strong>5 × 90 mm</strong> + tassello DuoPower 8×65</td>
+              <td>7</td>
+              <td>Foro Ø8 nel muro (NO percussione!)</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><strong>Fase 3</strong></td>
+              <td>2 Fianchi <code>T2</code> → lamiera del cartongesso laterale</td>
+              <td><strong>Autoperforante metallo 4,2 × 50 mm</strong></td>
+              <td>8 (4+4)</td>
+              <td>No, ha già la punta trapano per metallo</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><strong>Fase 4</strong></td>
+              <td>6 Squadrette a L provvisorie su Top e Divisori</td>
+              <td><strong>3,5 × 16 mm</strong> (corte! Poi si tolgono tutte)</td>
+              <td>24</td>
+              <td>Non serve (o invito leggero Ø2)</td>
+              <td><strong>SÌ</strong> (tra divisorio e Top)</td>
+            </tr>
+            <tr>
+              <td><strong>Fase 4</strong></td>
+              <td>Fondo <code>S2</code> → 3 Divisori interni <code>D</code></td>
+              <td><strong>4 × 35 mm</strong></td>
+              <td>9</td>
+              <td>Sì, punta Ø3 nel divisorio</td>
+              <td><strong>SÌ</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Fase 5</strong></td>
+              <td>Angoli dei 4 cassetti (in orizzontale dal fianco <code>C1</code>)</td>
+              <td><strong>4 × 35 mm</strong></td>
+              <td>32 (8×4)</td>
+              <td>Sì, punta Ø3 + leggera svasatura</td>
+              <td><strong>SÌ</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Fase 5</strong></td>
+              <td>Fondi sottili in compensato sotto i 4 cassetti</td>
+              <td><strong>3,5 × 16 mm</strong> (teste lisce a filo!)</td>
+              <td>~52</td>
+              <td>Sì, punta Ø2 + mezzo secondo di svasatore</td>
+              <td><strong>SÌ</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Fase 6</strong></td>
+              <td>Bloccaggio da sotto: Fondo <code>S2</code> → telaio a muro <code>T1/T2</code></td>
+              <td><strong>4 × 35 mm</strong></td>
+              <td>12</td>
+              <td>Sì, punta Ø3 ben verticale nel telaio</td>
+              <td><strong>NO</strong> (resta smontabile!)</td>
+            </tr>
+            <tr>
+              <td><strong>Fase 7</strong></td>
+              <td>4 Frontali <code>F1</code> avvitati dall'interno dei cassetti</td>
+              <td><strong>4 × 35 mm</strong></td>
+              <td>16 (4×4)</td>
+              <td>Sì, punta Ø3 col <strong>nastro a 32 mm!</strong></td>
+              <td>No (solo biadesivo iniziale)</td>
+            </tr>
+          </tbody>
         </table>
       </div>
     </div>

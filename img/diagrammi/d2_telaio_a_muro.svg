@@ -35,6 +35,6 @@
   <line x1="167.0" y1="110.0" x2="167.0" y2="323.1" stroke="#334155" stroke-width="1" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="185.0" y="259.8" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle" >370</text>
   <circle cx="60" cy="384.64" r="4" fill="#0f172a"/><text x="72.0" y="388.6" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >7 tasselli DuoPower 8×65 + viti 5×90, ogni ~30 cm (senza percussione; mai sulla verticale di una presa)</text>
   <circle cx="60" cy="402.64" r="3.5" fill="#4338ca"/><text x="72.0" y="406.6" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >4 viti autoperforanti 4,2×50 per fianco nella traversa, a 90-170-250-330 mm dal muro</text>
-  <rect x="55" y="414.64" width="10" height="10" fill="#16a34a"/><text x="72.0" y="424.6" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >foro Ø25 nel fianco, poi nel cartongesso e nella traversa (tazza bimetallica) + passacavo in gomma</text>
+  <rect x="55" y="414.64" width="10" height="10" fill="#16a34a"/><text x="72.0" y="424.6" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >segna il centro Ø25 attraverso il fianco, poi fora cartongesso e traversa a fianco smontato + passacavo in gomma</text>
 
 </svg>

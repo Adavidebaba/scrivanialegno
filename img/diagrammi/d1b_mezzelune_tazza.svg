@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="100%" style="background:#f8fafc; border-radius:12px; font-family:'Inter',system-ui,sans-serif;">
+  <defs>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="scrap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="48" fill="#0f172a"/>
+  <text x="24" y="30" fill="#ffffff" font-size="15" font-weight="700">FASE 1 (DETTAGLIO) • COME FARE LE MEZZELUNE CON LA SEGA A TAZZA</text>
+  <rect x="615" y="12" width="161" height="24" rx="12" fill="#d97706"/>
+  <text x="695.5" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">TRUCCO DELLO SCARTO</text>
+
+  <!-- ================= SINISTRA: Incavi presa dita Ø60 ================= -->
+  <rect x="20" y="64" width="370" height="346" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="36" y="88" font-size="12.5" font-weight="800" fill="#0f172a">A. I 4 incavi per le dita sul Fondo S2 (tazza Ø 60)</text>
+  <text x="36" y="105" font-size="9.5" fill="#475569">Se fori sul bordo nel vuoto la punta scappa: usa uno scarto!</text>
+
+  <!-- Pannello S2 visto dall'alto -->
+  <rect x="52" y="122" width="306" height="88" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
+  <text x="205" y="144" font-size="10.2" font-weight="800" fill="#78350f" text-anchor="middle">FONDO S2 (lato davanti verso le tue ginocchia)</text>
+
+  <!-- Pezzo di scarto accostato davanti -->
+  <rect x="68" y="210" width="274" height="58" fill="url(#scrap)" stroke="#64748b" stroke-width="1.5"/>
+  <text x="205" y="261" font-size="9.2" font-weight="700" fill="#334155" text-anchor="middle">Legno di scarto stretto contro il bordo</text>
+
+  <!-- 2 morsetti ai lati (ben lontani dal centro) -->
+  <rect x="82" y="196" width="14" height="30" rx="3" fill="#334155"/>
+  <text x="89" y="191" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">morsetto</text>
+  <rect x="314" y="196" width="14" height="30" rx="3" fill="#334155"/>
+  <text x="321" y="191" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">morsetto</text>
+
+  <!-- Cerchio sega a tazza Ø60 -->
+  <path d="M 173.5 210 A 32 32 0 0 1 236.5 210 Z" fill="#ffffff" opacity="0.9"/>
+  <circle cx="205" cy="215" r="32" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="205" cy="215" r="4" fill="#dc2626"/>
+
+  <!-- Freccia al puntino rosso (senza toccare il morsetto) -->
+  <line x1="258" y1="234" x2="212" y2="217" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="262" y="238" font-size="8.8" font-weight="800" fill="#b91c1c">punta a 5 mm!</text>
+
+  <!-- Quota mezzaluna sopra il cerchio -->
+  <text x="205" y="176" font-size="9" font-weight="800" fill="#b45309" text-anchor="middle">mezzaluna profonda 25 mm</text>
+
+  <!-- Passaggi testuali semplici -->
+  <text x="36" y="282" font-size="9.5" font-weight="700" fill="#0f172a">1. Stringi forte un pezzo di scarto contro il bordo di S2.</text>
+  <text x="36" y="299" font-size="9.5" font-weight="700" fill="#0f172a">2. Fai un puntino a matita SULLO SCARTO, a 5 mm dalla</text>
+  <text x="36" y="313" font-size="9.5" font-weight="600" fill="#475569">   riga dove i due legni si toccano.</text>
+  <text x="36" y="330" font-size="9.5" font-weight="700" fill="#0f172a">3. Appoggia la punta centrale della tazza Ø60 sul puntino</text>
+  <text x="36" y="344" font-size="9.5" font-weight="600" fill="#475569">   e fora dritto: quando togli lo scarto resta la mezzaluna!</text>
+  <rect x="36" y="358" width="338" height="38" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="48" y="374" font-size="9" font-weight="700" fill="#15803d">✅ Ripeti nei 4 punti segnati (235,5 • 708,5 • 1181,5 • 1654,5 mm</text>
+  <text x="48" y="388" font-size="9" font-weight="700" fill="#15803d">dal lato sinistro), poi liscia il bordo curvo con carta vetrata.</text>
+
+  <!-- ================= DESTRA: Asole cavi cassetti Ø25 ================= -->
+  <rect x="410" y="64" width="370" height="346" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="426" y="88" font-size="12.5" font-weight="800" fill="#0f172a">B. Le 4 fessure passacavo nei cassetti (tazza Ø 25)</text>
+  <text x="426" y="105" font-size="9.5" fill="#475569">Sul pezzo posteriore di ogni cassetto serve mezzo cerchio:</text>
+
+  <!-- Pezzo posteriore cassetto -->
+  <rect x="442" y="124" width="306" height="66" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
+  <text x="595" y="148" font-size="10.5" font-weight="800" fill="#78350f" text-anchor="middle">PEZZO DIETRO DEL CASSETTO (CE2 o CC2)</text>
+
+  <!-- Pezzo di scarto sopra/accanto -->
+  <rect x="458" y="190" width="274" height="68" fill="url(#scrap)" stroke="#64748b" stroke-width="1.5"/>
+  <text x="595" y="250" font-size="9.2" font-weight="700" fill="#334155" text-anchor="middle">Legno di scarto (spesso 20 mm) stretto contro</text>
+
+  <!-- 2 morsetti -->
+  <rect x="472" y="176" width="14" height="30" rx="3" fill="#334155"/>
+  <text x="479" y="171" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">morsetto</text>
+  <rect x="704" y="176" width="14" height="30" rx="3" fill="#334155"/>
+  <text x="711" y="171" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">morsetto</text>
+
+  <!-- Cerchio Ø25 centrato ESATTAMENTE sulla linea y=190 -->
+  <path d="M 573 190 A 22 22 0 0 1 617 190 Z" fill="#ffffff" opacity="0.9"/>
+  <circle cx="595" cy="190" r="22" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="595" cy="190" r="4" fill="#dc2626"/>
+
+  <!-- Freccia sulla giunzione -->
+  <line x1="636" y1="224" x2="601" y2="195" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="640" y="228" font-size="8.8" font-weight="800" fill="#b91c1c">esatto a metà!</text>
+
+  <!-- Passaggi testuali semplici -->
+  <text x="426" y="282" font-size="9.5" font-weight="700" fill="#0f172a">1. Stringi il pezzo dietro del cassetto contro uno scarto</text>
+  <text x="426" y="296" font-size="9.5" font-weight="600" fill="#475569">   dello stesso spessore (20 mm), su un piano dritto.</text>
+  <text x="426" y="313" font-size="9.5" font-weight="700" fill="#0f172a">2. A metà lunghezza fai prima un buchino guida da 3 mm</text>
+  <text x="426" y="327" font-size="9.5" font-weight="600" fill="#475569">   ESATTAMENTE sulla riga dove i due legni si toccano.</text>
+  <text x="426" y="344" font-size="9.5" font-weight="700" fill="#0f172a">3. Metti la punta centrale della tazza Ø25 in quel buchino</text>
+  <text x="426" y="358" font-size="9.5" font-weight="600" fill="#475569">   e fora: metà foro va nello scarto e metà resta nel pezzo!</text>
+  <rect x="426" y="368" width="338" height="28" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="438" y="386" font-size="9" font-weight="700" fill="#0369a1">💡 Quando monterai il cassetto, questa mezzaluna andrà IN ALTO.</text>
+</svg>

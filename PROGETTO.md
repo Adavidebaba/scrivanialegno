@@ -1,6 +1,6 @@
 # Documento di Progetto: Scrivania Sospesa in Nicchia
 
-> **Stato Progetto**: Revisione 2.2 – progetto chiuso, piano tagli su 1 pannello 1220 × 2440.
+> **Stato Progetto**: Revisione 2.3 – progetto chiuso, piano tagli su 1 pannello 1220 × 2440.
 > **Ultimo Aggiornamento**: 2026-11-18
 
 ---
@@ -29,8 +29,8 @@ Scrivania sospesa senza gambe, incassata in una nicchia, con 4 cassetti affianca
 
 1. **Telaio a U fissato al muro** (nascosto): due fianchi 370 × 64 avvitati alla traversa del cartongesso + fascia retro 1850 × 64 tra i due, con 7 tasselli nei foratini. È alto 64 mm, cioè 1 mm meno della luce interna.
 2. **Manicotto montato al banco**: top + 3 divisori + fondo, aperto dietro e ai lati. Top incollato ai divisori (nessuna vite a vista), fondo incollato e avvitato da sotto.
-3. Il manicotto **si infila sul telaio** e si blocca con 12 viti 4 × 45 da sotto, senza colla (smontabile).
-4. **Cassetti senza guide**, legno su legno con paraffina. Frontali a toppa da 103 mm che fanno da battuta.
+3. Il manicotto **si infila sul telaio** e si blocca con 12 viti 4 × 35 da sotto, senza colla (smontabile).
+4. **Cassetti senza guide**, legno su legno con **nastro adesivo in Teflon (PTFE)** sotto il fondo (scorrimento duraturo) e **4 fermacassetti elastici anti-caduta (`50 × 16 × 2 mm`)** sotto il Top a 10 cm dal bordo anteriore (bloccano l'uscita ai 2/3; si sbloccano premendo con un dito). Frontali a toppa da 103 mm che fanno da battuta.
 5. **Presa invisibile**: mezzaluna nel bordo anteriore del fondo sotto ogni cassetto; il frontale resta intero.
 6. **Canale cavi** profondo 35 mm dietro tutti i cassetti, collegato da fori **Ø25**: fianco SX, fianco DX (attraverso cartongesso e traversa), top, fondo, e un'asola aperta nel retro di ognuno dei 4 cassetti.
 
@@ -45,7 +45,7 @@ Scrivania sospesa senza gambe, incassata in una nicchia, con 4 cassetti affianca
 - **Canale cavi 35 mm uniforme** al posto del tunnel da 85 mm dietro i soli cassetti centrali: tutti e 4 i cassetti profondi 315 (utile 275).
 - **Fori Ø25 ovunque**: devono passare insieme un tripolare 16 A (~10 mm) e un UTP (~6,5 mm); Ø15 non bastava. Nessuna spina passa: dal top escono solo LAN e cavetti.
 - **Fori nei fianchi** verso le pareti in cartongesso, a 37,5 mm dal muro di fondo e ~69,8 cm da terra: i fianchi a muro diventano lunghi 370 perché il foro abbia legno attorno.
-- **Asole aperte Ø25 nei 4 cassetti** per ciabattine/caricatori interni; nel canale resta ~25 cm di ricchezza del loro cavo flessibile.
+- **Asole aperte Ø25 nei 4 cassetti** per cavetti flessibili o un **caricatore GaN da tavolo basso (~30 mm)** con cavo «a 8» C7 morbido (Ø 5 mm) in un cassetto dedicato (le ciabatte classiche + spine non entrano nei 57 mm di altezza utile); nel canale resta ~25 cm di ricchezza del cavo flessibile.
 - **Linea 16 A dell'impianto**: percorso nel muro e punto di terminazione (accessibile) li decide l'elettricista. Nei cassetti non entra mai la linea fissa.
 
 ### Quote interne
@@ -79,7 +79,7 @@ Scrivania sospesa senza gambe, incassata in una nicchia, con 4 cassetti affianca
 | CC3 | Fondi cassetti centrali (compensato 5) | 2 | 448 | 315 | |
 
 ### Pannelli da acquistare
-- **1 pannello** Paulonia lamellare 20 mm **1220 × 2440**: ci stanno tutti i 30 pezzi.
+- **1 pannello** Paulonia lamellare 20 mm **1220 × 2440**: ci stanno tutti i 28 pezzi (più 4 fondi in compensato = 32 pezzi totali).
   Strisce per lungo: 370 (top) – 370 (fondo) – 103 (frontali) – 65 (divisori) – 64 (fascia retro + 1 fianco) – 57 – 57 – 57 (cassetti). Il secondo fianco a muro esce dallo sfrido del top.
 - **Compensato pioppo 5 mm**, almeno 1000 × 700, per i 4 fondi cassetti.
 
@@ -88,7 +88,7 @@ Schemi in [scheda_taglio.html](scheda_taglio.html).
 ---
 
 ## 5. Ferramenta
-Elenco completo e spuntabile in [lista_acquisti.html](lista_acquisti.html). In sintesi: 7 tasselli DuoPower 8 × 65 con viti 5 × 90, 8 viti autoperforanti 4,2 × 50, 6 squadrette a L 25 × 25 (provvisorie), viti 4 × 45 / 4 × 35 / 3,5 × 16 / 3 × 20, colla vinilica D3, passacavi Ø25, 2 anelli in gomma Ø25, spina smontabile, feltrini, paraffina. Seghe a tazza Ø60 e Ø25 da legno + Ø25 bimetallica.
+Elenco completo e spuntabile in [lista_acquisti.html](lista_acquisti.html). In sintesi: 7 tasselli DuoPower 8 × 65 con viti 5 × 90, 8 viti autoperforanti 4,2 × 50, 6 squadrette a L 25 × 25 (provvisorie), **2 soli tipi di viti per legno** (`4 × 35` e `3,5 × 16`), colla vinilica D3, passacavi Ø25, 2 anelli in gomma Ø25, spina smontabile, feltrini, nastro PTFE (Teflon), 4 fermacassetti `50 × 16 × 2 mm`. Seghe a tazza Ø60 e Ø25 da legno + Ø25 bimetallica.
 
 ---
 

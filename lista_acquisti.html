@@ -195,11 +195,50 @@
       color: var(--text-muted);
       margin-top: 2px;
     }
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 7px;
+      align-items: center;
+    }
+    .amazon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fdba74;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .amazon-btn:hover {
+      background: #ffedd5;
+      border-color: #fb923c;
+      color: #9a3412;
+    }
+    .brico-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #86efac;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
 
     @media print {
       body { background: white; padding: 0; }
       .page-container { box-shadow: none; padding: 0; max-width: 100%; }
-      .nav-bar, .btn-outline { display: none !important; }
+      .nav-bar, .btn-outline, .item-actions { display: none !important; }
       .item-card { border: 1px solid #94a3b8; page-break-inside: avoid; }
       .progress-card { border: 1px solid #94a3b8; }
     }
@@ -223,14 +262,14 @@
     <!-- Header -->
     <header class="sheet-header">
       <h1>LISTA ACQUISTI & CHECKLIST MATERIALI</h1>
-      <p class="subtitle">Scrivania 1890 × 390 × 105 mm • Paulonia 20 mm • cassetti senza guide. Spunta gli articoli man mano che li acquisti. I progressi rimangono salvati automaticamente nel browser.</p>
+      <p class="subtitle">Scrivania 1890 × 390 × 105 mm • Paulonia 20 mm • 2 soli tipi di viti legno • Link diretti Amazon.it su ferramenta, finitura e attrezzi (i 2 pannelli di legno vanno presi in negozio con taglio su misura). I progressi si salvano nel browser.</p>
     </header>
 
     <!-- Barra Avanzamento -->
     <div class="progress-card">
       <div class="progress-header">
         <span>Stato Avanzamento Acquisti</span>
-        <span id="progress-text">0 di 31 articoli (0%)</span>
+        <span id="progress-text">0 di 30 articoli (0%)</span>
       </div>
       <div class="progress-bar-bg">
         <div id="progress-bar-fill" class="progress-bar-fill"></div>
@@ -247,7 +286,10 @@
               <label for="wood-1" class="item-name">Pannello Paulonia lamellare 1220 × 2440 mm (spessore 20 mm)</label>
               <span class="item-qty">1 pz</span>
             </div>
-            <p class="item-desc">Ci stanno tutti i 30 pezzi: portare la scheda di taglio al reparto taglio.</p>
+            <p class="item-desc">Ci stanno tutti i 28 pezzi in paulonia: portare la scheda di taglio al reparto taglio.</p>
+            <div class="item-actions">
+              <a href="scheda_taglio.html" class="brico-badge" onclick="event.stopPropagation()">📄 Negozio fisico (Leroy Merlin / Tecnomat) — vedi Scheda Tagli</a>
+            </div>
           </div>
         </li>
         <li class="item-card" data-id="wood-2">
@@ -258,6 +300,9 @@
               <span class="item-qty">1 pz</span>
             </div>
             <p class="item-desc">4 fondi cassetti: 2 da 441 × 315 e 2 da 448 × 315 mm, tagliati dal negozio.</p>
+            <div class="item-actions">
+              <span class="brico-badge">🪵 Negozio fisico con reparto taglio legno</span>
+            </div>
           </div>
         </li>
       </ul>
@@ -274,6 +319,7 @@
               <span class="item-qty">8 pz</span>
             </div>
             <p class="item-desc">7 per la fascia retro + 1 di scorta. Nel laterizio forato si fora SENZA percussione.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=Fischer+DuoPower+8x65" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Fischer DuoPower 8×65 su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-2">
@@ -284,6 +330,7 @@
               <span class="item-qty">8 pz</span>
             </div>
             <p class="item-desc">Per i tasselli: attraversano i 20 mm della fascia retro e l'intonaco.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=viti+legno+5x90+testa+svasata" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Viti 5×90 su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-3">
@@ -294,6 +341,7 @@
               <span class="item-qty">10 pz</span>
             </div>
             <p class="item-desc">4 per fianco nella traversa orizzontale del cartongesso + scorta.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=viti+autoperforanti+metallo+4%2C2x50+svasata" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Autoperforanti 4,2×50 su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-4">
@@ -304,6 +352,7 @@
               <span class="item-qty">4 pz</span>
             </div>
             <p class="item-desc">Solo se una vite del fianco non prende il profilo metallico.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=Fischer+DuoTec+tasselli+cartongesso" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Tasselli cartongesso su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-5">
@@ -314,6 +363,7 @@
               <span class="item-qty">6 pz</span>
             </div>
             <p class="item-desc">Morsetti provvisori: tengono in squadra i divisori sul top mentre la colla tira, poi si tolgono tutte.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=squadrette+angolari+L+25x25+zincate" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Squadrette 25×25 su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-6">
@@ -321,9 +371,10 @@
           <div class="item-details">
             <div class="item-header-row">
               <label for="hw-6" class="item-name">Colla vinilica per legno D3</label>
-              <span class="item-qty">500 g</span>
+              <span class="item-qty">500–750 g</span>
             </div>
             <p class="item-desc">È la vera giunzione strutturale tra top, divisori e fondo e nelle scatole dei cassetti.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=Pattex+colla+legno+D3" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Pattex Colla D3 su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-7">
@@ -334,6 +385,7 @@
               <span class="item-qty">1-2 pz</span>
             </div>
             <p class="item-desc">Per il foro sul piano (e, se vuoi, quello sul fondo).</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=passacavi+scrivania+25+mm" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Passacavi Ø25 su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-8">
@@ -344,6 +396,7 @@
               <span class="item-qty">2 pz</span>
             </div>
             <p class="item-desc">Nei fori della traversa metallica dei fianchi: il bordo tagliato del metallo non deve toccare i cavi.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=passacavo+gomma+25mm" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Anelli gomma Ø25 su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-9">
@@ -354,6 +407,7 @@
               <span class="item-qty">1 pz</span>
             </div>
             <p class="item-desc">Per far passare dal foro Ø25 del fondo il cavo che va alla presa a 54 cm.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=spina+elettrica+smontabile+16A+2P%2BT" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Spina smontabile 16A su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-10">
@@ -364,6 +418,7 @@
               <span class="item-qty">10 pz</span>
             </div>
             <p class="item-desc">Fermano i cavi sul fondo del canale, lontano dai cassetti.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=basi+adesive+fascette+cavi" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Fascette adesive su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-11">
@@ -374,62 +429,57 @@
               <span class="item-qty">16 pz</span>
             </div>
             <p class="item-desc">Battuta silenziosa tra frontali e bordo anteriore del mobile.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=gommini+paracolpi+trasparenti+adesivi+1mm" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Paracolpi sottili 1 mm su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="hw-12">
           <input type="checkbox" id="hw-12">
           <div class="item-details">
             <div class="item-header-row">
-              <label for="hw-12" class="item-name">Paraffina o cera (anche una candela bianca)</label>
-              <span class="item-qty">1 pz</span>
+              <label for="hw-12" class="item-name">Nastro adesivo in Teflon (PTFE) largo 15–19 mm (spessore ~0,13 mm)</label>
+              <span class="item-qty">1 rotolo (10 m)</span>
             </div>
-            <p class="item-desc">Da strofinare sotto e sui fianchi dei cassetti: li fa scorrere legno su legno.</p>
+            <p class="item-desc">Due strisce sotto il fondo (e sui fianchi) dei 4 cassetti: scorrono come su cuscinetti per anni senza mai cerare. (Per infilare il telaio in Fase 6 basta una normale candela bianca di casa).</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=nastro+adesivo+teflon+PTFE+15mm" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Nastro Teflon PTFE su Amazon.it</a></div>
+          </div>
+        </li>
+        <li class="item-card" data-id="hw-13">
+          <input type="checkbox" id="hw-13">
+          <div class="item-details">
+            <div class="item-header-row">
+              <label for="hw-13" class="item-name">Fermacassetti anti-caduta in plastica elastica (50 × 16 × 2 mm)</label>
+              <span class="item-qty">4 pz (kit 10–20)</span>
+            </div>
+            <p class="item-desc">Si fissano sotto il Top (spessore 2 mm, passano nei 3 mm di luce) e bloccano i cassetti ai 2/3 dell'apertura impedendo che cadano.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=fermacassetti+plastica+antiscivolo+50mm+con+viti" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Fermacassetti 50 mm su Amazon.it</a></div>
           </div>
         </li>
       </ul>
     </section>
 
     <section class="category-section">
-      <h2 class="category-title">🔩 3. Viti per Legno (testa svasata, impronta Torx)</h2>
+      <h2 class="category-title">🔩 3. Viti per Legno — SOLO 2 TIPI (testa svasata, impronta Torx)</h2>
       <ul class="items-list">
         <li class="item-card" data-id="screw-1">
           <input type="checkbox" id="screw-1">
           <div class="item-details">
             <div class="item-header-row">
-              <label for="screw-1" class="item-name">Viti 4 × 45 mm</label>
+              <label for="screw-1" class="item-name">Viti 4 × 35 mm (unica vite lunga per tutto)</label>
               <span class="item-qty">100 pz</span>
             </div>
-            <p class="item-desc">Fondo→divisori (9), fondo→telaio a muro (12), angoli delle 4 scatole cassetto (32) + scorta.</p>
+            <p class="item-desc">Fondo→divisori (9), fondo→telaio a muro (12), angoli 4 cassetti (32), frontali dall'interno (16) = 69 usate + 31 di scorta.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=SPAX+viti+legno+4x35+torx+100" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca SPAX 4×35 Torx (100 pz) su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="screw-2">
           <input type="checkbox" id="screw-2">
           <div class="item-details">
             <div class="item-header-row">
-              <label for="screw-2" class="item-name">Viti 4 × 35 mm</label>
-              <span class="item-qty">20 pz</span>
+              <label for="screw-2" class="item-name">Viti 3,5 × 16 mm (unica vite corta per tutto)</label>
+              <span class="item-qty">100 pz</span>
             </div>
-            <p class="item-desc">Frontali fissati dall'interno del cassetto: 4 per frontale, 15 mm di presa senza sbucare.</p>
-          </div>
-        </li>
-        <li class="item-card" data-id="screw-3">
-          <input type="checkbox" id="screw-3">
-          <div class="item-details">
-            <div class="item-header-row">
-              <label for="screw-3" class="item-name">Viti 3,5 × 16 mm</label>
-              <span class="item-qty">30 pz</span>
-            </div>
-            <p class="item-desc">Per le squadrette a L provvisorie: nel top da 20 mm non sbucano.</p>
-          </div>
-        </li>
-        <li class="item-card" data-id="screw-4">
-          <input type="checkbox" id="screw-4">
-          <div class="item-details">
-            <div class="item-header-row">
-              <label for="screw-4" class="item-name">Viti 3 × 20 mm</label>
-              <span class="item-qty">60 pz</span>
-            </div>
-            <p class="item-desc">Fondi in compensato dei cassetti, una ogni 10 cm circa.</p>
+            <p class="item-desc">Squadrette a L provvisorie (24, poi recuperate) + fondi in compensato dei 4 cassetti (~52, ogni 10 cm) + scorta.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=viti+legno+3%2C5x16+torx+testa+svasata" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Viti 3,5×16 Torx su Amazon.it</a></div>
           </div>
         </li>
       </ul>
@@ -446,6 +496,7 @@
               <span class="item-qty">0,75 L</span>
             </div>
             <p class="item-desc">Due mani su tutti i pezzi, prima del montaggio (lasciando grezze le strisce da incollare).</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=impregnante+legno+all+acqua+0%2C75+l" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Impregnante legno 0,75 L su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="fin-2">
@@ -456,6 +507,7 @@
               <span class="item-qty">0,75 L</span>
             </div>
             <p class="item-desc">Indispensabile sul piano di lavoro: la paulonia è tenera e la sola tinta non protegge.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=vernice+trasparente+opaca+legno+all+acqua" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Protettivo opaco legno su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="fin-3">
@@ -466,6 +518,10 @@
               <span class="item-qty">1 set</span>
             </div>
             <p class="item-desc">Carteggiatura bordi e leggera passata tra una mano e l'altra.</p>
+            <div class="item-actions">
+              <a href="https://www.amazon.it/s?k=carta+vetrata+legno+120+240" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Carta vetrata 120/240</a>
+              <a href="https://www.amazon.it/s?k=pennello+piatto+vernici+all+acqua" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Pennello vernice acqua</a>
+            </div>
           </div>
         </li>
       </ul>
@@ -482,16 +538,21 @@
               <span class="item-qty">già tuo</span>
             </div>
             <p class="item-desc">Frizione bassa sulla paulonia. Per i foratini si usa la sola rotazione.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=trapano+avvitatore+batteria+frizione" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Trapano avvitatore su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="tool-2">
           <input type="checkbox" id="tool-2">
           <div class="item-details">
             <div class="item-header-row">
-              <label for="tool-2" class="item-name">Punte legno 3 – 4 – 5,5 mm + svasatore, punta muro Ø 8 mm</label>
+              <label for="tool-2" class="item-name">Punte legno 2 – 3 – 4 – 4,5 – 5,5 mm + svasatore, punta muro Ø 8 mm</label>
               <span class="item-qty">1 set</span>
             </div>
-            <p class="item-desc">3 mm fori pilota, 4 e 5,5 mm fori passanti, svasatore per le teste.</p>
+            <p class="item-desc">2 mm compensato, 3 mm pilota, 4/4,5/5,5 mm passanti, svasatore per le teste.</p>
+            <div class="item-actions">
+              <a href="https://www.amazon.it/s?k=set+punte+legno+svasatore+muro" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Set punte + svasatore</a>
+              <a href="https://www.amazon.it/s?k=punta+muro+8+mm" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Punta muro Ø8</a>
+            </div>
           </div>
         </li>
         <li class="item-card" data-id="tool-3">
@@ -502,16 +563,24 @@
               <span class="item-qty">Ø60 già tua</span>
             </div>
             <p class="item-desc">Ø60: i 4 incavi presa dita. Ø25: fori su top, fondo, fianchi e asole dei 4 cassetti.</p>
+            <div class="item-actions">
+              <a href="https://www.amazon.it/s?k=sega+a+tazza+legno+25+mm" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Tazza legno Ø25</a>
+              <a href="https://www.amazon.it/s?k=sega+a+tazza+legno+60+mm" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Tazza legno Ø60</a>
+            </div>
           </div>
         </li>
         <li class="item-card" data-id="tool-4">
           <input type="checkbox" id="tool-4">
           <div class="item-details">
             <div class="item-header-row">
-              <label for="tool-4" class="item-name">Sega a tazza BIMETALLICA Ø 25 mm</label>
+              <label for="tool-4" class="item-name">Sega a tazza BIMETALLICA Ø 25 mm + lima da ferro</label>
               <span class="item-qty">1 pz</span>
             </div>
-            <p class="item-desc">Per forare cartongesso e traversa metallica attraverso il foro dei fianchi.</p>
+            <p class="item-desc">Per forare cartongesso e traversa metallica (a fianco smontato, dopo aver segnato il centro con T2) e sbavare il metallo.</p>
+            <div class="item-actions">
+              <a href="https://www.amazon.it/s?k=Bosch+sega+a+tazza+bimetallica+25+mm+adattatore" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Tazza bimetallica Ø25</a>
+              <a href="https://www.amazon.it/s?k=lima+mezzatonda+ferro" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Lima da ferro</a>
+            </div>
           </div>
         </li>
         <li class="item-card" data-id="tool-5">
@@ -521,7 +590,8 @@
               <label for="tool-5" class="item-name">Morsetti / strettoi (almeno 4)</label>
               <span class="item-qty">già tuoi</span>
             </div>
-            <p class="item-desc">Per il martire degli incavi, le scatole cassetto e la riga d'appoggio dei frontali.</p>
+            <p class="item-desc">Per fissare il legno di scarto negli incavi a mezzaluna, tenere fermi i cassetti e fissare la livella sotto i frontali.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=set+morsetti+falegname+rapidi" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Morsetti rapidi su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="tool-6">
@@ -532,6 +602,10 @@
               <span class="item-qty">già tuoi</span>
             </div>
             <p class="item-desc">La livella serve anche da riga per controllare che il telaio a U sia complanare.</p>
+            <div class="item-actions">
+              <a href="https://www.amazon.it/s?k=livella+a+bolla+80+cm" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Livella 80 cm</a>
+              <a href="https://www.amazon.it/s?k=squadra+falegname+90+gradi" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Squadra 90°</a>
+            </div>
           </div>
         </li>
         <li class="item-card" data-id="tool-7">
@@ -542,6 +616,7 @@
               <span class="item-qty">1 pz</span>
             </div>
             <p class="item-desc">Trova le viti del cartongesso e quindi la traversa metallica laterale.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=magnete+neodimio+potente" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Magnete neodimio su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="tool-8">
@@ -552,6 +627,7 @@
               <span class="item-qty">1 pz</span>
             </div>
             <p class="item-desc">Ci sono 3 prese nella nicchia e una linea nuova nei lati: prima di forare il muro controlla dove passano i corrugati.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=Bosch+Truvo+rilevatore+cavi+metalli" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Bosch Truvo su Amazon.it</a></div>
           </div>
         </li>
         <li class="item-card" data-id="tool-9">
@@ -562,6 +638,11 @@
               <span class="item-qty">1 set</span>
             </div>
             <p class="item-desc">Biadesivo e spessori per posizionare i frontali; nastro carta per mascherare le strisce di colla.</p>
+            <div class="item-actions">
+              <a href="https://www.amazon.it/s?k=nastro+biadesivo+forte+specchi" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Biadesivo forte</a>
+              <a href="https://www.amazon.it/s?k=distanziatori+piastrelle+2mm" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Spessori 2 mm</a>
+              <a href="https://www.amazon.it/s?k=nastro+carta+carrozziere+19mm" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Nastro carta</a>
+            </div>
           </div>
         </li>
         <li class="item-card" data-id="tool-10">
@@ -572,6 +653,7 @@
               <span class="item-qty">2 pz</span>
             </div>
             <p class="item-desc">Sostengono il manicotto mentre lo infili sul telaio a muro.</p>
+            <div class="item-actions"><a href="https://www.amazon.it/s?k=coppia+cavalletti+pieghevoli+lavoro" target="_blank" rel="noopener" class="amazon-btn" onclick="event.stopPropagation()">🛒 Cerca Cavalletti lavoro su Amazon.it</a></div>
           </div>
         </li>
       </ul>
@@ -580,7 +662,7 @@
 
   <script>
     // Gestione persistente Checkbox con localStorage
-    const STORAGE_KEY = 'desk_shopping_list_state_v2';
+    const STORAGE_KEY = 'desk_shopping_list_state_v3';
 
     function loadChecklistState() {
       try {

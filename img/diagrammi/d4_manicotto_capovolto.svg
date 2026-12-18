@@ -1,28 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" style="background:#f8fafc; border-radius:12px; font-family:'Inter',system-ui,sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="100%" style="background:#f8fafc; border-radius:12px; font-family:'Inter',system-ui,sans-serif;">
   <defs>
-    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
-    <pattern id="wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/></pattern>
-    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/></marker>
-    <marker id="ak" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/></marker>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
   </defs>
+
+  <!-- Header -->
   <rect x="0" y="0" width="800" height="48" fill="#0f172a"/>
-  <text x="24" y="30" fill="#ffffff" font-size="15" font-weight="700">FASE 4 • MANICOTTO: TOP + 3 DIVISORI + FONDO</text>
-  <rect x="619" y="12" width="157" height="24" rx="12" fill="#d97706"/>
-  <text x="698" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">AL BANCO, CAPOVOLTO</text>
+  <text x="24" y="30" fill="#ffffff" font-size="15" font-weight="700">FASE 4 • CORPO DELLA SCRIVANIA MONTATO A TERRA (SOTTOSOPRA)</text>
+  <rect x="615" y="12" width="161" height="24" rx="12" fill="#d97706"/>
+  <text x="695.5" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">COMODO A TERRA</text>
 
-  <text x="24" y="72" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start" >Manicotto montato a terra CAPOVOLTO (vista da davanti): accesso libero, niente lavoro dentro vani stretti</text>
-  <rect x="60" y="250" width="680" height="24" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
-  <text x="400" y="266" font-size="11" font-weight="700" fill="#78350f" text-anchor="middle" >TOP capovolto (faccia buona verso il basso, su una coperta)</text>
-<rect x="222" y="172" width="20" height="78" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/><path d="M 200 250 L 222 250 L 222 228 L 218 228 L 218 246 L 200 246 Z" fill="#64748b" stroke="#334155"/><path d="M 264 250 L 242 250 L 242 228 L 246 228 L 246 246 L 264 246 Z" fill="#64748b" stroke="#334155"/><line x1="220" y1="250" x2="244" y2="250" stroke="#16a34a" stroke-width="4"/><text x="232" y="165" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle" >D 315</text><rect x="390" y="172" width="20" height="78" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/><path d="M 368 250 L 390 250 L 390 228 L 386 228 L 386 246 L 368 246 Z" fill="#64748b" stroke="#334155"/><path d="M 432 250 L 410 250 L 410 228 L 414 228 L 414 246 L 432 246 Z" fill="#64748b" stroke="#334155"/><line x1="388" y1="250" x2="412" y2="250" stroke="#16a34a" stroke-width="4"/><text x="400" y="165" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle" >D 315</text><rect x="558" y="172" width="20" height="78" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/><path d="M 536 250 L 558 250 L 558 228 L 554 228 L 554 246 L 536 246 Z" fill="#64748b" stroke="#334155"/><path d="M 600 250 L 578 250 L 578 228 L 582 228 L 582 246 L 600 246 Z" fill="#64748b" stroke="#334155"/><line x1="556" y1="250" x2="580" y2="250" stroke="#16a34a" stroke-width="4"/><text x="568" y="165" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle" >D 315</text>
-  <rect x="60" y="100" width="680" height="24" fill="url(#wood)" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6"/>
-  <text x="400" y="116" font-size="11" font-weight="700" fill="#78350f" text-anchor="middle" >FONDO (si appoggia per ultimo: colla + viti 4×45 nei fori già svasati)</text>
-  <line x1="400" y1="128" x2="400" y2="166" stroke="#dc2626" stroke-width="2" marker-end="url(#ar)"/>
-  <line x1="300" y1="310" x2="246" y2="254" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="60" y="326" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="start" >① Colla vinilica su legno GREZZO (strisce mascherate col nastro carta prima della tinta)</text>
-  <line x1="470" y1="345" x2="436" y2="252" stroke="#334155" stroke-width="1.5"/>
-  <text x="60" y="350" font-size="10.5" font-weight="700" fill="#334155" text-anchor="start" >② Squadrette a L con viti 3,5×16: tengono il divisorio a 90° mentre la colla tira (2 ore minimo, meglio una notte)</text>
-  <text x="60" y="374" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="start" >③ Togli TUTTE le squadrette: sono solo morsetti, i cassetti ci sbatterebbero contro</text>
-  <text x="60" y="398" font-size="10.5" font-weight="700" fill="#334155" text-anchor="start" >④ Solo adesso chiudi con il fondo. Divisori a filo del bordo ANTERIORE; dietro restano 55 mm liberi (fascia retro + canale cavi)</text>
-  <line x1="760" y1="172" x2="760" y2="250" stroke="#334155" stroke-width="1" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="772" y="214" font-size="10.5" font-weight="700" fill="#334155" text-anchor="start" >65</text>
+  <text x="24" y="72" font-size="12" font-weight="700" fill="#0f172a">Vista frontale a terra: appoggi il Top sottosopra su una coperta, incolli i 3 divisori e poi chiudi col Fondo</text>
 
+  <!-- SINISTRA (x: 24..530): Vista frontale del manicotto capovolto -->
+  <!-- Fondo tratteggiato che scende per ultimo -->
+  <rect x="34" y="96" width="480" height="24" fill="url(#wood)" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6"/>
+  <text x="274" y="112" font-size="10.5" font-weight="700" fill="#78350f" text-anchor="middle">FONDO S2 (si appoggia per ultimo, DOPO aver tolto le squadrette!)</text>
+
+  <!-- Freccia rossa discesa Fondo -->
+  <line x1="346" y1="124" x2="287" y2="196" stroke="#dc2626" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 3 Divisori D (alti 65 mm) -->
+  <!-- D1 -->
+  <rect x="144" y="172" width="18" height="78" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+  <path d="M 124 250 L 144 250 L 144 230 L 140 230 L 140 246 L 124 246 Z" fill="#64748b" stroke="#334155"/>
+  <path d="M 182 250 L 162 250 L 162 230 L 166 230 L 166 246 L 182 246 Z" fill="#64748b" stroke="#334155"/>
+  <line x1="142" y1="250" x2="164" y2="250" stroke="#16a34a" stroke-width="4"/>
+  <text x="153" y="164" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">Divisorio 1</text>
+
+  <!-- D2 -->
+  <rect x="265" y="172" width="18" height="78" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+  <path d="M 245 250 L 265 250 L 265 230 L 261 230 L 261 246 L 245 246 Z" fill="#64748b" stroke="#334155"/>
+  <path d="M 303 250 L 283 250 L 283 230 L 287 230 L 287 246 L 303 246 Z" fill="#64748b" stroke="#334155"/>
+  <line x1="263" y1="250" x2="285" y2="250" stroke="#16a34a" stroke-width="4"/>
+  <text x="274" y="164" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">Divisorio 2</text>
+
+  <!-- D3 -->
+  <rect x="386" y="172" width="18" height="78" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+  <path d="M 366 250 L 386 250 L 386 230 L 382 230 L 382 246 L 366 246 Z" fill="#64748b" stroke="#334155"/>
+  <path d="M 424 250 L 404 250 L 404 230 L 408 230 L 408 246 L 424 246 Z" fill="#64748b" stroke="#334155"/>
+  <line x1="384" y1="250" x2="406" y2="250" stroke="#16a34a" stroke-width="4"/>
+  <text x="395" y="164" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">Divisorio 3</text>
+
+  <!-- Top capovolto sotto -->
+  <rect x="34" y="250" width="480" height="24" fill="url(#wood)" stroke="#b45309" stroke-width="1.5"/>
+  <text x="274" y="266" font-size="10.5" font-weight="700" fill="#78350f" text-anchor="middle">TOP S1 sottosopra (lato bello contro la coperta a terra)</text>
+
+  <!-- Quota 65 mm -->
+  <line x1="528" y1="172" x2="528" y2="250" stroke="#334155" stroke-width="1" marker-start="url(#ak)" marker-end="url(#ak)"/>
+  <text x="536" y="214" font-size="10" font-weight="700" fill="#334155">65 mm</text>
+
+  <!-- DESTRA (x: 580..780): Box ingrandito "Perché squadrette SFALSATE?" -->
+  <rect x="576" y="92" width="204" height="192" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="678" y="112" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">Perché «sfalsate»?</text>
+  <text x="678" y="126" font-size="8.8" fill="#475569" text-anchor="middle">(visto dall'alto sul divisorio)</text>
+
+  <!-- Giusto sfalsate -->
+  <rect x="590" y="136" width="82" height="106" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="631" y="150" font-size="9" font-weight="800" fill="#15803d" text-anchor="middle">✅ SFALSATE</text>
+  <rect x="623" y="158" width="16" height="74" fill="#bae6fd" stroke="#0284c7"/>
+  <!-- squadretta sx in alto -->
+  <rect x="609" y="166" width="14" height="14" fill="#64748b"/>
+  <line x1="609" y1="173" x2="634" y2="173" stroke="#15803d" stroke-width="2"/>
+  <!-- squadretta dx in basso -->
+  <rect x="639" y="204" width="14" height="14" fill="#64748b"/>
+  <line x1="653" y1="211" x2="628" y2="211" stroke="#15803d" stroke-width="2"/>
+
+  <!-- Sbagliato di fronte -->
+  <rect x="684" y="136" width="82" height="106" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="725" y="150" font-size="9" font-weight="800" fill="#b91c1c" text-anchor="middle">❌ DI FRONTE</text>
+  <rect x="717" y="158" width="16" height="74" fill="#bae6fd" stroke="#0284c7"/>
+  <rect x="703" y="184" width="14" height="14" fill="#64748b"/>
+  <rect x="733" y="184" width="14" height="14" fill="#64748b"/>
+  <line x1="703" y1="191" x2="747" y2="191" stroke="#dc2626" stroke-width="2.2"/>
+  <circle cx="725" cy="191" r="4" fill="#dc2626"/>
+
+  <text x="678" y="258" font-size="8.8" font-weight="700" fill="#334155" text-anchor="middle">Il legno è spesso 20 mm e le viti</text>
+  <text x="678" y="271" font-size="8.8" font-weight="700" fill="#334155" text-anchor="middle">sono da 16 mm: di fronte si toccano!</text>
+
+  <!-- 4 passaggi chiari in basso -->
+  <rect x="24" y="300" width="756" height="152" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="40" y="324" font-size="10.5" font-weight="700" fill="#15803d">① Metti un filo di colla sulla striscia grezza del Top e appoggia il divisorio A FILO DEL LATO DAVANTI (dietro avanzano 5,5 cm).</text>
+  <text x="40" y="350" font-size="10.5" font-weight="700" fill="#334155">② Controlla l'angolo retto (90°) con la squadra e ferma ogni divisorio con 2 squadrette a L sfalsate (viti corte 3,5 × 16 mm).</text>
+  <text x="40" y="376" font-size="10.5" font-weight="800" fill="#b91c1c">③ Aspetta almeno 2 ore (meglio tutta la notte), poi SVITA E TOGLI TUTTE E 6 LE SQUADRETTE (erano solo morsetti temporanei!).</text>
+  <text x="40" y="402" font-size="10.5" font-weight="700" fill="#0f172a">④ Metti la colla sopra i 3 divisori, appoggia il Fondo S2 (coi 4 incavi dita sul lato davanti), fai i buchini da 3 mm nei 9 fori</text>
+  <text x="55" y="420" font-size="10.5" font-weight="700" fill="#0f172a">centrali e avvita 9 viti lunghe 4 × 35 mm tenendo premuto il Fondo contro i divisori.</text>
 </svg>

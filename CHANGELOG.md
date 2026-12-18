@@ -4,6 +4,11 @@ Tutte le modifiche e la logica fondamentale del progetto sono riassunte in quest
 
 ---
 
+## [2.3.0] - 2026-12-18
+
+- **Ferramenta e cassetti**: unificate le viti per legno a 2 soli tipi (`4×35` e `3,5×16`); nastro PTFE (Teflon) al posto della paraffina e 4 fermacassetti anti-caduta (`50×16×2 mm`); nota caricatore GaN basso per cassetti.
+- **Documentazione e schemi**: aggiornati `PROGETTO.md`, `GUIDA_MONTAGGIO.md`, `guida_montaggio.html`, `lista_acquisti.html`, `scheda_taglio.html` (conteggio corretto: 28 pezzi paulonia + 4 fondi = 32 totali), `js/DeskModel.js` e diagrammi SVG (`d0`, `d1b`, `d1…d6`).
+
 ## [2.2.0] - 2026-11-18
 
 - **Piano tagli**: tutti i 30 pezzi in paulonia da **1 pannello 1220 × 2440** (8 strisce per lungo, lama 4 mm, rifilo 5 mm); il secondo fianco a muro dallo sfrido del top. Fondi cassetti da compensato 5 mm ≥ 1000 × 700.
